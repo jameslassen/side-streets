@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Browse seven days of New York cinema by theater, neighborhood, film and format."><title>Side Streets · New York</title>
+<meta name="description" content="New York cinema showtimes and selected museum exhibitions by borough, neighborhood and venue."><title>Side Streets · New York</title>
 <style>
 :root{--paper:#faf9f3;--ink:#202320;--muted:#5b605b;--red:#a72d21;--line:#c8c9bf;--wash:#eeeee6;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.45 var(--sans)}
@@ -95,9 +95,9 @@ aside button span{display:block}aside button[aria-pressed=true]{color:var(--red)
 .sky{mix-blend-mode:normal;filter:url(#ink)}
 @media(min-width:741px){#when{font-size:clamp(1rem,1.95vw,1.53rem)}}
 html{scroll-padding-top:90px}
-#rail .borough{font:bold 1.2rem var(--serif);padding:18px 0 5px;border-bottom:1px solid}
-#rail .district,.region{font:650 .81rem var(--sans);text-transform:uppercase;color:var(--red);letter-spacing:.11em}
-#rail .district{padding:16px 0 1px}
+:is(#rail,#museumRail) .borough{font:bold 1.2rem var(--serif);padding:18px 0 5px;border-bottom:1px solid}
+:is(#rail,#museumRail) .district,.region{font:650 .81rem var(--sans);text-transform:uppercase;color:var(--red);letter-spacing:.11em}
+:is(#rail,#museumRail) .district{padding:16px 0 1px}
 .boroughName{font:bold clamp(1.65rem,3vw,2.1rem)/1.1 var(--serif);letter-spacing:-.04em;padding:10px 0 12px;border-top:1px solid}
 .region{margin:2px 0 10px}
 #picks .between{align-items:baseline;margin-bottom:12px}
@@ -109,18 +109,18 @@ html{scroll-padding-top:90px}
 .fold>summary::after{content:"";flex:none;display:block;width:.44rem;height:.44rem;margin:0 9px 3px 0;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
 .fold:not([open])>summary::after{transform:rotate(-45deg);margin-bottom:0}
 .fold>summary:hover{color:var(--red)}
-#rail .fold>.district{padding:11px 0 10px}
-#rail .fold:not([open])>.district{border-bottom:1px solid var(--line)}
-#list .fold>.region{padding:10px 0 12px;margin:0}
-#list .fold:not([open])>.region{border-top:1px solid var(--line)}
-#list .fold>.boroughName{padding:12px 0}
-#list .fold>.boroughName+.fold>.region{padding-top:6px}
+:is(#rail,#museumRail) .fold>.district{padding:11px 0 10px}
+:is(#rail,#museumRail) .fold:not([open])>.district{border-bottom:1px solid var(--line)}
+:is(#list,#museumList) .fold>.region{padding:10px 0 12px;margin:0}
+:is(#list,#museumList) .fold:not([open])>.region{border-top:1px solid var(--line)}
+:is(#list,#museumList) .fold>.boroughName{padding:12px 0}
+:is(#list,#museumList) .fold>.boroughName+.fold>.region{padding-top:6px}
 #list{border-bottom:1px solid var(--ink)}
-#expand{font:500 .87rem var(--sans);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
-#list .fold>.region{letter-spacing:.14em;padding:14px 1px}
-#list .fold>.boroughName+.fold>.region{padding-top:10px}
-#list .group:last-child{margin-bottom:18px}
-#list .film{grid-template-columns:minmax(0,10fr) minmax(0,11fr);gap:8px 18px;align-items:start;padding:14px 9px}
+:is(#expand,#museumExpand){font:500 .87rem var(--sans);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+:is(#list,#museumList) .fold>.region{letter-spacing:.14em;padding:14px 1px}
+:is(#list,#museumList) .fold>.boroughName+.fold>.region{padding-top:10px}
+:is(#list,#museumList) .group:last-child{margin-bottom:18px}
+:is(#list,#museumList) .film{grid-template-columns:minmax(0,10fr) minmax(0,11fr);gap:8px 18px;align-items:start;padding:14px 9px}
 .filmName{display:grid;grid-template-columns:30px minmax(0,1fr);margin-left:-7px;align-items:start;gap:2px 4px}
 .moreFilm{width:30px;height:32px;margin-top:-3px;grid-column:1;grid-row:1;align-self:start;color:var(--red);font:normal 1.25rem/1 var(--sans);display:grid;place-items:center}
 .moreFilm::before{content:"+"}.moreFilm[aria-expanded=true]::before{content:"−"}
@@ -141,20 +141,47 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 .times .direct:hover time{text-decoration-color:currentColor}
 .times .direct time span{display:inline-block;text-decoration:none}
 #cinema{scroll-margin-block-start:280px}
-#list .filmName{min-height:28px}
-#list .showings .times time span{white-space:normal}
+:is(#list,#museumList) .filmName{min-height:28px}
+:is(#list,#museumList) .showings .times time span{white-space:normal}
 #cinema .head{flex-wrap:wrap;row-gap:4px}
 @media(max-width:360px){.tools{grid-template-columns:43% minmax(0,1fr)}.tools select,#mobile{font-size:.84rem}#sections{font-size:.875rem}.days button{font-size:.76rem}.days button b{font-size:1.14rem}.search input::placeholder{font-size:.8rem}}
 .times .direct:hover{text-decoration-color:currentColor}
 .times time span{font-weight:500;color:var(--red)}
 .showings{min-width:0}.group .slot strong{padding-top:3px}
 @media(max-width:920px){
- #list .film{grid-template-columns:minmax(0,1fr);padding:12px 4px}
+ :is(#list,#museumList) .film{grid-template-columns:minmax(0,1fr);padding:12px 4px}
  .showings{padding-left:27px}.print{text-align:left}
  .times{gap:5px 17px}.times a{padding:6px 0}
  .byline{font-size:1rem}
 }
 @media(max-width:740px){#selection .byline{margin:-1px 0 8px}.search input{font-size:1rem}.search input::placeholder{font-size:.88rem}}
+#museumGuide h1{font-size:2.2rem;color:var(--red);padding:.45rem 0;letter-spacing:-.04em}
+#museumTabs{justify-content:flex-start;gap:clamp(14px,4vw,42px)}
+#museumTabs button{padding:11px 0;font-size:clamp(1.06rem,4.8vw,1.48rem)}
+#museumMobile{display:none}
+#museumReset{text-decoration:underline;text-underline-offset:4px;font-size:.92rem}
+#museumTools{scroll-margin-top:6rem}
+#museumSearch{scroll-margin-top:7rem}
+#museumGuide .vhead{flex-wrap:wrap;gap:3px 14px}
+#museumGuide .vhead small{text-align:left}
+.exhibit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:13px;border-bottom:1px solid var(--line)}
+.exhibit h4{margin:0}
+.exhibit small{display:block;margin-top:3px}
+.run{font:normal 1.06rem/1.35 var(--serif);font-variant-numeric:tabular-nums;text-align:right}
+.run.ending{color:var(--red)}
+#museumList .calendarDay{border-top:1px solid;padding:13px 0 8px;font:bold 1.6rem/1.2 var(--serif);letter-spacing:-.035em}
+#museumList .plain button{text-decoration:underline}
+@media(max-width:740px){
+ #museumGuide .tools{grid-template-columns:minmax(0,1fr) auto;gap:10px 15px}
+ #museumMobile{display:block}
+ #museumGuide .vhead h3{font-size:1.24rem}
+ #museumGuide .head{gap:5px;flex-wrap:wrap}
+ .exhibit{grid-template-columns:1fr;padding:12px 8px}
+ .exhibit .title{font-size:1.18rem}
+ .run{text-align:left;font-size:1rem}
+ #museumGuide .foot{gap:4px}
+}
+@media(max-width:370px){#museumTabs{justify-content:space-between;gap:3px}#museumSearch::placeholder{font-size:.78rem}}
 </style>
 </head><body>
 <div class="wrap"><noscript>Enable JavaScript to see the current listings.</noscript>
@@ -170,6 +197,17 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 <section id="picks"><div class="between"><h2>On screen</h2><a href="#cinema">All showtimes →</a></div><div id="selection"></div></section>
 <nav class="features" aria-label="Special sections"><a href="#free">Free</a><span>·</span><a href="#last-chance">Last Chance</a><span>·</span><a href="#off-hours">Off Hours</a></nav>
 </main>
+<div id="museumGuide" hidden>
+<nav class="between" aria-label="Museums"><h1><em>Museums</em></h1><a href="#home">All sections</a></nav>
+<nav class="tabset primary" id="museumTabs" aria-label="Exhibition calendar"><button data-period="current" aria-pressed="true">On view</button><button data-period="closing" aria-pressed="false">Closing soon</button><button data-period="future" aria-pressed="false">Coming up</button></nav>
+<div class="tools" id="museumTools">
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input id="museumSearch" type="search" placeholder="Exhibition, artist, museum or neighborhood" aria-label="Search exhibitions"></label>
+<select id="museumMobile" aria-label="Museum"></select><button id="museumReset">Reset</button>
+</div>
+<div class="layout"><aside id="museumRail" aria-label="Museum directory"></aside>
+<main><div class="between head"><h2 id="museumHeading" aria-live="polite">Selected exhibitions</h2><button id="museumExpand" hidden>Collapse all</button></div><div id="museumList">Loading exhibitions…</div></main></div>
+<footer class="foot"><span id="museumCredit"></span><span>Exhibition dates only · Check museum hours before visiting</span></footer>
+</div>
 <main id="soon" hidden>
 <div><h1 id="section"></h1><h2>Coming soon</h2><p><a href="#cinema">Cinema listings →</a></p><a class="home-link" href="#home">All sections</a></div>
 </main>
@@ -185,8 +223,8 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 <div class="layout" id="layout"><aside id="rail" aria-label="Cinemas"></aside>
 <main><div class="between head"><h2 id="heading" aria-live="polite"></h2><button id="expand" type="button">Expand all</button></div><div id="list"></div></main></div>
 <footer><div class="foot"><span id="period"></span><span id="collected"></span></div><p>New York time · OC = open captions · CC = closed captions · Program = event start · Underlined times open ticketing</p></footer></div>
-<footer id="edition"><span id="range"></span><nav><a href="#home">Home</a><a href="#cinema">Cinema</a><button id="aboutBtn" aria-controls="about" aria-expanded="false">Sources</button></nav></footer>
-<section id="about" hidden><h2>Cinema sources</h2><p id="updated"></p><p>Brooklyn Central calendar checks via <a href="https://allcalendars.nyc/v/brooklyn-public-library" target="_blank" rel="noopener noreferrer">allcalendars.nyc</a>. Quotations are attributed to the presenting venues.</p><ul id="sources"></ul></section>
+<footer id="edition"><span id="range"></span><nav><a href="#home">Home</a><a href="#cinema">Cinema</a><a href="#museums">Museums</a><button id="aboutBtn" aria-controls="about" aria-expanded="false">Sources</button></nav></footer>
+<section id="about" hidden><div id="museumAbout" hidden><h2>Museum sources</h2><p>Official museum calendars and exhibition pages · Public exhibition dates · Selected shows only</p><ul id="museumSources"></ul></div><div id="cinemaAbout"><h2>Cinema sources</h2><p id="updated"></p><p>Brooklyn Central calendar checks via <a href="https://allcalendars.nyc/v/brooklyn-public-library" target="_blank" rel="noopener noreferrer">allcalendars.nyc</a>. Quotations are attributed to the presenting venues.</p><ul id="sources"></ul></div></section>
 </div>
 <script>
 'use strict';
@@ -205,9 +243,10 @@ const uniq=(a,key)=>[...new Map(a.map(x=>[key(x),x])).values()];
 const id=r=>JSON.stringify([r.adapter,r.title,r.year,r.director]);
 const boroughs=['Manhattan','Brooklyn','Queens','The Bronx','Staten Island'];
 const districts=['Downtown','Midtown','Uptown'];
-const zones=boroughs.flatMap(b=> (b==='Manhattan'?districts:['']).map(d=>({
+const makeZones=V=>boroughs.flatMap(b=> (b==='Manhattan'?districts:['']).map(d=>({
  b,d,keys:Object.keys(V).filter(v=>V[v].borough===b && V[v].district===d).sort((a,b)=>V[a].name.localeCompare(V[b].name))
 }))).filter(z=>z.keys.length);
+const zones=makeZones(V);
 const order=zones.flatMap(z=>z.keys);
 const format=r=>[...new Set((r.format||'').match(/(?:16|35|70)mm|[248]K|DCP|OC\b|CC\b|Digital\b/gi)||[])];
 const credits=r=>[r.adapter==='afa'?'':r.director,r.year].filter(Boolean).map(esc).join(' · ');
@@ -271,18 +310,18 @@ function resetGeography(){
  document.querySelectorAll('#rail details.fold').forEach(el=>{el.open=false});
 }
 function reveal(){folded.list.clear();filters()}
-function fold(where,key,label,kind,inside){
- return '<details class="fold" data-key="'+esc(key)+'"'+(folded[where].has(key)?'':' open')+'><summary class="'+kind+'">'+esc(label)+'</summary>'+inside+'</details>';
+function fold(where,key,label,kind,inside,collapsed=folded[where]){
+ return '<details class="fold" data-key="'+esc(key)+'"'+(collapsed.has(key)?'':' open')+'><summary class="'+kind+'">'+esc(label)+'</summary>'+inside+'</details>';
 }
-function geography(where,draw){
+function geography(where,draw,areas=zones,collapsed=folded[where]){
  const parts=new Map();
- for(const {b,d,keys} of zones){
+ for(const {b,d,keys} of areas){
   const content=keys.map(draw).join('');
   if(!content)continue;
-  const district=d?fold(where,b+'/'+d,d,where==='rail'?'district':'region',content):content;
+  const district=d?fold(where,b+'/'+d,d,where==='rail'?'district':'region',content,collapsed):content;
   parts.set(b,(parts.get(b)||'')+district);
  }
- return [...parts].map(([b,body])=>fold(where,b,b,where==='rail'?'borough':'boroughName',body)).join('');
+ return [...parts].map(([b,body])=>fold(where,b,b,where==='rail'?'borough':'boroughName',body,collapsed)).join('');
 }
 function showVenue(v){
  venue=v;
@@ -335,7 +374,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('a[href="#home"]')&&!$('front').hidden&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
   e.preventDefault();return;
  }
- const summary=e.target.closest('details.fold>summary');
+ const summary=e.target.closest('#cinema details.fold>summary');
  if(summary){
   const el=summary.parentElement,set=folded[el.closest('#rail')?'rail':'list'];
   if(el.open)set.add(el.dataset.key);else set.delete(el.dataset.key);
@@ -379,12 +418,117 @@ function home(){
  $('picks').hidden=!chosen.length;
  $('selection').innerHTML=chosen.map(r=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.film_url||V[r.adapter].url)+'"><time datetime="'+r.date+'T'+r.time+'">'+time(r.time)+'</time><h3>'+esc(r.title)+'</h3>'+(credits(r)?'<p class="byline">'+credits(r)+'</p>':'')+'<p class="info">'+esc(V[r.adapter].name)+'</p><small>'+esc(V[r.adapter].area)+'</small></a>').join('');
 }
+let museums,period='current',museum='',museumZones,asOf,cutoff,request;
+const fullDate=s=>dt(s,{month:'short',day:'numeric',year:'numeric'});
+function setMuseumDate(s){
+ asOf=s;cutoff=new Date(Date.parse(s+'T12:00:00Z')+13*86400000).toISOString().slice(0,10);
+}
+function museumDirectory(){
+ const venues=museums.venues;
+ museumZones=makeZones(venues);
+ const option=v=>'<button data-museum="'+esc(v)+'" aria-pressed="'+(!v)+'"><span>'+(v?esc(venues[v].name)+'<small>'+esc(venues[v].area)+'</small>':'All museums')+'</span></button>';
+ $('museumRail').innerHTML='<div class="kicker">By museum</div>'+option('')+geography('rail',option,museumZones,closed());
+ $('museumMobile').innerHTML='<option value="">All museums</option>'+museumZones.map(({b,d,keys})=>'<optgroup label="'+esc(d?b+' · '+d:b)+'">'+keys.map(v=>'<option value="'+esc(v)+'">'+esc(venues[v].name)+'</option>').join('')+'</optgroup>').join('');
+ $('museumCredit').textContent='Selected exhibitions · Checked '+fullDate(museums.verified);
+ $('museumSources').innerHTML=museumZones.flatMap(z=>z.keys).map(k=>'<li>'+url(venues[k].url,venues[k].name)+'</li>').join('');
+}
+function museumSelection(){
+ const words=norm($('museumSearch').value.trim()).split(/\s+/);
+ return museums.shows.filter(r=>{
+  if(museum&&museum!==r.v)return false;
+  if(r.end&&r.end<asOf)return false;
+  if(r.pause&&asOf>=r.pause[0]&&asOf<=r.pause[1])return false;
+  if(period==='future'?!(r.start>asOf):r.start>asOf)return false;
+  if(period==='closing'&&(!r.end||r.end>cutoff))return false;
+  const v=museums.venues[r.v],haystack=norm([v.name,v.alias,v.address,v.area,v.borough,v.district,r.title,r.room].join(' '));
+  return words.every(w=>haystack.includes(w))
+ }).sort((a,b)=>(period==='future'?a.start.localeCompare(b.start):(a.end||'z').localeCompare(b.end||'z'))||a.title.localeCompare(b.title));
+}
+function exhibit(r){
+ const pause=r.pause&&asOf<r.pause[0]?'Closed '+short(r.pause[0])+' – '+short(r.pause[1]):'';
+ const meta=[r.room,pause].filter(Boolean).map(esc).join(' · ');
+ const label=r.end?(r.end===asOf?'Last day':'Through <time datetime="'+r.end+'">'+fullDate(r.end)+'</time>'):r.season?'Through '+esc(r.season):r.start>asOf?'':'On view';
+ return '<article class="exhibit"><div><h4 class="title">'+url(r.url,r.title)+'</h4>'+(meta?'<small>'+meta+'</small>':'')+'</div>'+(period!=='closing'&&label?'<span class="run'+(r.end&&r.end<=cutoff?' ending':'')+'">'+label+'</span>':'')+'</article>'
+}
+function museumSection(v,rows){
+ if(!rows.length)return '';
+ const m=museums.venues[v];
+ return '<section class="group"><div class="vhead"><h3>'+url(m.url,m.name)+'</h3><small>'+esc(m.area)+' · '+esc(m.address)+'</small></div>'+rows.map(exhibit).join('')+'</section>';
+}
+function museumExpandState(){
+ const groups=[...document.querySelectorAll('#museumList details.fold')];
+ $('museumExpand').hidden=!groups.length;
+ $('museumExpand').textContent=groups.some(el=>!el.open)?'Expand all':'Collapse all';
+}
+function drawMuseums(){
+ if(!museums)return;
+ document.querySelectorAll('[data-museum]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.museum===museum));
+ document.querySelectorAll('[data-period]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.period===period));
+ $('museumMobile').value=museum;
+ const rows=museumSelection();
+ $('museumHeading').textContent=period==='current'?'On view · '+fullDate(asOf):period==='closing'?'Closing · '+short(asOf)+' – '+short(cutoff):'Upcoming openings';
+ let body='';
+ if(period==='current'){
+  body=geography('list',v=>museumSection(v,rows.filter(r=>r.v===v)),museumZones,new Set());
+ }else{
+  const key=period==='future'?'start':'end';
+  for(const date of new Set(rows.map(r=>r[key]))){
+   const subset=rows.filter(r=>r[key]===date);
+   body+='<div class="calendarDay">'+long(date)+', '+date.slice(0,4)+'</div>';
+   for(const v of new Set(subset.map(r=>r.v)))body+=museumSection(v,subset.filter(r=>r.v===v));
+  }
+ }
+ $('museumList').innerHTML=body||'<div class="plain"><p>No matching exhibitions in this view.</p><button id="clearMuseums">Show all current exhibitions</button></div>';
+ museumExpandState();
+}
+function resetMuseums(){
+ museum='';period='current';$('museumSearch').value='';
+ document.querySelectorAll('#museumRail details.fold').forEach(el=>{el.open=false});
+ drawMuseums();
+}
+async function openMuseums(){
+ setMuseumDate(new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'}));
+ if(!museums){
+  try{
+   if(!request)request=fetch('./museums.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()});
+   museums=await request;
+   museumDirectory();
+  }catch(e){
+   request=null;museums=null;$('museumList').innerHTML='<p class="notice">Exhibitions unavailable. <button id="retryMuseums">Try again</button></p>';return;
+  }
+ }
+ resetMuseums();
+}
+$('museumGuide').onclick=e=>{
+ const b=e.target.closest('button');
+ if(!b){if(e.target.closest('#museumList summary'))requestAnimationFrame(museumExpandState);return}
+ if(b.id==='retryMuseums')return openMuseums();
+ if(!museums)return;
+ if('period' in b.dataset){period=b.dataset.period;drawMuseums()}
+ else if('museum' in b.dataset){
+  museum=b.dataset.museum;drawMuseums();
+  if($('museumTools').getBoundingClientRect().top<75)$('museumTools').scrollIntoView();
+ }else if(b.id==='museumExpand'){
+  const open=b.textContent==='Expand all';
+  document.querySelectorAll('#museumList details.fold').forEach(el=>{el.open=open});
+  museumExpandState();
+ }else if(b.id==='clearMuseums'||b.id==='museumReset')resetMuseums();
+};
+$('museumSearch').oninput=drawMuseums;
+$('museumMobile').onchange=e=>{museum=e.target.value;drawMuseums()};
+
 function route(){
- const k=location.hash.slice(1),isCinema=k==='cinema'||k==='search',soon=!isCinema&&Object.hasOwn(sections,k);
+ const k=location.hash.slice(1),isCinema=k==='cinema'||k==='search',isMuseum=k==='museums',soon=!isMuseum&&!isCinema&&Object.hasOwn(sections,k);
  document.querySelectorAll('#sections a').forEach(a=>{if(a.hash==='#'+(isCinema?'cinema':k))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- $('front').hidden=isCinema||soon;$('cinema').hidden=!isCinema;$('soon').hidden=!soon;
- document.title='Side Streets · '+(isCinema?'Cinema':soon?sections[k]:'New York');
- if(isCinema){
+ $('front').hidden=isMuseum||isCinema||soon;
+ $('museumGuide').hidden=!isMuseum;$('museumAbout').hidden=!isMuseum;$('cinemaAbout').hidden=isMuseum;
+ $('about').hidden=true;$('aboutBtn').setAttribute('aria-expanded','false');
+ $('range').textContent=isMuseum?'Museums · New York':editionRange;
+ $('find').setAttribute('aria-label',isMuseum?'Search exhibitions':'Search cinema listings');
+ $('cinema').hidden=!isCinema;$('soon').hidden=!soon;
+ document.title='Side Streets · '+(isCinema?'Cinema':isMuseum?'Museums':soon?sections[k]:'New York');
+ if(isMuseum)openMuseums();
+ else if(isCinema){
   resetGeography();day=homeDay;venue='';$('search').value='';$('fmt').value='';
   if(k==='search')day='';
   render();
@@ -394,10 +538,10 @@ function route(){
  window.scrollTo(0,0);
  if(k==='search')$('search').focus();
 }
-$('find').onclick=()=>{if(location.hash==='#search')route();else location.hash='search'};
+$('find').onclick=()=>{if(location.hash==='#museums'){$('museumSearch').focus();$('museumSearch').scrollIntoView({block:'center'});return}if(location.hash==='#search')route();else location.hash='search'};
 window.addEventListener('hashchange',route);
 $('aboutBtn').onclick=()=>{$('about').hidden=!$('about').hidden;$('aboutBtn').setAttribute('aria-expanded',String(!$('about').hidden));if(!$('about').hidden)$('about').scrollIntoView({block:'nearest'})};
-$('range').textContent=(today>days[6]?'Archive · ':'')+short(days[0])+', '+days[0].slice(0,4)+' – '+short(days[6])+', '+days[6].slice(0,4);
+const editionRange=(today>days[6]?'Archive · ':'')+short(days[0])+', '+days[0].slice(0,4)+' – '+short(days[6])+', '+days[6].slice(0,4);
 route();
 }
 loadGuide().catch(()=>{document.querySelector('#front').innerHTML='<h2>Listings unavailable</h2><p>We couldn’t load the schedule. <a href="./">Try again</a>.</p>';document.querySelector('#front').hidden=false;document.querySelector('#cinema').hidden=true});
