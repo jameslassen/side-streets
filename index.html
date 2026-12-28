@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="New York cinema showtimes and selected museum and gallery exhibitions by borough, neighborhood and venue."><title>Side Streets · New York</title>
+<meta name="description" content="Explore New York exhibitions, cinema, books, music and performance by day and neighborhood."><title>Side Streets · New York</title>
 <style>
 :root{--paper:#faf9f3;--ink:#202320;--muted:#5b605b;--red:#a72d21;--line:#c8c9bf;--wash:#eeeee6;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.45 var(--sans)}
@@ -273,7 +273,7 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 .secondaries{border-left:1px solid var(--ink);padding-left:clamp(21px,2.5vw,32px)}
 .secondaries article{padding:6px 0}
 .secondaries article+article{margin-top:12px;border-top:1px solid var(--line);padding-top:17px}
-#frontGuides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:5px double var(--ink);padding:15px 0 0}
+#frontGuides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:5px double var(--ink);padding:15px 0 0}
 #frontGuides section{padding:0 clamp(16px,2vw,26px) 5px}
 #frontGuides section+section{border-left:1px solid}
 #frontGuides section:first-child{padding-left:0}
@@ -409,6 +409,95 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 #bookGuide .curtain small{font-weight:400;font-size:.78rem;margin:0}
 #bookGuide .setTimes:has(.curtain){column-gap:1.2rem;row-gap:4px}
 @media(max-width:800px){#bookGuide .curtain{align-items:flex-start}}
+#districts{padding:14px 0 12px;border-bottom:4px double}
+.atlasHead,.sectionHead,.districtTools{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#areaHeading,.sectionHead :is(h1,h2){font:bold italic clamp(1.8rem,3.3vw,2.7rem)/1.1 var(--serif);letter-spacing:-.05em;color:var(--red);margin:0}
+#boroughs{display:flex;gap:clamp(14px,2vw,32px);flex-wrap:wrap}
+#boroughs button{font:600 1rem/1.45 var(--sans);padding:6px 0}
+#boroughs button[aria-pressed=true],#areaLinks a[aria-current]{color:var(--red);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+#areaLinks{display:flex;gap:0 1.25em;flex-wrap:wrap;margin-top:10px;border:none;font:1.17rem/1.25 var(--serif);letter-spacing:-.017em}
+#areaLinks a{padding:5px 0;text-decoration:none}
+#areaLinks a:hover,.agendaRow h3 a:hover,.town:hover{text-decoration:underline}
+#front select{padding:6px 3px;font:500 .94rem var(--sans);border-bottom:1px solid var(--ink);color:var(--ink);max-width:100%}
+#boroughPick{display:none}
+#dailyHeading,.sectionHead{padding:13px 0 9px;border-bottom:2px solid}
+#toNight,#nightMore{font:600 .97rem var(--sans);text-decoration:underline;text-underline-offset:4px}
+.town{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+#extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(30%,245px),1fr));border-top:1px solid;margin:0 0 18px;padding-top:14px}
+#extras article{padding:0 20px;min-width:0}
+#extras article+article{border-left:1px solid var(--line)}
+#extras article:first-child{padding-left:0}
+#extras article:last-child{padding-right:0}
+#extras h2{font-size:clamp(1.42rem,2.2vw,1.86rem)}
+#night{border-top:4px double;margin-bottom:18px;scroll-margin-top:85px}
+#nightMore{display:block;margin:14px auto;padding:7px 12px}
+#openLate{padding:12px 0;border-bottom:1px solid var(--line);font-size:.96rem;line-height:1.65}
+#openLate b{font:italic bold 1.15rem var(--serif);margin-right:10px}
+.agendaRow{display:grid;grid-template-columns:minmax(120px,17%) 1fr 26%;align-items:baseline;gap:18px;padding:13px 0;overflow-wrap:anywhere}
+.agendaRow+.agendaRow{border-top:1px solid var(--line)}
+.agendaRow h3{font:bold 1.39rem/1.12 var(--serif);letter-spacing:-.025em;margin-top:3px}
+.agendaRow h3 a{text-decoration:none}
+.agendaRow .coverLabel{font-size:.72rem;letter-spacing:.06em;color:var(--muted)}
+.agendaTime{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--red);font:600 .96rem/1.35 var(--sans);font-variant-numeric:tabular-nums}
+.turn a{white-space:nowrap}
+.turn small{display:block;font-size:.8rem}
+.where{color:var(--muted);font-size:.94rem;line-height:1.45}
+.sectionHead>a{font-size:.94rem}
+#areaDays{flex:1;max-width:820px;border:none}
+#areaDays :disabled{color:var(--muted);opacity:.46;cursor:default;background:none}
+.districtTools{align-items:center;margin-bottom:4px}
+#weeklyArt{border-top:1px solid;padding:4px 0 10px}
+#weeklyArt summary{font:bold italic 1.45rem var(--serif);letter-spacing:-.025em;padding:7px 0}
+#weeklyArt summary span{color:var(--red);font:500 1rem var(--sans);padding-left:5px}
+.dayBand{padding:7px 12px;background:var(--wash);font:bold 1.34rem var(--serif);letter-spacing:-.03em;border-top:1px solid}
+#localView .sectionHead{align-items:center}
+@media(max-width:930px){
+ #boroughs{display:none}
+ #front #boroughPick{display:block}
+ .atlasHead{align-items:center}
+ #areaLinks{font-size:1.08rem;column-gap:1em}
+}
+@media(max-width:740px){
+ #districts{padding:9px 0}
+ #areaHeading{font-size:clamp(1.15rem,5vw,1.68rem)}
+ #front #boroughPick{font-size:.86rem;padding:6px 0}
+ #areaLinks{margin-top:5px;font-size:1rem;column-gap:1em}
+ #areaLinks a{padding:4px 0}
+ #dailyHeading{flex-direction:row;align-items:baseline;padding:10px 0 8px}
+ #front #whats,.sectionHead :is(h1,h2){font-size:clamp(1.48rem,6.4vw,2rem)}
+ #toNight{font-size:.87rem;white-space:nowrap}
+ #extras{display:block;border-top:none;padding:0;margin:0}
+ #extras article,#extras article+article{padding:15px 0;border-top:1px solid var(--line);border-left:none}
+ .agendaRow{grid-template-columns:5.8rem minmax(0,1fr);gap:4px 10px;align-items:start}
+ .agendaRow h3{font-size:1.22rem}
+ .agendaTime{gap:8px;font-size:.89rem}
+ .agendaRow .where{grid-column:2;font-size:.86rem}
+ .districtTools{display:block;margin:0 0 10px}
+ #front #areaKind{width:100%}
+ #localView .sectionHead a{white-space:nowrap}
+ #front .sectionHead{align-items:center}
+ #night{scroll-margin-top:95px}
+}
+.artLine .agendaTime{display:block}
+.artLine .agendaTime span{white-space:nowrap}
+#areaDays[hidden]+select{margin:10px 0}
+#areaHeading{text-wrap:balance}
+@media(max-width:740px){
+ #front #localName{margin:0}
+ #areaHeading{font-size:clamp(1.08rem,4.7vw,1.75rem);letter-spacing:-.05em}
+ #front #boroughPick{width:6.9rem;font-size:.84rem}
+ .atlasHead{gap:5px}
+ #areaLinks{column-gap:.91rem;justify-content:flex-start}
+ .agendaTime{font-size:.85rem}
+ .artLine .agendaTime span{display:block}
+ .artLine .agendaTime{max-width:6rem}
+}
+
+@media(max-width:740px){
+ .artLine .agendaTime span{display:block;font-size:.81rem}
+ .artLine .agendaTime{display:block}
+}
+@media(max-width:365px){.artLine .agendaTime span{white-space:normal}}
 </style>
 </head><body>
 <div class="wrap"><noscript>Enable JavaScript to see the current listings.</noscript>
@@ -420,11 +509,31 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 <nav id="sections" aria-label="Sections"></nav>
 <nav id="weekNav" class="tabset" aria-label="Edition" hidden><button type="button" aria-pressed="true">This week<small></small></button><button type="button" aria-pressed="false">Next week<small></small></button></nav>
 <main id="front">
-<div class="dateline"><p id="when"></p><div class="days" id="dates" role="group" aria-label="Choose a date"></div></div>
-<div id="dailyHeading"><h1 id="whats"></h1><nav aria-label="Full listings"><a href="#cinema">Cinema →</a><a href="#museums">Museums →</a><a href="#galleries">Galleries →</a><a href="#books-talks">Books &amp; Talks →</a><a href="#music">Music →</a><a href="#performance">Performance →</a></nav></div>
-<div id="daily" aria-live="polite" aria-labelledby="whats"></div>
+<section id="districts" aria-labelledby="areaHeading" hidden>
+<div class="atlasHead"><h2 id="areaHeading">This week by neighborhood</h2>
+<div id="boroughs" role="group" aria-label="Choose a borough"></div>
+<select id="boroughPick" aria-label="Choose a borough"></select></div>
+<nav id="areaLinks" aria-label="Neighborhoods"></nav>
+</section>
 <p class="deskNotice" id="deskNotice" hidden></p>
+<section id="localView" hidden>
+<div class="sectionHead"><h1 id="localName"></h1><a href="#home">All New York ↑</a></div>
+<div class="between districtTools"><div class="days" id="areaDays" role="group" aria-label="Event dates"></div><select id="areaKind" aria-label="Neighborhood section"></select></div>
+<div id="areaAgenda"></div>
+</section>
+<div id="cityView">
+<div class="dateline"><p id="when"></p><div class="days" id="dates" role="group" aria-label="Choose a date"></div></div>
+<div id="dailyHeading"><h1 id="whats"></h1><button id="toNight" hidden>Tonight ↓</button></div>
+<div id="daily" aria-live="polite" aria-labelledby="whats"></div>
+<div id="extras"></div>
+<section id="night" hidden>
+<div class="sectionHead"><h2 id="nightName"></h2><select id="nightKind" aria-label="Evening section"></select></div>
+<p id="openLate" hidden></p>
+<div id="nightList"></div>
+<button id="nightMore" aria-controls="nightList" hidden></button>
+</section>
 <div id="frontGuides" role="region" aria-label="Special sections"></div>
+</div>
 </main>
 <div id="bookGuide" hidden>
 <nav class="between" aria-label="Books and talks"><h1><em>Books &amp; Talks</em></h1><a href="#home">All sections</a></nav>
@@ -676,7 +785,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('a[href="#cinema"]')&&location.hash==='#cinema'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
   e.preventDefault();resetGeography();render();window.scrollTo(0,0);return;
  }
- if(e.target.closest('a[href="#home"]')&&!$('front').hidden&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+ if(e.target.closest('a[href="#home"]')&&!areaView()&&!$('front').hidden&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
   e.preventDefault();return;
  }
  const summary=e.target.closest('#cinema details.fold>summary');
@@ -702,7 +811,7 @@ document.addEventListener('click',e=>{
 });
 $('search').oninput=reveal;
 $('fmt').onchange=reveal;$('mobile').onchange=e=>{showVenue(e.target.value);filters()};
-const sections={'galleries':'Galleries','cinema':'Cinema','museums':'Museums','books-talks':'Books & Talks','music':'Music','performance':'Performance','free':'Free','last-chance':'Last Chance','off-hours':'Off Hours'};
+const sections={'galleries':'Galleries','cinema':'Cinema','museums':'Museums','books-talks':'Books & Talks','music':'Music','performance':'Performance','last-chance':'Last Chance','off-hours':'Off Hours'};
 let homeDay=day;
 const links=Object.entries(sections);
 $('sections').innerHTML=links.slice(0,6).map(([k,n])=>'<a href="#'+k+'">'+n+'</a>').join('');
@@ -720,7 +829,7 @@ const dailyIssue={
   ['roxy','Belly','1998','35mm']
  ],
  '2026-12-29':[
-  ['bpl','Ghostkeeper','1981','free'],
+  ['bpl','Ghostkeeper','1981'],
   ['met','City of Memory: Nanjing in the Seventeenth Century'],
   ['mom','Stand by Me','1986','35mm']
  ],
@@ -748,7 +857,6 @@ const dailyIssue={
 const dayLabel=(d,base)=>d===base?'today':d===plusDays(base,1)?'tomorrow':dt(d,{weekday:'long'});
 const guestEvent=r=>/\b(?:live (?:piano|music|score|accompaniment)|q\s*&\s*a|in person|introduced by|discussion with)\b/i.test(r.event||'');
 const finalFilm=r=>r.final_screening===true||r.date===(r.run_end||announcedEnds.get(r.film_url));
-const freeFilm=r=>r.free===true||r.admission==='free'||freeLibraryFilm(r);
 function issueSelection(date,now){
  const selected=[],names=new Set(),places=new Set();
  const films=D.rows.filter(r=>r.date===date&&r.time>now&&r.film_url&&V[r.adapter]&&!r.cancelled&&!r.sold_out);
@@ -761,10 +869,10 @@ function issueSelection(date,now){
  }
  function screening(r,reason){
   const matches=s=>s.adapter===r.adapter&&s.title===r.title&&s.year===r.year&&s.film_url===r.film_url;
-  const hook=s=>reason==='event'?guestEvent(s)&&s.event===r.event:reason==='free'?freeFilm(s):reason==='final'?finalFilm(s):reason==='restoration'?s.film_url==='https://www.filmlinc.org/films/goodbye-south-goodbye/':!reason||format(s).includes(reason);
+  const hook=s=>reason==='event'?guestEvent(s)&&s.event===r.event:reason==='final'?finalFilm(s):reason==='restoration'?s.film_url==='https://www.filmlinc.org/films/goodbye-south-goodbye/':!reason||format(s).includes(reason);
   const times=films.filter(s=>matches(s)&&hook(s)).sort((a,b)=>a.time.localeCompare(b.time));
   if(!times.length||reason==='final'&&D.rows.some(s=>matches(s)&&s.date>date))return;
-  const label=reason==='event'?r.event:reason==='free'?'Free screening':reason==='final'?'Final day':reason==='restoration'?'New 4K restoration':reason?reason+' screening':'Cinema';
+  const label=reason==='event'?r.event:reason==='final'?'Final day':reason==='restoration'?'New 4K restoration':reason?reason+' screening':'Cinema';
   include({type:'film',title:r.title,venue:V[r.adapter],href:r.film_url,label,r,times});
  }
  function exhibition(show,manual){
@@ -777,7 +885,7 @@ function issueSelection(date,now){
   const regular=({'2026-12-29/met':['10:00','17:00'],'2027-01-02/moma':['10:30','17:30']})[date+'/'+show.v];
   const open=slot||windows.find(s=>s.v===show.v&&!s.free&&!s.note);
   if(!open&&(!regular||regular[1]<=now))return;
-  const label=[last?'Last day':first?'Opening day':manual&&show.end&&show.end<=plusDays(date,6)?'Final week':'',slot?.free].filter(Boolean).join(' · ');
+  const label=last?'Last day':first?'Opening day':manual&&show.end&&show.end<=plusDays(date,6)?'Final week':manual?'Museum exhibition':'';
   if(!label)return;
   include({type:'museum',title:show.title,venue,href:show.url,label,show,slot:open||{start:regular[0],end:regular[1]}});
  }
@@ -794,14 +902,13 @@ function issueSelection(date,now){
  // A print format or the last showtime in the feed is never enough on its own.
  // When several qualify, surface the ones with the fewest remaining
  // opportunities first. An earlier deadline breaks a tie.
- const occasions=films.filter(r=>guestEvent(r)||finalFilm(r)||r.free===true||r.admission==='free');
+ const occasions=films.filter(r=>guestEvent(r)||finalFilm(r));
  const remaining=r=>occasions.filter(s=>s.film_url===r.film_url&&s.event===r.event).length;
  const ordered=occasions.sort((a,b)=>remaining(a)-remaining(b)||a.time.localeCompare(b.time)||a.title.localeCompare(b.title));
  for(const r of ordered.filter(guestEvent))screening(r,'event');
  const shows=(museums?.shows||[]).filter(s=>s.start===date||s.end===date).sort((a,b)=>Number(b.end===date)-Number(a.end===date)||(a.end||'z').localeCompare(b.end||'z')||a.title.localeCompare(b.title));
  for(const s of shows)exhibition(s,false);
  for(const r of ordered.filter(r=>!guestEvent(r)&&finalFilm(r)))screening(r,'final');
- for(const r of ordered.filter(r=>r.free===true||r.admission==='free'))screening(r,'free');
  return selected;
 }
 function coverStory(x,lead){
@@ -815,7 +922,7 @@ function coverStory(x,lead){
  return '<article'+(lead?' class="lead"':'')+'><p class="coverLabel">'+esc(x.label)+'</p>'+
   '<h2 class="coverTitle'+(title.length>27?' long':'')+'">'+url(href,title)+'</h2>'+
   (credit?'<p class="coverCredit">'+esc(credit)+'</p>':'')+quote+
-  '<p class="coverPlace"><b>'+esc(venue.name)+'</b> <span>· '+esc(venue.area)+'</span></p>'+
+  '<p class="coverPlace"><b>'+esc(venue.name)+'</b> <span>· '+townLink(venue)+'</span></p>'+
   '<p class="coverTime">'+timing+(note?'<small>'+esc(note)+'</small>':'')+'</p></article>';
 }
 function frontGuides(selected,base,now){
@@ -826,8 +933,7 @@ function frontGuides(selected,base,now){
   // The small calendar beneath the issue is factual. Prefer public, timed
   // admission and announced deadlines over repeating a daily opening.
   const x=last?rows.find(x=>x.date>base||x.shows?.length):
-   late?rows.find(x=>x.r&&x.r.adapter==='mg'&&['Thief','Millennium Mambo'].includes(x.title))||rows.find(x=>!x.r&&x.end>='20:00')||rows.find(x=>x.r&&x.r.time>='23:00')||rows.find(x=>!x.r):
-   rows.find(x=>!x.r&&x.free.startsWith('Free')&&x.start>='14:00')||rows.find(x=>!x.r&&x.free.startsWith('Free'));
+   rows.find(x=>!x.r&&x.end>='20:00')||rows.find(x=>x.r&&x.r.time>='23:00')||rows[0];
   let body='';
   if(x){
    used.add(norm(x.venue.name));used.add(norm(x.title));
@@ -839,43 +945,272 @@ function frontGuides(selected,base,now){
  }
  return guideKeys.map(preview).join('');
 }
-let lastCover='',lastTeasers='',homeSerial=0,explicitDay=false,displayDay='',refreshAt='';
+// Use the same source checks on the front page and in each full calendar.
+// Only the current week can fall back to a dated launch file.
+const calendars=['books','music','performance'],calendarRequests=new WeakMap();
+async function calendar(edition,key){
+ if(Array.isArray(edition[key]))return edition[key];
+ if(edition!==editions[0])return null;
+ if(!calendarRequests.has(edition))calendarRequests.set(edition,{});
+ const pending=calendarRequests.get(edition);
+ if(!pending[key])pending[key]=fetch('./'+key+'.json',{cache:'no-cache'}).then(async response=>{
+  if(!response.ok)throw Error();
+  const seed=await response.json();
+  if(seed.monday!==edition.days[0]||!Array.isArray(seed[key]))throw Error();
+  if(key==='performance')edition.stageChecked=seed.checked;
+  return edition[key]=seed[key];
+ }).catch(()=>{delete pending[key];return null});
+ return pending[key];
+}
+function calendarRows(key,rows){
+ const music=key==='music',stage=key==='performance',sites=music?musicSites:stage?stageSites:bookSites;
+ return rows.filter(r=>{
+  try{
+   const u=new URL(r.url);
+   return days.includes(r.date)&&r.date>=periodStart()&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(r.time)&&
+    u.protocol==='https:'&&!u.username&&!u.password&&Object.hasOwn(sites,r.source)&&
+    (u.host===sites[r.source]||(key==='books'&&r.source==='kgb'&&u.host==='redroomnyc.com'))&&
+    (!music||['Set','Show','Doors'].includes(r.kind))&&
+    [r.title,r.address,r.area,r.venue,music||stage?r.genre:r.subject,r.admission].every(v=>typeof v==='string'&&v.trim());
+  }catch{return false}
+ }).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+}
+const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const areaHash=v=>'#neighborhood/'+slug(v.borough)+'/'+slug(v.area);
+const areaView=()=>location.hash.startsWith('#neighborhood/');
+const itemKey=x=>norm([x.venue.name,x.title].join('|'));
+const sectionOf=x=>sections[x.section];
+const townLink=v=>'<a class="town" href="'+areaHash(v)+'">'+esc(v.area)+'</a>';
+const titleKey=r=>[r.date,r.section,itemKey(r),r.r?.year,r.r?.program,r.r?.kind,r.href].join('|');
+const validLink=u=>typeof u==='string'&&/^https:\/\/[^/\s]+[/?]/i.test(u);
+const scheduled=(a,b)=>(a.date+a.time).localeCompare(b.date+b.time)||a.title.localeCompare(b.title);
+function assemble(now){
+ const base=periodStart(),dates=days.filter(d=>d>=base),timed=[],art=[];
+ function add(section,r,venue,href,label,end=''){
+  if(!venue||!r.title||!validLink(href)||!dates.includes(r.date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time)||
+    (r.date===today&&(end||r.time)<=now)||r.cancelled)return;
+  timed.push({section,r,venue,href,label,date:r.date,time:r.time,end,title:r.title});
+ }
+ for(const r of D.rows)add('cinema',r,V[r.adapter],r.film_url||V[r.adapter]?.url,r.event||r.format||'Cinema');
+ for(const key of calendars)for(const r of calendarRows(key,D[key]||[])){
+  add(key==='books'?'books-talks':key,r,{name:r.venue,area:r.area,borough:r.borough,address:r.address},r.url,r.genre||r.subject);
+ }
+ for(const r of museums?.shows||[]){
+  const venue=museums.venues[r.v];
+  if(venue&&validLink(r.url)&&dates.some(d=>onView(r,d)&&!holidayClosings[d]?.includes(r.v)))
+   art.push({section:'museums',venue,title:r.title,href:r.url,show:r});
+ }
+ for(const r of galleryData?.shows||[]){
+  const venue={name:r.gallery,address:r.address,area:r.neighborhood,borough:galleryBorough(r)};
+  const title=galleryTitle(r);
+  if(dates.some(d=>gallerySeason(r,d)&&onView(r,d)))art.push({section:'galleries',venue,title,href:r.url,show:r});
+  const rx=reception(r,base);
+  if(rx)add('galleries',{title,date:rx.date,time:r.reception.slice(11,16)},venue,r.url,'Opening reception',r.reception.slice(17,22));
+ }
+ return {timed:uniq(timed.sort(scheduled),x=>titleKey(x)+'|'+x.time),art};
+}
+function groupedEvents(list){
+ const groups=new Map();
+ for(const x of list){
+  const k=titleKey(x);
+  if(!groups.has(k))groups.set(k,{...x,slots:[]});
+  groups.get(k).slots.push(x);
+ }
+ return [...groups.values()];
+}
+function eventTime(x){
+ const r=x.r,concert=x.section==='music',film=x.section==='cinema';
+ const candidate=film?(r.ticket||r.box):concert?musicTicket(r):x.section==='performance'?performanceTicket(r):null;
+ const href=validLink(candidate)?candidate:x.href;
+ const label=x.end?interval(x.time,x.end):(concert&&r.kind==='Doors'?'Doors ':'')+clock(x.time);
+ const status=r.sold_out?'Sold out':r.availability;
+ const notes=[r.access,status?status+(x.section==='performance'&&D.stageChecked?' as of '+short(D.stageChecked):''):''].filter(Boolean);
+ return '<span class="turn"><a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(x.title+' · '+label)+'"><time datetime="'+x.date+'T'+x.time+'">'+esc(label)+'</time></a>'+(notes.length?'<small>'+esc(notes.join(' · '))+'</small>':'')+'</span>';
+}
+function byline(x){
+ const r=x.r;
+ if(x.section==='cinema')return [r.director,r.year,r.minutes&&r.minutes+' min'].filter(Boolean).join(' · ');
+ return [r.program,r.credits].filter(Boolean).join(' · ');
+}
+function story(x,lead){
+ if(x.type)return coverStory(x,lead);
+ const credit=byline(x),tag=[sectionOf(x),x.label].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · ');
+ return '<article'+(lead?' class="lead"':'')+'><p class="coverLabel">'+esc(tag)+'</p><h2 class="coverTitle'+(x.title.length>27?' long':'')+'">'+url(x.href,x.title)+'</h2>'+
+  (credit?'<p class="coverCredit">'+esc(credit)+'</p>':'')+
+  '<p class="coverPlace"><b>'+esc(x.venue.name)+'</b> · '+townLink(x.venue)+'</p><p class="coverTime">'+x.slots.map(eventTime).join('')+'</p></article>';
+}
+function highlights(d,now){
+ const selected=issueSelection(d,d===today?now:'');
+ const events=groupedEvents(city.timed.filter(x=>x.date===d&&!x.r.sold_out&&!['Sold out','Waitlist'].includes(x.r.availability)));
+ const kind=x=>x.section||(x.type==='film'?'cinema':'museums');
+ const priority=x=>x.section==='galleries'?0:x.section==='books-talks'?1:
+  x.section==='performance'&&x.r.availability?4:x.section==='music'&&x.r.kind==='Doors'?3:
+  x.section==='cinema'?5:2;
+ const pool=events.sort((a,b)=>priority(a)-priority(b)||scheduled(a,b));
+ for(const diverse of [true,false]){
+  for(const x of pool){
+   if(selected.length>=6)break;
+   if(selected.some(y=>norm(y.title)===norm(x.title)||y.venue.name===x.venue.name))continue;
+   if(selected.filter(y=>kind(y)===kind(x)).length>=(diverse?1:2))continue;
+   selected.push(x);
+  }
+ }
+ return selected;
+}
+
+let city={art:[],timed:[]},picked=[],browseBorough='',areaDate='',areaSection='',areaRoute='',nightAll=false,nightSection='',nightDate='';
+function optionsFor(list){
+ const kinds=links.slice(0,6).filter(([k])=>list.some(x=>x.section===k));
+ return '<option value="">All sections</option>'+kinds.map(([k,name])=>'<option value="'+k+'">'+esc(name)+'</option>').join('');
+}
+function directory(){
+ const choices=uniq([...city.art,...city.timed].map(x=>x.venue).filter(v=>v.area&&boroughs.includes(v.borough)),areaHash).sort((a,b)=>a.area.localeCompare(b.area));
+ const active=choices.find(v=>areaHash(v)===location.hash);
+ const available=boroughs.filter(b=>choices.some(v=>v.borough===b));
+ if(!available.includes(browseBorough))browseBorough=active?.borough||available[0];
+ $('districts').hidden=!choices.length;
+ $('areaHeading').textContent=(ahead?'Next':'This')+' week by neighborhood';
+ $('boroughs').innerHTML=available.map(b=>'<button aria-pressed="'+(b===browseBorough)+'" data-boro="'+esc(b)+'">'+esc(b)+'</button>').join('');
+ $('boroughPick').innerHTML=available.map(b=>'<option'+(b===browseBorough?' selected':'')+'>'+esc(b)+'</option>').join('');
+ $('areaLinks').innerHTML=choices.filter(v=>v.borough===browseBorough).map(v=>'<a href="'+areaHash(v)+'"'+(v===active?' aria-current="page"':'')+'>'+esc(v.area)+'</a>').join('');
+ return active;
+}
+function changeBorough(name){
+ browseBorough=name;
+ directory();
+ if(areaView()&&!location.hash.startsWith('#neighborhood/'+slug(name)+'/'))location.hash='home';
+}
+$('boroughs').onclick=e=>{
+ if(e.target.dataset.boro){changeBorough(e.target.dataset.boro);$('boroughs').querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+};
+$('boroughPick').onchange=e=>{changeBorough(e.target.value)};
+function lineItem(x,local=false){
+ const r=x.r||{},museum=x.section==='museums';
+ const info=x.section==='cinema'?[r.year,r.event||r.format]:[x.label,r.program];
+ const stamp=[sectionOf(x),...info].filter((v,i,a)=>v&&a.indexOf(v)===i&&v!==x.title);
+ const tag=stamp.map(esc).join(' · ');
+ const venue=esc(x.venue.name)+(local?(x.venue.address?' · '+esc(x.venue.address):''):' · '+townLink(x.venue));
+ let timing;
+ if(x.show){
+  const s=x.show;
+  const artDate=(word,d)=>word+' <span>'+esc(short(d))+(d.slice(0,4)!==today.slice(0,4)?', '+esc(d.slice(0,4)):'')+'</span>';
+  const dates=[s.start>=periodStart()?artDate('Opens',s.start):'',s.end?artDate('Through',s.end):s.season?'Through '+esc(s.season):'',s.pause&&s.pause[0]<=days[6]&&s.pause[1]>=periodStart()?'Closed '+short(s.pause[0])+'–'+short(s.pause[1]):''].filter(Boolean);
+  timing=dates.join('<br>')||'On view';
+ }else timing=(x.slots||[x]).map(eventTime).join('');
+ return '<article class="agendaRow'+(x.show?' artLine':'')+'"><div class="agendaTime">'+timing+'</div><div><p class="coverLabel">'+tag+'</p><h3>'+url(x.href,x.title)+'</h3></div><div class="where">'+venue+(museum&&x.show.room?'<br>'+esc(x.show.room):'')+'</div></article>';
+}
+function areaPage(active){
+ $('localView').hidden=!areaView();$('cityView').hidden=areaView();
+ if(!areaView()){$('areaAgenda').replaceChildren();return;}
+ const match=x=>areaHash(x.venue)===location.hash;
+ const art=city.art.filter(match),timed=city.timed.filter(match);
+ const name=active?.area||'Neighborhood';
+ document.title='Side Streets · '+name;
+ $('localName').textContent=name;
+ $('areaKind').innerHTML=optionsFor([...timed,...art]);
+ $('areaKind').value=areaSection;
+ if(!$('areaKind').value)areaSection=$('areaKind').value='';
+ const show=x=>!areaSection||x.section===areaSection;
+ const agenda=groupedEvents(timed.filter(show));
+ const exhibits=art.filter(show).sort((a,b)=>a.venue.name.localeCompare(b.venue.name)||(a.show.end||'z').localeCompare(b.show.end||'z'));
+ $('areaDays').hidden=!agenda.length;
+ if(!agenda.some(x=>x.date===areaDate))areaDate='';
+ $('areaDays').innerHTML=days.map(d=>'<button data-local="'+d+'" aria-label="'+long(d)+'" aria-pressed="'+(areaDate===d)+'"'+(!agenda.some(x=>x.date===d)?' disabled':'')+'>'+weekday(d)+'<b>'+Number(d.slice(-2))+'</b></button>').join('')+'<button data-local="" aria-pressed="'+(!areaDate)+'">Full<b>Wk</b></button>';
+ const dayGroups=days.map(d=>{
+  const items=agenda.filter(x=>x.date===d);
+  if(!items.length||areaDate&&areaDate!==d)return '';
+  return '<section><h2 class="dayBand">'+long(d)+'</h2>'+items.map(x=>lineItem(x,true)).join('')+'</section>';
+ }).join('');
+ const exhibitsHTML=exhibits.length?'<details id="weeklyArt"'+(!agenda.length||$('weeklyArt')?.open?' open':'')+'><summary>Exhibitions this week <span>'+exhibits.length+'</span></summary><small>Check the venue’s hours before visiting.</small>'+exhibits.map(x=>lineItem(x,true)).join('')+'</details>':'';
+ $('areaAgenda').innerHTML=exhibitsHTML+dayGroups||'<p class="notice">No listings here for this edition.</p>';
+}
+$('areaKind').onchange=e=>{areaSection=e.target.value;areaDate='';areaPage(directory())};
+$('areaDays').onclick=e=>{
+ const b=e.target.closest('button[data-local]');
+ if(!b)return;
+ areaDate=b.dataset.local;areaPage(directory());$('areaDays').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+};
+function evening(){
+ const all=city.timed.filter(x=>x.date===homeDay&&x.time>='17:00'&&!x.r.sold_out&&x.r.availability!=='Sold out');
+ const late=uniq(museumWindows(homeDay).filter(s=>s.end>='19:00'&&(homeDay!==today||s.end>localTime())),s=>s.v);
+ if(nightDate!==homeDay){nightSection='';nightAll=false;nightDate=homeDay}
+ $('night').hidden=!all.length&&!late.length;
+ $('nightName').textContent=homeDay===today?'Tonight':dt(homeDay,{weekday:'long'})+' evening';
+ $('nightKind').innerHTML=optionsFor(late.length?[...all,{section:'museums'}]:all);
+ $('nightKind').value=nightSection;
+ if(!$('nightKind').value)nightSection=$('nightKind').value='';
+ const filtered=all.filter(x=>!nightSection||x.section===nightSection);
+ const featured=new Set(picked.map(itemKey));
+ const fresh=filtered.filter(x=>!featured.has(itemKey(x))&&!picked.some(y=>norm(y.title)===norm(x.title)));
+ const seen=new Set(),preview=[];
+ for(const x of fresh){
+  if(seen.has(itemKey(x)))continue;
+  seen.add(itemKey(x));preview.push(x);
+ }
+ // Give different sections space in the short list while keeping times in order.
+ const brief=[];
+ for(const field of ['section','venue','title'])for(const x of preview){
+  if(brief.length>=7)break;
+  if(!brief.some(y=>field==='venue'?y.venue.name===x.venue.name:y[field]===x[field]))brief.push(x);
+ }
+ brief.sort(scheduled);
+ const expanded=nightAll||nightSection;
+ const items=expanded?filtered:brief;
+ const open=(!nightSection||nightSection==='museums')?late.filter(s=>expanded||!picked.some(x=>x.venue.name===museums.venues[s.v].name)).map(s=>url(museums.venues[s.v].url,museums.venues[s.v].name+' until '+clock(s.end))):[];
+ $('night').hidden=!all.length&&!open.length&&!nightSection;
+ $('openLate').innerHTML=open.length?'<b>Open late</b> '+open.join(' · '):'';
+ $('openLate').hidden=!open.length;
+ $('nightList').innerHTML=items.map(x=>lineItem(x)).join('');
+ $('nightMore').hidden=!!nightSection||brief.length===all.length;
+ $('nightMore').textContent=nightAll?'Show fewer ↑':all.length===1?'View evening listing ↓':'All '+all.length+' evening listings ↓';
+ $('nightMore').setAttribute('aria-expanded',String(nightAll));
+}
+$('nightMore').onclick=()=>{nightAll=!nightAll;evening();if(!nightAll)$('nightName').scrollIntoView({block:'center'})};
+$('nightKind').onchange=e=>{nightSection=e.target.value;nightAll=false;evening()};
+$('toNight').onclick=()=>$('night').scrollIntoView({block:'start'});
+let homeSerial=0,explicitDay=false,displayDay='',refreshAt='';
 async function home(){
  const serial=++homeSerial;
- if(!$('when').textContent){
-  $('when').textContent=long(localDay());
-  $('whats').textContent='Side Streets';
- }
- await Promise.all([ensureGalleries(),ensureMuseums()]);
- if(serial!==homeSerial||$('front').hidden)return;
+ const data=D;
+ await Promise.all([ensureGalleries(),ensureMuseums(),...calendars.map(key=>calendar(data,key))]);
+ if(serial!==homeSerial||$('front').hidden||D!==data)return;
  const base=localDay(),now=localTime();
  displayDay=base;
- const dates=days.filter(d=>d>=base);
- if(!dates.includes(homeDay)){homeDay=dates[0]||base;explicitDay=false}
- if(!explicitDay)homeDay=dates[0]||base;
- let selected=issueSelection(homeDay,homeDay===base?now:'');
- if(!explicitDay&&!selected.length&&homeDay===base&&dates.includes(plusDays(base,1))){
-  const tomorrow=issueSelection(plusDays(base,1),'');
-  if(tomorrow.length){homeDay=plusDays(base,1);selected=tomorrow}
+ city=assemble(now);
+ const missing=calendars.filter(k=>!Array.isArray(D[k])).map(k=>sections[k==='books'?'books-talks':k]);
+ if(!museums)missing.push('Museums');
+ if(!galleryData)missing.push('Galleries');
+ if(!D.rows.length)missing.push('Cinema');
+ $('deskNotice').hidden=!missing.length;
+ $('deskNotice').innerHTML=missing.length?esc(missing.join(', '))+' listings unavailable. <button type="button" id="reloadDesk">Try again</button>':'';
+ refreshAt=[...city.timed.filter(x=>x.date===base).map(x=>x.end||x.time),...museumWindows(base).map(s=>s.end),'17:00','17:30'].filter(t=>t>now).sort()[0]||'';
+ const target=areaView()?location.hash:'';
+ if(areaRoute!==target){
+  areaRoute=target;areaDate='';areaSection='';
+  if(target)browseBorough='';
+  if($('weeklyArt'))$('weeklyArt').open=false;
  }
+ const active=directory();
+ areaPage(active);
+ if(target)return;
+ if(!explicitDay||!days.includes(homeDay)||homeDay<base)homeDay=periodStart();
+ picked=highlights(homeDay,now);
+ $('whats').textContent='What’s on '+dayLabel(homeDay,base);
  $('when').textContent=long(homeDay)+', '+homeDay.slice(0,4);
- $('whats').textContent=selected.length?(dailyIssue[homeDay]?'What’s on ':'On the calendar ')+dayLabel(homeDay,base):'The calendar';
- $('dates').hidden=!dates.length;
  const dateButtons=days.map(d=>'<button data-date="'+d+'" aria-pressed="'+(d===homeDay)+'" aria-label="'+long(d)+'"'+(d<base?' disabled':'')+'>'+weekday(d)+'<b>'+Number(d.slice(-2))+'</b></button>').join('');
  if($('dates').innerHTML!==dateButtons){
   const restore=$('dates').contains(document.activeElement);
   $('dates').innerHTML=dateButtons;
   if(restore)$('dates').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
  }
- $('daily').hidden=!selected.length;
- $('daily').classList.toggle('single',selected.length===1);
- const copy=selected.length?coverStory(selected[0],true)+(selected.length>1?'<div class="secondaries">'+selected.slice(1).map(x=>coverStory(x,false)).join('')+'</div>':''):'';
- const teasers=frontGuides(selected,periodStart(),ahead?'':now);
- if(copy!==lastCover){$('daily').innerHTML=copy;lastCover=copy}
- if(teasers!==lastTeasers){$('frontGuides').innerHTML=teasers;lastTeasers=teasers}
- $('deskNotice').hidden=!!museums&&!!dates.length;
- $('deskNotice').innerHTML=!museums?'Museum listings unavailable. <button type="button" id="reloadDesk">Try again</button>':!dates.length?'Cinema schedule awaiting update.':'';
- refreshAt=[...D.rows.filter(r=>r.date===base).map(r=>r.time),...museumWindows(base).map(s=>s.end),...selected.filter(x=>homeDay===base&&x.slot).map(x=>x.slot.end)].filter(t=>t>now).sort()[0]||'';
+ $('daily').classList.toggle('single',picked.length<=1);
+ $('daily').innerHTML=picked.length?story(picked[0],true)+(picked.length>1?'<div class="secondaries">'+picked.slice(1,3).map(x=>story(x,false)).join('')+'</div>':''):'<p>No more highlights for this date.</p>';
+ $('extras').hidden=picked.length<=3;
+ $('extras').innerHTML=picked.slice(3).map(x=>story(x,false)).join('');
+ evening();
+ $('toNight').hidden=$('night').hidden;
+ $('toNight').textContent=$('nightName').textContent+' ↓';
+ $('frontGuides').innerHTML=frontGuides(picked,periodStart(),ahead?'':now);
 }
 $('deskNotice').onclick=e=>{if(e.target.id==='reloadDesk')home()};
 function refreshHome(){
@@ -1142,7 +1477,6 @@ $('museumMobile').onchange=e=>{museum=e.target.value;drawMuseums()};
 // calendar rules. Times are local to the venue. A date override replaces the
 // regular window for the same program, including for early holiday closings.
 const guideRules={
- 'free':'Free admission & screenings · Eligibility and reservations as listed',
  'last-chance':'Exhibitions closing & film runs ending in the selected week',
  'off-hours':'Museums open until 7 pm or later · Films before 10 am or from 10 pm'
 };
@@ -1205,8 +1539,6 @@ const announcedEnds=new Map([
  ['https://filmforum.org/film/the-friends-house-is-here','2026-12-31'],
  ['https://filmforum.org/film/trouble-in-paradise','2026-12-31']
 ]);
-// BPL public calendar programs are free unless otherwise specified.
-const freeLibraryFilm=r=>r.adapter==='bpl'&&r.film_url?.startsWith('https://www.bklynlibrary.org/calendar/')&&r.free!==false&&!r.admission;
 function guideEntries(key,start,stop,now){
  const items=[],runs=new Map(),future=(date,t)=>date>start||t>=now;
  if(key==='last-chance'&&galleryData)for(const r of galleryData.shows){
@@ -1220,9 +1552,9 @@ function guideEntries(key,start,stop,now){
  }else if(museums){
   for(let date=start;date<=stop;date=plusDays(date,1)){
    for(const s of museumWindows(date)){
-    if((key==='free'?!s.free:s.end<'19:00')||!future(date,s.end)||date===start&&s.end===now)continue;
+    if(s.end<'19:00'||!future(date,s.end)||date===start&&s.end===now)continue;
     const venue=museums.venues[s.v];
-    items.push({...s,date,kind:'museum',venue,title:venue.name,href:s.link||visits[s.v].visit||venue.url,sort:key==='free'?s.start:s.end});
+    items.push({...s,date,kind:'museum',venue,title:venue.name,href:s.link||visits[s.v].visit||venue.url,sort:s.end});
    }
   }
  }
@@ -1237,7 +1569,7 @@ function guideEntries(key,start,stop,now){
    const end=r.final_screening===true?r.date:r.run_end||announcedEnds.get(href);
    if(end&&/^\d{4}-\d{2}-\d{2}$/.test(end))run.end=end;
    run.shows.push(r);
-  }else if(future(r.date,r.time)&&(key==='free'?(r.free===true||r.admission==='free'||freeLibraryFilm(r)):(r.time<'10:00'||r.time>='22:00'))){
+  }else if(future(r.date,r.time)&&(r.time<'10:00'||r.time>='22:00')){
    items.push(entry);
   }
  }
@@ -1526,30 +1858,14 @@ async function openCalendar(music,stage){
  $('bookSearch').placeholder=stage?'Show, artist or venue':music?'Artist, composer, work or venue':'Author, title, venue or street';
  $('bookSearch').setAttribute('aria-label',stage?'Search performances':music?'Search music':'Search books and talks');
  const key=stage?'performance':music?'music':'books';
- const ticket=++bookSerial, start=days[0];
- let rows=D[key];
+ const ticket=++bookSerial;
  bookRows=[];bookDate='';bookStatus='';$('bookSearch').value='';
  $('bookList').textContent='Loading events…';$('bookCount').textContent='';
- if(!Array.isArray(rows)&&!ahead){
-  try{
-   const seed=await fetch('./'+key+'.json',{cache:'no-cache'}).then(r=>r.json());
-   if(ticket!==bookSerial||$('bookGuide').hidden)return;
-   if(seed.monday===start){rows=seed[key];if(stage)stageChecked=seed.checked;}
-  }catch{if(ticket!==bookSerial)return}
- }
+ const rows=await calendar(D,key);
+ if(ticket!==bookSerial||$('bookGuide').hidden)return;
+ if(stage)stageChecked=D.stageChecked;
  if(!Array.isArray(rows))bookStatus='The reviewed calendar for this week is unavailable.';
- else {
-  bookRows=rows.filter(r=>{
-   try{
-    const u=new URL(r.url), sites=stage?stageSites:music?musicSites:bookSites;
-    return days.includes(r.date)&&r.date>=periodStart()&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(r.time)&&
-     u.protocol==='https:'&&!u.username&&!u.password&&Object.hasOwn(sites,r.source)&&
-     (u.host===sites[r.source]||(!music&&r.source==='kgb'&&u.host==='redroomnyc.com'))&&
-     (!music||['Set','Show','Doors'].includes(r.kind))&&
-     [r.title,r.address,r.area,r.venue,music||stage?r.genre:r.subject,r.admission].every(v=>typeof v==='string'&&v.trim());
-   }catch{return false}
-  }).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
- }
+ else bookRows=calendarRows(key,rows);
  const names=(key,rows=bookRows)=>[...new Set(rows.map(r=>r[key]))].sort((a,b)=>a.localeCompare(b));
  const options=items=>items.map(v=>'<option>'+esc(v)+'</option>').join('');
  const filter=(id,v,label=v)=>'<button data-id="'+id+'" data-choice="'+esc(v)+'">'+esc(label)+'</button>';
@@ -1591,10 +1907,12 @@ function groupSets(items,stage=false){
  }
  return result;
 }
+const performanceTicket=s=>/^https:\/\/(?:shop\.joyce\.org\/\d+\/\d+|www\.nytw\.org\/choose-seats\/\?event=[\w+%.-]+&instance_id=\d+|irishrep\.org\/whats-on\/book\?instanceId=\d+&entryId=\d+)$/.test(s.ticket||'')?s.ticket:s.url;
+const musicTicket=s=>/^https:\/\/(?:vv\.squadup\.com\/artists\/|www\.ticketmaster\.com\/)/.test(s.ticket||'')?s.ticket:s.url;
 function stageItem(r){
  const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([r.venue,r.address,r.borough,'NY'].join(', '));
  const curtain=s=>{
-  const dest=/^https:\/\/(?:shop\.joyce\.org\/\d+\/\d+|www\.nytw\.org\/choose-seats\/\?event=[\w+%.-]+&instance_id=\d+|irishrep\.org\/whats-on\/book\?instanceId=\d+&entryId=\d+)$/.test(s.ticket||'')?s.ticket:s.url;
+  const dest=performanceTicket(s);
   const notes=[s.access,s.availability?s.availability+(stageChecked?' as of '+short(stageChecked):' when checked'):''].filter(Boolean);
   return '<span class="curtain"><a href="'+esc(dest)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc([s.title,long(s.date),time(s.time)].join(' · '))+'"><time datetime="'+s.date+'T'+s.time+'">'+time(s.time).toLowerCase()+'</time></a>'+notes.map(v=>'<small>'+esc(v)+'</small>').join('')+'</span>';
  };
@@ -1604,7 +1922,7 @@ function stageItem(r){
 function concertItem(r){
  const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([r.venue,r.address,r.borough,'NY'].join(', '));
  const show=s=>{
-  const link=/^https:\/\/(?:vv\.squadup\.com\/artists\/|www\.ticketmaster\.com\/)/.test(s.ticket||'')?s.ticket:s.url;
+  const link=musicTicket(s);
   return '<a target="_blank" rel="noopener noreferrer" href="'+esc(link)+'" aria-label="'+esc([s.title,s.kind,time(s.time)].join(' · '))+'"><time datetime="'+s.date+'T'+s.time+'">'+time(s.time).toLowerCase()+'</time></a>';
  };
  const label=r.kind==='Doors'?'Doors':r.kind==='Set'?(r.sessions.length===1?'Set':'Sets'):'';
@@ -1670,7 +1988,7 @@ $('find').onclick=()=>{if(!$('bookGuide').hidden){$('bookSearch').focus();$('boo
 window.addEventListener('hashchange',route);
 buttons.forEach((el,i)=>el.onclick=()=>{
  if(!editions[i]||ahead===(i===1))return;
- selectWeek(i);homeDay=day;explicitDay=false;galleryMode='current';route();
+ selectWeek(i);homeDay=day;areaDate='';areaSection='';explicitDay=false;galleryMode='current';route();
 });
 function rollover(){if(!document.hidden&&today!==localDay())location.reload()}
 document.addEventListener('visibilitychange',rollover);
