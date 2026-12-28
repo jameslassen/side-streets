@@ -85,5 +85,192 @@
       "url": "https://www.anthroposophynyc.org/events/poetry-evenings-84fbt-9hfbm-3b5gn",
       "note": "Local poets read their own work at the Rudolf Steiner Bookstore."
     }
-  ]
+  ],
+  "next": {
+    "monday": "2027-01-04",
+    "books": [
+      {
+        "source": "mc",
+        "date": "2027-01-04",
+        "time": "18:30",
+        "title": "International Literature Book Club with Yvonne",
+        "venue": "McNally Jackson SoHo",
+        "address": "134 Prince Street",
+        "area": "SoHo",
+        "borough": "Manhattan",
+        "subject": "Book clubs",
+        "admission": "Check admission",
+        "url": "https://mcnallyjackson.com/event/2027-01-04/international-literature-book-club-yvonne"
+      },
+      {
+        "source": "mc",
+        "date": "2027-01-04",
+        "time": "18:30",
+        "title": "Short(er) Slavic Novels Book Club with Arya",
+        "venue": "McNally Jackson Downtown Brooklyn",
+        "address": "445 Albee Square West",
+        "area": "Downtown Brooklyn",
+        "borough": "Brooklyn",
+        "subject": "Book clubs",
+        "admission": "Ticketed",
+        "url": "https://mcnallyjackson.com/event/2027-01-04/shorter-slavic-novels-book-club-arya"
+      },
+      {
+        "source": "rh",
+        "date": "2027-01-04",
+        "time": "19:00",
+        "title": "Reading Rhythms Williamsburg: January 4th",
+        "venue": "Recess Grove",
+        "address": "327 Grand St",
+        "area": "Williamsburg",
+        "borough": "Brooklyn",
+        "subject": "Reading parties",
+        "admission": "Ticketed",
+        "url": "https://readingrhythms.co/events/williamsburg/reading-rhythms-williamsburg-january-4th-jan-5-854d2113/"
+      },
+      {
+        "source": "bw",
+        "date": "2027-01-05",
+        "time": "18:00",
+        "title": "Double Launch Event with ELLIE OWENS and MORGAN SHAMY",
+        "venue": "Books of Wonder",
+        "address": "42 West 17th Street",
+        "area": "Flatiron",
+        "borough": "Manhattan",
+        "subject": "Children & YA",
+        "admission": "Free",
+        "url": "https://booksofwonder.com/blogs/upcoming-events/double-launch-event-with-ellie-owens-and-morgan-shamy"
+      },
+      {
+        "source": "green",
+        "date": "2027-01-05",
+        "time": "19:00",
+        "title": "Fantasy Book Group",
+        "venue": "BierWax",
+        "address": "556 Vanderbilt Ave",
+        "area": "Prospect Heights",
+        "borough": "Brooklyn",
+        "subject": "Book clubs",
+        "admission": "Free",
+        "url": "https://greenlightbookstore.com/event/2027-01-05/fantasy-book-group"
+      },
+      {
+        "source": "an",
+        "date": "2027-01-05",
+        "time": "19:00",
+        "title": "Holy Nights: From Kings to Shepherds - A Lifelong Journey",
+        "venue": "Anthroposophy NYC",
+        "address": "138 West 15th Street",
+        "area": "Chelsea",
+        "borough": "Manhattan",
+        "subject": "Talks",
+        "admission": "Free",
+        "url": "https://www.anthroposophynyc.org/events/holy-nights-candle-making-rpts9-3w9xx-t2hlr"
+      },
+      {
+        "source": "mc",
+        "date": "2027-01-05",
+        "time": "19:00",
+        "title": "Literary Black Book Club with Genay",
+        "venue": "McNally Jackson Downtown Brooklyn",
+        "address": "445 Albee Square West",
+        "area": "Downtown Brooklyn",
+        "borough": "Brooklyn",
+        "subject": "Book clubs",
+        "admission": "Ticketed",
+        "url": "https://mcnallyjackson.com/event/2027-01-05/literary-black-book-club-genay"
+      },
+      {
+        "source": "green",
+        "date": "2027-01-06",
+        "time": "18:00",
+        "title": "Young Adult Book Group",
+        "venue": "Greenlight Bookstore",
+        "address": "686 Fulton Street",
+        "area": "Fort Greene",
+        "borough": "Brooklyn",
+        "subject": "Children & YA",
+        "admission": "Free",
+        "url": "https://greenlightbookstore.com/event/2027-01-06/young-adult-book-group"
+      },
+      {
+        "source": "rh",
+        "date": "2027-01-06",
+        "time": "18:30",
+        "title": "Craft & Listen: An Audiobook and Crafting Reading Party!: Long Island City",
+        "venue": "Greats of Craft LIC",
+        "address": "10-15 43rd Ave",
+        "area": "Long Island City",
+        "borough": "Queens",
+        "subject": "Reading parties",
+        "admission": "Ticketed",
+        "url": "https://readingrhythms.co/events/queens/craft-listen-an-audiobook-and-crafting-reading-party-long-island-city-jan-6-edda11b0/"
+      },
+      {
+        "source": "mc",
+        "date": "2027-01-07",
+        "time": "19:00",
+        "title": "2666 in 6 (Months): Session IV",
+        "venue": "McNally Jackson Seaport",
+        "address": "4 Fulton Street",
+        "area": "Seaport",
+        "borough": "Manhattan",
+        "subject": "Book clubs",
+        "admission": "Ticketed",
+        "url": "https://mcnallyjackson.com/event/2027-01-07/2666-6-months-session-iv"
+      },
+      {
+        "source": "bc",
+        "date": "2027-01-08",
+        "time": "19:00",
+        "title": "112th: January LitWit's Book Club",
+        "venue": "Book Culture (112th St)",
+        "address": "536 W. 112th St.",
+        "area": "Morningside Heights",
+        "borough": "Manhattan",
+        "subject": "Book clubs",
+        "admission": "Check admission",
+        "url": "https://bookculture.com/event/2027-01-08/112th-january-litwits-book-club"
+      },
+      {
+        "source": "word",
+        "date": "2027-01-08",
+        "time": "19:30",
+        "title": "What's the Word Open Mic in Brooklyn",
+        "venue": "WORD Brooklyn",
+        "address": "126 Franklin Street",
+        "area": "Greenpoint",
+        "borough": "Brooklyn",
+        "subject": "Open mic",
+        "admission": "Free",
+        "url": "https://wordbookstores.com/event/2027-01-08/whats-word-open-mic-brooklyn"
+      },
+      {
+        "source": "ph",
+        "date": "2027-01-09",
+        "time": "12:00",
+        "title": "Riverside Poetry Reading Group – January",
+        "venue": "Poets House",
+        "address": "10 River Terrace",
+        "area": "Battery Park City",
+        "borough": "Manhattan",
+        "subject": "Poetry",
+        "admission": "Free",
+        "url": "https://poetshouse.org/event/riverside-poetry-reading-group-january-27/"
+      },
+      {
+        "source": "ph",
+        "date": "2027-01-09",
+        "time": "14:00",
+        "title": "Showcase Community Reading",
+        "venue": "Poets House",
+        "address": "10 River Terrace",
+        "area": "Battery Park City",
+        "borough": "Manhattan",
+        "subject": "Poetry",
+        "admission": "Free",
+        "url": "https://poetshouse.org/event/showcase-community-reading-jan9/"
+      }
+    ]
+  }
 }
