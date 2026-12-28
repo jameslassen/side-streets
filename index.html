@@ -1082,9 +1082,10 @@ document.addEventListener('click',async e=>{
  if(!b||b.disabled)return;
  e.stopPropagation();
  const index=Number(b.dataset.switch),target=b.dataset.pick;
- if(!editions[index]||target&&!editions[index].days.includes(target))return;
+ if(!editions[index]||target&&(!editions[index].days.includes(target)||target<today))return;
  const strip=b.closest('.days').id;
  selectWeek(index);
+ updateRange();
  explicitDay=true;
  homeDay=visitDay=target||periodStart();
  if(strip==='dates'||strip==='areaDays'){
@@ -2607,6 +2608,11 @@ for(const id of Object.keys(bookFilters))$(id).onchange=drawBooks;
 $('bookReset').onclick=()=>{for(const id of Object.keys(bookFilters))$(id).value='';bookDate='';$('bookSearch').value='';drawBooks()};
 $('bookList').onclick=e=>{if(e.target.id==='bookClear')$('bookReset').click()};
 
+function updateRange(){
+ const k=location.hash;
+ $('range').textContent=k==='#galleries'?'Galleries · New York':k==='#museums'?'Museums · New York':
+  k==='#cinema'||k==='#search'?(ahead?'Reviewed '+short(reviewed.reviewed):'Updated '+stamp(D.built)+' ET'):week;
+}
 function route(){
  const k=location.hash.slice(1),isCinema=k==='cinema'||k==='search',isMuseum=k==='museums',isGuide=guideKeys.includes(k),isGallery=k==="galleries",isMusic=k==="music",isStage=k==="performance",isBooks=k==="books-talks"||isMusic||isStage,soon=!isBooks&&!isGallery&&!isGuide&&!isMuseum&&!isCinema&&Object.hasOwn(sections,k);
  document.querySelectorAll('#sections a').forEach(a=>{if(a.hash==='#'+(isCinema?'cinema':k))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -2616,7 +2622,7 @@ function route(){
  $('front').hidden=isBooks||isGallery||isMuseum||isCinema||isGuide||soon;
  $('special').hidden=!isGuide;
  $('museumGuide').hidden=!isMuseum;
- $('range').textContent=isBooks?week:isGallery?'Galleries · New York':isCinema?(ahead?'Reviewed '+short(reviewed.reviewed):'Updated '+stamp(D.built)+' ET'):isMuseum?'Museums · New York':week;
+ updateRange();
  $('find').setAttribute('aria-label',areaView()?'Search calendar':isStage?'Search performances':isMusic?'Search music':isBooks?'Search books and talks':isGallery?'Search galleries':isGuide?'Search '+sections[k]:isMuseum?'Search exhibitions':'Search cinema listings');
  $('cinema').hidden=!isCinema;$('soon').hidden=!soon;
  document.title='Side Streets · '+(isBooks?sections[k]:isGallery?'Galleries':isCinema?'Cinema':isMuseum?'Museums':(soon||isGuide)?sections[k]:'New York');
