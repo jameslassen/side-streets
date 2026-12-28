@@ -1535,7 +1535,8 @@ const visits={
   hours:['Wed–Mon 10:30 am–5:30 pm','Last ticket one hour before closing','Closed Tue'],
   prices:['Adults $30 · Seniors 65+ $22','Students $17 · Ages 10–18 free','Under 10 not admitted'],
   access:['Free first Fri 5:30–9 pm except Jan & Sep','Pay what you wish Wed 1:30–5:30 pm · $5 minimum online, other amounts in person'],
-  special:['First Fridays','https://www.frick.org/programs/first_fridays']
+  special:['First Fridays','https://www.frick.org/programs/first_fridays'],
+  exceptions:[['2026-12-31','Dec 31 · 10:30 am–3 pm'],['2027-01-01','Jan 1 · Closed']]
  },
  morgan:{
   hours:['Tue–Thu, Sat–Sun 10:30 am–5 pm','Fri 10:30 am–8 pm','Closed Mon'],
@@ -1739,8 +1740,8 @@ const museumExceptions={
  '2026-12-28':{moma:'0930-1900',gug:'0930-1830',mom:'1200-1800'},
  '2026-12-29':{moma:'0930-1900',gug:'0930-1830',mom:'1200-1800',whitney:'1030-1800'},
  '2026-12-30':{moma:'0930-1900',gug:'0930-1830',mom:'1200-1800'},
- '2026-12-31':{met:'1000-1630',moma:'0930-1900',whitney:'1030-1700',bronx:'-',nag:'1000-1500',photo:'1030-1500',studio:null,jew:'1100-1600',mom:'1200-1600',ps1:'1200-1600',si:'1100-1500',newm:'1100-1700',queen:'1200-1500',gug:null,frick:null},
- '2027-01-01':{met:'-',moma:'0930-2030',whitney:'1030-2200',bronx:'-',nag:'-',photo:'-',studio:null,jew:'1100-1600',mom:'-',ps1:'-',si:'-',brook:'-',newm:'-',gug:null,frick:null,morgan:'-',queen:'-'},
+ '2026-12-31':{met:'1000-1630',moma:'0930-1900',whitney:'1030-1700',bronx:'-',nag:'1000-1500',photo:'1030-1500',studio:null,jew:'1100-1600',mom:'1200-1600',ps1:'1200-1600',si:'1100-1500',newm:'1100-1700',queen:'1200-1500',gug:null,frick:'1030-1500'},
+ '2027-01-01':{met:'-',moma:'0930-2030',whitney:'1030-2200',bronx:'-',nag:'-',photo:'-',studio:null,jew:'1100-1600',mom:'-',ps1:'-',si:'-',brook:'-',newm:'-',gug:null,frick:'-',morgan:'-',queen:'-'},
  '2027-01-08':{nag:'1000-2000'},
  '2027-02-05':{nag:'1000-2000'},
  '2027-05-03':{met:'-'}
@@ -2085,7 +2086,7 @@ const galleryHours={
   }
  }
 };
-const galleryExceptions={};
+const galleryExceptions={'2027-01-09':{'David Zwirner':{'52 Walker Street':null}}};
 const dayIndex=d=>new Date(d+'T12:00:00Z').getUTCDay();
 function windowFor(value,source,note=''){
  if(!value)return {state:'check',source,note:note||'Hours unconfirmed'};
