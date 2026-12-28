@@ -121,13 +121,14 @@ html{scroll-padding-top:90px}
 #list .fold>.boroughName+.fold>.region{padding-top:10px}
 #list .group:last-child{margin-bottom:18px}
 #list .film{grid-template-columns:minmax(0,10fr) minmax(0,11fr);gap:8px 18px;align-items:start;padding:14px 9px}
-.filmName{display:grid;grid-template-columns:16px 1fr;gap:3px 7px;align-items:baseline;text-align:left;width:100%}
-.filmName:before{content:"+";font:normal 1.18rem/1 var(--sans);color:var(--red)}
-.filmName[aria-expanded=true]:before{content:"−"}
-.filmName[aria-expanded=true] .title{color:var(--red)}
+.filmName{display:grid;grid-template-columns:30px minmax(0,1fr);margin-left:-7px;align-items:start;gap:2px 4px}
+.moreFilm{width:30px;height:32px;margin-top:-3px;grid-column:1;grid-row:1;align-self:start;color:var(--red);font:normal 1.25rem/1 var(--sans);display:grid;place-items:center}
+.moreFilm::before{content:"+"}.moreFilm[aria-expanded=true]::before{content:"−"}
+.moreFilm:hover{background:var(--wash)}.filmName .title{grid-column:2;grid-row:1;align-self:center}
+.filmName .title a{text-decoration:none}.filmName .title a:hover{text-decoration:underline}
 .byline{grid-column:2;font:italic 1.03rem/1.27 var(--serif);color:var(--muted);overflow-wrap:anywhere}
 #selection .byline{margin:-5px 0 9px}
-.program,.occasion{grid-column:1/-1;margin-left:23px}
+.program,.occasion{grid-column:1/-1;margin-left:27px}
 .occasion,.print{color:var(--red);font:600 .81rem/1.4 var(--sans)}
 .print{text-align:right;margin-bottom:3px}
 .program{padding:10px 0 2px;border-top:1px dotted var(--line)}
@@ -149,7 +150,7 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 .showings{min-width:0}.group .slot strong{padding-top:3px}
 @media(max-width:920px){
  #list .film{grid-template-columns:minmax(0,1fr);padding:12px 4px}
- .showings{padding-left:23px}.print{text-align:left}
+ .showings{padding-left:27px}.print{text-align:left}
  .times{gap:5px 17px}.times a{padding:6px 0}
  .byline{font-size:1rem}
 }
@@ -231,7 +232,7 @@ function film(r,shows,schedule){
  const more=source?'<blockquote>“'+esc(source.quote)+'” <cite>— '+url(source.film_url,v.name)+'</cite></blockquote>':'';
  const box=shows.find(x=>x.box);
  const link=url(r.film_url||v.url,r.film_url?'Program ↗':'Calendar ↗')+(box?' &nbsp; '+url(box.box,'Tickets ↗'):'');
- return '<div class="film"><button type="button" class="filmName" aria-expanded="false" aria-controls="'+panel+'"><span class="title">'+esc(title)+'</span>'+(meta?'<span class="byline">'+meta+'</span>':'')+'</button><div class="showings">'+schedule+'</div><div class="program" id="'+panel+'" hidden><div class="facts">'+(facts.length?'<span>'+facts.map(esc).join(' · ')+'</span>':'')+'<span>'+link+'</span></div>'+more+'</div>'+notes.map(note=>'<p class="occasion">'+esc(note)+'</p>').join('')+'</div>';
+ return '<div class="film"><div class="filmName"><button type="button" class="moreFilm" aria-label="Details for '+esc(title)+'" aria-expanded="false" aria-controls="'+panel+'"></button><span class="title">'+url(r.film_url||v.url,title)+'</span>'+(meta?'<span class="byline">'+meta+'</span>':'')+'</div><div class="showings">'+schedule+'</div><div class="program" id="'+panel+'" hidden><div class="facts">'+(facts.length?'<span>'+facts.map(esc).join(' · ')+'</span>':'')+'<span>'+link+'</span></div>'+more+'</div>'+notes.map(note=>'<p class="occasion">'+esc(note)+'</p>').join('')+'</div>';
 }
 function group(v,rows){
  const grouped=new Map();
@@ -264,12 +265,12 @@ function group(v,rows){
 const option=v=>'<button data-venue="'+esc(v)+'" aria-pressed="false"><span>'+(v?esc(V[v].name)+'<small>'+esc(V[v].area)+'</small>':'All cinemas')+'</span></button>';
 // Separate state for the directory and the schedule. A day change keeps both.
 const closed=()=>new Set([...boroughs,...districts.map(d=>'Manhattan/'+d)]);
-const folded={rail:closed(),list:closed()};
-function collapse(){
- folded.list=closed();folded.rail=closed();
+const folded={rail:closed(),list:new Set()};
+function resetGeography(){
+ folded.list.clear();folded.rail=closed();
  document.querySelectorAll('#rail details.fold').forEach(el=>{el.open=false});
 }
-function reveal(){folded.list=($('search').value.trim()||$('fmt').value)?new Set():closed();showVenue(venue);filters()}
+function reveal(){folded.list.clear();filters()}
 function fold(where,key,label,kind,inside){
  return '<details class="fold" data-key="'+esc(key)+'"'+(folded[where].has(key)?'':' open')+'><summary class="'+kind+'">'+esc(label)+'</summary>'+inside+'</details>';
 }
@@ -285,7 +286,7 @@ function geography(where,draw){
 }
 function showVenue(v){
  venue=v;
- if(!v&&!$('search').value.trim()&&!$('fmt').value)folded.list=closed();
+ if(!v)folded.list.clear();
  if(v){
   const {borough:b,district:d}=V[v];
   folded.list.delete(b);folded.list.delete(b+'/'+d);
@@ -326,10 +327,10 @@ function render(){
  document.querySelectorAll('[data-day]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.day===day));
  filters()
 }
-function reset(){collapse();venue='';$('fmt').value='';$('search').value='';day='';render()}
+function reset(){resetGeography();venue='';$('fmt').value='';$('search').value='';day='';render()}
 document.addEventListener('click',e=>{
  if(e.target.closest('a[href="#cinema"]')&&location.hash==='#cinema'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
-  e.preventDefault();window.scrollTo(0,0);return;
+  e.preventDefault();resetGeography();render();window.scrollTo(0,0);return;
  }
  if(e.target.closest('a[href="#home"]')&&!$('front').hidden&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
   e.preventDefault();return;
@@ -342,7 +343,7 @@ document.addEventListener('click',e=>{
   return;
  }
  let b=e.target.closest('button');if(!b)return;
- if(b.classList.contains('filmName')){
+ if(b.classList.contains('moreFilm')){
   const panel=$(b.getAttribute('aria-controls'));
   panel.hidden=!panel.hidden;
   b.setAttribute('aria-expanded',String(!panel.hidden));return;
@@ -384,7 +385,7 @@ function route(){
  $('front').hidden=isCinema||soon;$('cinema').hidden=!isCinema;$('soon').hidden=!soon;
  document.title='Side Streets · '+(isCinema?'Cinema':soon?sections[k]:'New York');
  if(isCinema){
-  collapse();day=homeDay;venue='';$('search').value='';$('fmt').value='';
+  resetGeography();day=homeDay;venue='';$('search').value='';$('fmt').value='';
   if(k==='search')day='';
   render();
  }else if(soon){
