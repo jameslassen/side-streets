@@ -97,6 +97,14 @@ aside button span{display:block}aside button[aria-pressed=true]{color:var(--red)
 .slot{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.slot+.slot{margin-top:8px;border-top:1px dotted var(--line);padding-top:8px}.slot strong{font:600 .9rem var(--sans);color:var(--red);white-space:nowrap}.times{flex:1;gap:6px 14px}
 .times a{text-decoration:none}.times a:hover{text-decoration:underline}.group .film{grid-template-columns:2fr 3fr}
 @media(max-width:920px){.group .film{grid-template-columns:1fr}.slot strong{min-width:60px}}
+
+.sky{background-blend-mode:normal;filter:contrast(1.08)}
+#categories small{white-space:nowrap;padding-left:3px}
+@media(min-width:741px){
+ #categories a:nth-child(n){font-size:clamp(1.36rem,2.9vw,2.25rem);padding-block:16px}
+ #when{font-size:clamp(1rem,1.95vw,1.53rem)}
+}
+@media(max-width:390px){#when{font-size:1.2rem}#categories a:nth-child(n){font-size:1.79rem}}
 </style>
 </head><body>
 <div class="wrap"><noscript>Enable JavaScript to see the current listings.</noscript>
@@ -259,7 +267,7 @@ function home(){
  $('when').textContent=long(homeDay)+', '+homeDay.slice(0,4);
  $('whats').textContent=homeDay===today?'What’s on today':'What’s on '+dt(homeDay,{weekday:'long'});
  $('dates').innerHTML=days.map(d=>'<button data-date="'+d+'" aria-pressed="'+(d===homeDay)+'" aria-label="'+long(d)+'">'+weekday(d)+'<b>'+Number(d.slice(-2))+'</b></button>').join('');
- $('categories').innerHTML=links.slice(0,6).map(([k,n])=>'<a href="#'+k+'">'+n+(k==='cinema'?'<b aria-label="'+list.length+' screenings">'+list.length+'</b>':'<small>Coming soon</small>')+'</a>').join('');
+ $('categories').innerHTML=links.slice(0,6).map(([k,n])=>'<a href="#'+k+'">'+n+(k==='cinema'?'<b aria-label="'+list.length+' screenings">'+list.length+'</b>':'<small>Soon</small>')+'</a>').join('');
  const chosen=(picks[homeDay]||[]).map(([title,blurb])=>[list.filter(r=>r.title===title),blurb]).filter(([rs])=>rs.length);
  if(chosen.length<3){
   const used=new Set();chosen.length=0;
