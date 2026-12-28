@@ -1367,7 +1367,7 @@ function galleryOptions(){
  if(rows.some(r=>r.neighborhood===before[0]))$('gArea').value=before[0];
  if(names.includes(before[1]))$('gName').value=before[1];
  const option=(id,value,label=value)=>'<button data-select="'+id+'" data-filter="'+esc(value)+'">'+esc(label)+'</button>';
- const section=(label,id,items,first='')=>'<details class="fold '+(id==='gName'?'gByName':'gByArea')+'"><summary><span class="gLabel">'+esc(label)+'<small></small></span><span class="num" aria-hidden="true">'+items.length+'</span></summary>'+first+items.map(x=>option(id,x)).join('')+'</details>';
+ const section=(label,id,items,first='')=>'<details '+(id==='gArea'?'open ':'')+'class="fold '+(id==='gName'?'gByName':'gByArea')+'"><summary><span class="gLabel">'+esc(label)+'<small></small></span><span class="num" aria-hidden="true">'+items.length+'</span></summary>'+first+items.map(x=>option(id,x)).join('')+'</details>';
  $('galleryRail').innerHTML='<div class="kicker">Neighborhoods</div>'+option('gArea','','All areas')+groups.map(([b,items])=>section(b,'gArea',items)).join('')+section('Galleries','gName',names,option('gName','','All galleries'));
 }
 function reception(r,d){
