@@ -420,7 +420,7 @@ function museumDirectory(){
  const option=v=>'<button data-museum="'+esc(v)+'" aria-pressed="'+(!v)+'"><span>'+(v?esc(venues[v].name)+'<small>'+esc(venues[v].area)+'</small>':'All museums')+'</span></button>';
  $('museumRail').innerHTML='<div class="kicker">By museum</div>'+option('')+geography('rail',option,museumZones,closed());
  $('museumMobile').innerHTML='<option value="">All museums</option>'+museumZones.map(({b,d,keys})=>'<optgroup label="'+esc(d?b+' · '+d:b)+'">'+keys.map(v=>'<option value="'+esc(v)+'">'+esc(venues[v].name)+'</option>').join('')+'</optgroup>').join('');
- $('museumCredit').textContent='Selected exhibitions · Checked '+fullDate(museums.verified);
+ $('museumCredit').textContent='Selected exhibitions · Updated '+fullDate(museums.updated||museums.verified);
 }
 function museumSelection(){
  const words=norm($('museumSearch').value.trim()).split(/\s+/);
