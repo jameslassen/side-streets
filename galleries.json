@@ -2,6 +2,16 @@
   "date": "2026-12-28",
   "shows": [
     {
+      "gallery": "Ellie Rines Gallery",
+      "title": "Wretched Mirror",
+      "address": "46 Walker Street",
+      "neighborhood": "Tribeca",
+      "start": "2026-12-04",
+      "end": "2027-01-30",
+      "url": "https://56henry.nyc/exhibitions/wretched-mirror/",
+      "verified": "2026-12-28"
+    },
+    {
       "gallery": "Gagosian",
       "title": "Friends and Legends: The Collection of Michael Chow",
       "address": "980 Madison at 76th Street",
@@ -53,6 +63,39 @@
       "verified": "2026-12-28"
     },
     {
+      "gallery": "Karma",
+      "title": "Hughie Lee-Smith: Curtain Call: Late Works 1988–99",
+      "address": "38 White Street",
+      "neighborhood": "Tribeca",
+      "start": "2027-01-15",
+      "end": "2027-03-13",
+      "url": "https://karmakarma.org/exhibitions/hughie-lee-smith-tribeca-2027/",
+      "verified": "2026-12-28",
+      "reception": "2027-01-15 18:00–20:00 America/New_York"
+    },
+    {
+      "gallery": "Karma",
+      "title": "Thaddeus Mosley: Radial Forms: Early Work 1954–68",
+      "address": "38 White Street",
+      "neighborhood": "Tribeca",
+      "start": "2026-11-13",
+      "end": "2027-01-09",
+      "url": "https://karmakarma.org/exhibitions/thaddeus-mosley-tribeca-2026/",
+      "verified": "2026-12-28",
+      "reception": "2026-11-13 18:00–20:00 America/New_York"
+    },
+    {
+      "gallery": "Karma",
+      "title": "Xiao Jiang: Outside In",
+      "address": "549 West 26th Street",
+      "neighborhood": "Chelsea",
+      "start": "2027-01-07",
+      "end": "2027-02-13",
+      "url": "https://karmakarma.org/exhibitions/xiao-jiang-chelsea-2027/",
+      "verified": "2026-12-28",
+      "reception": "2027-01-07 18:00–20:00 America/New_York"
+    },
+    {
       "gallery": "Matthew Marks",
       "title": "101 DRAWINGS",
       "address": "523 West 24th Street",
@@ -80,6 +123,56 @@
       "start": null,
       "end": "2027-01-23",
       "url": "https://matthewmarks.com/exhibitions/wade-guyton-sculpture-10-26",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Alexander Gray Associates",
+      "title": "Luis Camnitzer: A Perfect Circular Horizon",
+      "address": "384 Broadway",
+      "neighborhood": "Tribeca",
+      "start": "2027-01-05",
+      "end": "2027-02-06",
+      "url": "https://www.alexandergray.com/exhibitions/919-luis-camnitzer-a-perfect-circular-horizon/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Andrew Kreps Gallery",
+      "title": "Ed Rossbach: Living Matter is Irritable",
+      "address": "55 Walker Street",
+      "neighborhood": "Tribeca",
+      "start": "2027-01-08",
+      "end": "2027-02-27",
+      "url": "https://www.andrewkreps.com/exhibitions/ed-rossbach",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Andrew Kreps Gallery",
+      "title": "Raymond Saunders: Beauty As Gift",
+      "address": "394 Broadway & 22 Cortlandt Alley",
+      "neighborhood": "Tribeca",
+      "start": "2027-01-08",
+      "end": "2027-02-27",
+      "url": "https://www.andrewkreps.com/exhibitions/raymond-saunders6",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Bortolami",
+      "title": "Ugo Mulas: Verifiche",
+      "address": "39 Walker Street, Upstairs",
+      "neighborhood": "Tribeca",
+      "start": "2027-01-08",
+      "end": "2027-02-13",
+      "url": "https://www.bortolamigallery.com/exhibitions/verifiche",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Bortolami",
+      "title": "Richard Jackson: WRETCHED EXCESS",
+      "address": "39 Walker Street",
+      "neighborhood": "Tribeca",
+      "start": "2027-01-08",
+      "end": "2027-02-13",
+      "url": "https://www.bortolamigallery.com/exhibitions/wretched-excess",
       "verified": "2026-12-28"
     },
     {
@@ -114,6 +207,26 @@
       "url": "https://www.davidzwirner.com/exhibitions/2027/rene-daniels",
       "verified": "2026-12-28",
       "reception": "2027-01-14 18:00–20:00 America/New_York"
+    },
+    {
+      "gallery": "Derek Eller Gallery",
+      "title": "Areum Yang: Meet Me at 12",
+      "address": "38 Walker Street",
+      "neighborhood": "Tribeca",
+      "start": "2026-11-20",
+      "end": "2027-01-09",
+      "url": "https://www.derekeller.com/exhibitions/areum-yang3",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Derek Eller Gallery",
+      "title": "North Room: David Dupuis",
+      "address": "38 Walker Street",
+      "neighborhood": "Tribeca",
+      "start": "2026-11-20",
+      "end": "2027-01-09",
+      "url": "https://www.derekeller.com/exhibitions/north-room-david-dupuis",
+      "verified": "2026-12-28"
     },
     {
       "gallery": "Hauser & Wirth",
@@ -166,6 +279,27 @@
       "verified": "2026-12-28"
     },
     {
+      "gallery": "Howard Greenberg Gallery",
+      "title": "William Klein: Vintage + Fashion + (1926 - 2026)",
+      "address": "41 East 57th Street, Suite 801",
+      "neighborhood": "Midtown East",
+      "start": "2026-11-19",
+      "end": "2027-01-27",
+      "url": "https://www.howardgreenberg.com/exhibitions/200-william-klein-vintage-fashion-1926-2026/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Luhring Augustine",
+      "title": "Larry Clark, Lee Friedlander, Jack Pierson",
+      "address": "531 West 24th Street",
+      "neighborhood": "Chelsea",
+      "start": "2027-01-20",
+      "end": "2027-02-27",
+      "url": "https://www.luhringaugustine.com/exhibitions/larry-clark-lee-friedlander-jack-pierson",
+      "verified": "2026-12-28",
+      "reception": "2027-01-21 18:00–20:00 America/New_York"
+    },
+    {
       "gallery": "Marian Goodman",
       "title": "Nairy Baghramian: nameless",
       "address": "385 Broadway",
@@ -193,6 +327,106 @@
       "start": "2027-01-29",
       "end": "2027-04-17",
       "url": "https://www.mariangoodman.com/exhibitions/642-carmen-de-monteflores/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Miles McEnery Gallery",
+      "title": "Daniel Rich",
+      "address": "511 West 22nd Street",
+      "neighborhood": "Chelsea",
+      "start": "2026-11-05",
+      "end": "2027-01-09",
+      "url": "https://www.milesmcenery.com/exhibitions/daniel-rich4",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Miles McEnery Gallery",
+      "title": "Inka Essenhigh",
+      "address": "515 West 22nd Street",
+      "neighborhood": "Chelsea",
+      "start": "2026-11-05",
+      "end": "2027-01-09",
+      "url": "https://www.milesmcenery.com/exhibitions/inka-essenhigh5",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Miles McEnery Gallery",
+      "title": "Karel Funk",
+      "address": "525 West 22nd Street",
+      "neighborhood": "Chelsea",
+      "start": "2026-11-05",
+      "end": "2027-01-09",
+      "url": "https://www.milesmcenery.com/exhibitions/karel-funk",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Miles McEnery Gallery",
+      "title": "Natural Order",
+      "address": "520 West 21st Street",
+      "neighborhood": "Chelsea",
+      "start": "2026-11-05",
+      "end": "2027-01-09",
+      "url": "https://www.milesmcenery.com/exhibitions/natural-order",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Norr Cohan",
+      "title": "Claudia Alarcón & Silät",
+      "address": "48 Walker Street",
+      "neighborhood": "Tribeca",
+      "start": "2027-02-19",
+      "end": "2027-03-27",
+      "url": "https://www.norrcohan.com/gallery-exhibitions/claudia-alarcon-silat2",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Norr Cohan",
+      "title": "Naudline Pierre",
+      "address": "48 Walker Street",
+      "neighborhood": "Tribeca",
+      "start": "2027-04-02",
+      "end": "2027-05-01",
+      "url": "https://www.norrcohan.com/gallery-exhibitions/naudline-pierre3",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Norr Cohan",
+      "title": "Toshiko Takaezu: Moons",
+      "address": "52 Walker Street, 2nd Floor",
+      "neighborhood": "Tribeca",
+      "start": "2027-01-08",
+      "end": "2027-02-13",
+      "url": "https://www.norrcohan.com/gallery-exhibitions/toshiko-takaezu4",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Norr Cohan",
+      "title": "Trenton Doyle Hancock: Loyal and True",
+      "address": "48 Walker Street",
+      "neighborhood": "Tribeca",
+      "start": "2027-01-08",
+      "end": "2027-02-13",
+      "url": "https://www.norrcohan.com/gallery-exhibitions/trenton-doyle-hancock10",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Norr Cohan",
+      "title": "Yinka Shonibare: Botany",
+      "address": "48 Walker Street",
+      "neighborhood": "Tribeca",
+      "start": "2027-05-08",
+      "end": "2027-06-19",
+      "url": "https://www.norrcohan.com/gallery-exhibitions/yinka-shonibare2",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Ortuzar",
+      "title": "Takako Yamaguchi: New Paintings",
+      "address": "5 White Street",
+      "neighborhood": "Tribeca",
+      "start": "2026-11-05",
+      "end": "2027-01-09",
+      "url": "https://www.ortuzar.com/exhibitions/takako-yamaguchi3",
       "verified": "2026-12-28"
     },
     {
@@ -234,6 +468,99 @@
       "end": "2027-02-20",
       "url": "https://www.paulacoopergallery.com/exhibitions/terry-adkins-harmonic-proportion",
       "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Petzel",
+      "title": "Nora Kapfer",
+      "address": "520 West 25th Street",
+      "neighborhood": "Chelsea",
+      "start": "2027-01-07",
+      "end": "2027-02-06",
+      "url": "https://www.petzel.com/exhibitions/nora-kapfer",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Petzel",
+      "title": "Tschabalala Self: Tools of Worship",
+      "address": "520 West 25th Street",
+      "neighborhood": "Chelsea",
+      "start": "2026-11-05",
+      "end": "2027-01-30",
+      "url": "https://www.petzel.com/exhibitions/tschabalala-self2",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "P·P·O·W",
+      "title": "Portia Munson: Her Chamber",
+      "address": "390 Broadway, 2nd Floor",
+      "neighborhood": "Tribeca",
+      "start": "2027-01-15",
+      "end": "2027-02-20",
+      "url": "https://www.ppowgallery.com/exhibitions/portia-munson6",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "P·P·O·W",
+      "title": "Vincent Desiderio: Comedia",
+      "address": "392 Broadway",
+      "neighborhood": "Tribeca",
+      "start": "2027-01-15",
+      "end": "2027-02-27",
+      "url": "https://www.ppowgallery.com/exhibitions/vincent-desiderio",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Sean Kelly",
+      "title": "Brian Rochefort: Backbone of the Night",
+      "address": "475 Tenth Avenue",
+      "neighborhood": "Hudson Yards",
+      "start": "2027-01-15",
+      "end": "2027-02-27",
+      "url": "https://www.skny.com/exhibitions/brian-rochefort2",
+      "verified": "2026-12-28",
+      "reception": "2027-01-14 18:00–20:00 America/New_York"
+    },
+    {
+      "gallery": "Tanya Bonakdar Gallery",
+      "title": "Wong Ping: HOLE 19",
+      "address": "521 West 21st Street",
+      "neighborhood": "Chelsea",
+      "start": "2027-01-14",
+      "end": "2027-02-25",
+      "url": "https://www.tanyabonakdargallery.com/exhibitions/982-wong-ping-hole-19-tanya-bonakdar-gallery-new-york/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Tanya Bonakdar Gallery",
+      "title": "Amalia Pica",
+      "address": "521 West 21st Street",
+      "neighborhood": "Chelsea",
+      "start": "2027-01-14",
+      "end": "2027-02-25",
+      "url": "https://www.tanyabonakdargallery.com/exhibitions/983-amalia-pica-tanya-bonakdar-gallery-new-york/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Yancey Richardson",
+      "title": "Mary Lum: backwards and forwards",
+      "address": "525 West 22nd Street",
+      "neighborhood": "Chelsea",
+      "start": "2027-01-07",
+      "end": "2027-02-27",
+      "url": "https://www.yanceyrichardson.com/exhibitions/mary-lum5",
+      "verified": "2026-12-28",
+      "reception": "2027-01-07 18:00–20:00 America/New_York"
+    },
+    {
+      "gallery": "Yancey Richardson",
+      "title": "Omar Barquet: Syllables",
+      "address": "525 West 22nd Street",
+      "neighborhood": "Chelsea",
+      "start": "2027-01-07",
+      "end": "2027-02-27",
+      "url": "https://www.yanceyrichardson.com/exhibitions/omar-barquet3",
+      "verified": "2026-12-28",
+      "reception": "2027-01-07 18:00–20:00 America/New_York"
     }
   ]
 }
