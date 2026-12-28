@@ -397,16 +397,12 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
  #front .sectionHead>a{font-size:.82rem}
 }
 
-.days .weekRow{display:grid;grid-column:1/-1;grid-template-columns:minmax(112px,1.7fr) repeat(7,minmax(0,1fr));align-items:center}
-.days .weekRow.withFull{grid-template-columns:minmax(112px,1.7fr) repeat(8,minmax(0,1fr))}
+.days .weekRow{display:grid;grid-column:1/-1;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center}
+.days .weekRow.withFull{grid-template-columns:repeat(8,minmax(0,1fr))}
 .weekRow+.weekRow{border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
-.weekCaption{font:italic bold 1.13rem/1.16 var(--serif);text-align:left}
-.weekCaption small{display:block;margin-top:4px;font:normal .81rem var(--sans);color:var(--muted)}
 @media(max-width:740px){
  .days .weekRow{grid-template-columns:repeat(7,minmax(0,1fr))}
  .days .weekRow.withFull{grid-template-columns:repeat(8,minmax(0,1fr))}
- .weekCaption{grid-column:1/-1;display:flex;align-items:baseline;gap:9px;padding:2px 0 7px;font-size:1rem}
- .weekCaption small{margin:0}
 }
 body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#bookGuide:not([hidden]),#galleryGuide:not([hidden]) #galleryDates:not([hidden]),#museumGuide:not([hidden]) #museumDates:not([hidden])) #weekNav{display:none}
 /* Shared nameplate and section links */
@@ -541,11 +537,9 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 :is(#galleryTabs,#museumTabs).tabset button:nth-child(n):hover,.sectionPage .refine:hover{border-color:var(--ink)}
 :is(#galleryTabs,#museumTabs).tabset button[aria-pressed=true]:nth-child(n),.sectionPage .refine[aria-expanded=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .sectionPage .days,#cinema .days,#front #areaDays{display:block;padding:0;border:0;margin:0 0 13px}
-.days .weekRow,.days .weekRow.withFull{grid-template-columns:145px repeat(7,minmax(0,1fr));padding:8px 0;margin:0;gap:5px;border-top:1px solid var(--line)}
-.days .weekRow.withFull{grid-template-columns:145px repeat(8,minmax(0,1fr))}
+.days .weekRow,.days .weekRow.withFull{grid-template-columns:repeat(7,minmax(0,1fr));padding:8px 0;margin:0;gap:5px;border-top:1px solid var(--line)}
+.days .weekRow.withFull{grid-template-columns:repeat(8,minmax(0,1fr))}
 .weekRow:last-child{border-bottom:1px solid var(--line)}
-.weekRow .weekCaption{display:block;grid-column:auto;font:normal 1.12rem/1.1 var(--serif);letter-spacing:-.02em;padding:0}
-.weekRow .weekCaption small{font-size:.81rem;letter-spacing:0;margin-top:4px}
 .days .weekRow button{border:none;display:flex;align-items:center;justify-content:center;flex-direction:row;gap:6px;min-width:0;min-height:41px;border-radius:24px;padding:4px 0;font:normal .86rem/1 var(--sans);text-transform:none;color:var(--muted)}
 .days .weekRow button b{font:normal 1.25rem/1 var(--serif);color:var(--ink)}
 .days .weekRow.withFull button:last-child,.days .weekRow.withFull button:last-child b{font:normal .86rem/1 var(--sans);gap:4px;color:var(--ink)}
@@ -591,8 +585,6 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
  :is(#bookGuide,#galleryGuide,#museumGuide,#cinema) .pageTop{margin:18px 0 13px}
  .days .weekRow,.days .weekRow.withFull{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:7px 0}
  .days .weekRow.withFull{grid-template-columns:repeat(8,minmax(0,1fr))}
- .weekRow .weekCaption{grid-column:1/-1;display:flex;gap:10px;align-items:baseline;font-size:1.05rem}
- .weekRow .weekCaption small{margin:0}
  .days .weekRow button{font-size:.79rem;flex-direction:column;gap:3px;min-height:46px}
  .days .weekRow button b{font-size:1.13rem}
  .days .weekRow.withFull button:last-child,.days .weekRow.withFull button:last-child b{font-size:.8rem}
@@ -635,12 +627,96 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
  .days .weekRow.withFull button{border-radius:16px}
 }
 
+/* Area links sit apart from the category toggles. */
+#areaLinks{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;border-block:1px solid var(--line);margin:0 0 12px}
+#areaLinks a{padding:11px 0;font:normal 1.15rem/1.2 var(--serif);letter-spacing:-.018em;text-decoration:none;white-space:nowrap}
+#areaLinks a[aria-current]{color:var(--red);box-shadow:inset 0 -2px currentColor}
+#areaLinks a[aria-current]{font-style:italic}
+@media(hover:hover){#areaLinks a:hover{color:var(--red)}}
+#front .areaHead .areaChoices{display:flex;width:auto;gap:20px}
+#front .areaHead .areaChoices select{width:auto}
+@media(max-width:780px){
+ #areaLinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+ #areaLinks a{display:grid;place-items:center;min-height:43px;font-size:clamp(.86rem,3.95vw,1.1rem);padding:6px 1px}
+}
+@media(max-width:440px){
+ #front .areaHead .areaChoices{gap:12px}
+ #front .areaHead .areaChoices select{font-size:.94rem;max-width:115px}
+ #front .areaHead{gap:5px 10px}
+}
+@media(max-width:380px){
+ #areaLinks a{font-size:clamp(12px,3.65vw,14px)}
+ #front .areaHead .areaChoices{gap:10px}
+ #front .areaHead .areaChoices select{font-size:.9rem;max-width:98px}
+}
+/* Side directories use the same choice state as the small-screen filters. */
+@media(min-width:821px){
+ .sectionPage{max-width:1050px}
+ .sectionPage .layout{display:grid;grid-template-columns:clamp(190px,20vw,232px) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+ .sectionPage .layout>main{min-width:0}
+ .sectionPage .layout aside{display:block;border:0;min-width:0;position:sticky;top:70px;max-height:calc(100vh - 86px);max-height:calc(100dvh - 86px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:0 6px 10px 0}
+ :is(#cinema,#bookGuide,#galleryGuide,#museumGuide) .pageTop .choicesRow select:not(#fmt){display:none}
+ .sectionPage .pageTop .choicesRow:has(button[hidden]):not(:has(#fmt)){display:none}
+ .sectionPage .head{padding-top:5px}
+ .sectionPage .days,#cinema .days{margin-bottom:19px}
+ .sectionPage aside button,.sectionPage aside summary{overflow-wrap:anywhere;scroll-margin-block:8px}
+ .sectionPage aside :focus-visible{outline-offset:-2px}
+ .sectionPage aside .kicker,#galleryRail .kicker{font:italic 1.28rem/1.2 var(--serif);text-transform:none;letter-spacing:-.02em;padding:6px 0 15px;color:var(--ink);border-bottom:1px solid var(--line)}
+ .sectionPage aside button,.sectionPage aside button[aria-pressed]{background:none;border:none;box-shadow:none;align-items:baseline;gap:6px;padding:7px 0;min-height:32px;color:var(--ink);font:normal .92rem/1.29 var(--sans)}
+ .sectionPage aside button:hover,.sectionPage aside button[aria-pressed=true],.sectionPage aside button[aria-pressed=true] small{color:var(--red)}
+ .sectionPage aside button[aria-pressed=true]{font-weight:600}
+ .sectionPage aside button[aria-pressed=true]:not(.placeLine button):after{content:'';display:block;flex:none;align-self:center;width:4px;height:4px;margin-inline:4px 7px;border-radius:50%;background:currentColor}
+ .sectionPage aside button small{font:normal .83rem/1.24 var(--sans);margin-top:2px}
+ #rail>button:first-child,#museumRail>button:first-child{font:italic 1.28rem/1.2 var(--serif);letter-spacing:-.02em;padding:6px 0 15px;border-bottom:1px solid var(--line)}
+ .venueBranch{border-bottom:1px solid var(--line)}
+ .placeLine{display:flex;align-items:center;gap:4px}
+ .sectionPage aside .placeLine button{font:normal 1.11rem/1.3 var(--serif);letter-spacing:-.015em;min-height:42px;align-items:center}
+ .sectionPage aside .placeLine button[aria-pressed=true]{font-weight:bold}
+ .sectionPage aside .placeLine .disclose{width:34px;flex:none;justify-content:center;min-height:38px;color:var(--muted);font:normal 1.04rem/1 var(--sans)}
+ .placeLine .disclose:after{content:'+'}
+ .placeLine .disclose[aria-expanded=true]:after{content:'−'}
+ .sectionPage aside .containsChoice>.placeLine button{color:var(--red)}
+ .placeItems{padding:0 0 8px 14px}
+ .placeItems .venueBranch{border:0}
+ .sectionPage aside .placeItems .placeLine button{font-size:1rem;min-height:34px}
+ .sectionPage aside .placeItems .placeItems{padding-left:10px}
+ .sectionPage aside .placeItems>button{padding-block:7px}
+ #bookRail .kicker:not(:first-child),#bookRail .bookVenues,#galleryRail .gByName{margin-top:14px;border-top:1px solid var(--line)}
+ #bookRail .kicker:not(:first-child){padding:12px 0 6px;border-bottom:0}
+ #bookRail summary,#galleryRail summary{font:normal 1.1rem/1.25 var(--serif);padding:10px 0;letter-spacing:-.015em;min-height:38px;border-bottom:none;border-top:1px solid var(--line);color:var(--ink)}
+ #bookRail summary:hover,#galleryRail summary:hover{color:var(--red)}
+ #bookRail .bookVenues summary,#galleryRail .gByName summary{border-top:none;font:italic 1.24rem/1.2 var(--serif)}
+ #bookRail details button,#galleryRail details button,#galleryRail details button[aria-pressed=true]{padding:6px 0 6px 13px}
+ #galleryRail summary .num{display:none}
+ #bookRail summary small,#galleryRail summary small{font:normal .85rem/1.3 var(--sans);margin-top:4px;letter-spacing:0;color:var(--red)}
+ #bookRail summary small:empty,#galleryRail summary small:empty{display:none}
+ .sectionPage aside .fold>summary:after{content:'+';display:grid;place-items:center;border:0;margin:0;width:34px;height:1em;transform:none;color:var(--muted);font:normal 1rem/1 var(--sans)}
+ .sectionPage aside .fold[open]>summary:after{content:'−'}
+}
+@media(min-width:821px) and (max-width:1040px){
+ #list .group .film{grid-template-columns:minmax(0,1fr)}
+ #list .showings{padding-left:27px}
+ #list .times{justify-content:flex-start;text-align:left}
+ #list .print{text-align:left}
+ .sectionPage .agendaRow.stop{grid-template-columns:6rem minmax(0,1fr);gap:5px 16px}
+ .sectionPage .agendaRow.stop .works{grid-column:2}
+}
+
+/* Keep the navigation opaque across the full reading width while scrolling. */
+#sections{box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
+@media(max-width:350px){
+ #front .areaHead .areaChoices{flex:1 0 100%;justify-content:space-between}
+ #front .areaHead .areaChoices select{max-width:135px}
+}
+
+#sections a:focus-visible{outline-offset:-3px}
+
 </style>
 </head><body class="onCover">
 <div class="wrap"><noscript>Enable JavaScript to see the current listings.</noscript>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 -1.3 0 1.12 0"/></filter></defs></svg>
 <header class="mast">
-<a href="#home" aria-label="Side Streets home" id="mastlink" class="brand"><span class="sky" role="img" aria-label="Side Streets"></span><span>An independent guide to New York culture</span></a>
+<a href="#home" aria-label="Side Streets home" id="mastlink" class="brand"><span class="sky" role="img" aria-label="Side Streets"></span><span>An independent guide to New York</span></a>
 <button hidden id="find" aria-label="Search cinema listings"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><path d="m17 17 9 9"/></svg></button>
 </header>
 <nav id="sections" aria-label="Sections">
@@ -657,17 +733,18 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 <nav id="weekNav" class="tabset" aria-label="Edition" hidden><button type="button" aria-pressed="true">This week<small></small></button><button type="button" aria-pressed="false">Next week<small></small></button></nav>
 <main id="about" hidden>
 <h1>About</h1>
-<p>Side Streets is an independent guide to New York culture.</p>
+<p>Side Streets is an independent guide to New York.</p>
 <p>We collect listings from cinemas, galleries, museums, bookstores and performance venues across the city. All times are local. Follow a listing to the venue for tickets and updates.</p>
 </main>
 <main id="front" hidden>
 <div class="areaHead">
 <h1 id="localName">By area</h1>
 <div class="areaChoices">
-<label><select id="endArea" aria-label="Area"><option value="">All areas</option></select></label>
+<label id="areaSelect"><select id="endArea" aria-label="Area"><option value="">All areas</option></select></label>
 <label id="areaWeekField"><select id="areaWeek" aria-label="Week"><option value="0">This week</option><option value="1">Next week</option></select></label>
 <label id="dayChoice"><select id="agendaDay" aria-label="Day"><option value="">Full week</option></select></label>
 </div></div>
+<nav id="areaLinks" aria-label="Browse by area" hidden></nav>
 <div class="days seven" id="areaDays" role="group" aria-label="Event dates" hidden></div>
 <div id="areaKinds" role="group" aria-label="Filter by category"></div>
 <label hidden class="search" id="agendaField"><input id="agendaSearch" type="search" aria-label="Search calendar" placeholder="Title, venue or neighborhood"></label>
@@ -887,13 +964,9 @@ function group(v,rows){
  }
  return '<section class="group"><div class="vhead"><h3>'+url(V[v].url,V[v].name)+'</h3><small>'+esc(V[v].area)+'</small></div>'+content+'</section>'
 }
-const option=v=>'<button data-venue="'+esc(v)+'" aria-pressed="false"><span>'+(v?esc(V[v].name)+'<small>'+esc(V[v].area)+'</small>':'All cinemas')+'</span></button>';
-// Separate state for the directory and the schedule. A day change keeps both.
-const closed=()=>new Set([...boroughs,...districts.map(d=>'Manhattan/'+d)]);
-const folded={rail:closed(),list:new Set()};
+const folded={list:new Set()};
 function resetGeography(){
- folded.list.clear();folded.rail=closed();
- document.querySelectorAll('#rail details.fold').forEach(el=>{el.open=false});
+ folded.list.clear();
 }
 function reveal(){folded.list.clear();filters()}
 function fold(where,key,label,kind,inside,collapsed=folded[where]){
@@ -909,16 +982,59 @@ function geography(where,draw,areas=zones,collapsed=folded[where]){
  }
  return [...parts].map(([b,body])=>fold(where,b,b,where==='rail'?'borough':'boroughName',body,collapsed)).join('');
 }
+// A location and a specific venue are mutually exclusive in these directories.
+function atVenue(choice,id,venues){
+ if(!choice||choice===id)return true;
+ const place=venues[id];
+ return choice==='@'+place.borough||choice==='@'+place.district;
+}
+function venueDirectory(container,select,places,groups,noun){
+ const all='All '+noun;
+ const choose=(key,label,hint='')=>'<button type="button" data-place="'+esc(key)+'"><span>'+esc(label)+(hint?'<small>'+esc(hint)+'</small>':'')+'</span></button>';
+ const option=(key,label)=>'<option value="'+esc(key)+'">'+esc(label)+'</option>';
+ let desktop=choose('',all),mobile=option('',all);
+ const branch=(label,inside,open=false)=>{
+  const panel=container.id+'-'+label.toLowerCase().replace(/ /g,'-');
+  return '<div class="venueBranch"><div class="placeLine">'+choose('@'+label,label)+
+   '<button type="button" class="disclose" aria-label="Venues in '+esc(label)+'" aria-expanded="'+open+'" aria-controls="'+panel+'"></button></div>'+
+   '<div class="placeItems" id="'+panel+'"'+(open?'':' hidden')+'>'+inside+'</div></div>';
+ };
+ for(const borough of boroughs){
+  const locations=groups.filter(group=>group.b===borough);
+  if(!locations.length)continue;
+  let html='';
+  mobile+='<optgroup label="'+esc(borough)+'">'+option('@'+borough,'All '+borough);
+  for(const {d,keys} of locations){
+   const list=keys.map(id=>choose(id,places[id].name,places[id].area)).join('');
+   html+=d?branch(d,list):list;
+   if(d)mobile+=option('@'+d,'All '+d);
+   mobile+=keys.map(id=>option(id,places[id].name+' · '+places[id].area)).join('');
+  }
+  desktop+=branch(borough,html,borough==='Manhattan');
+  mobile+='</optgroup>';
+ }
+ select.innerHTML=mobile;
+ container.innerHTML=desktop;
+ container.onclick=e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  e.stopPropagation();
+  const toggle=button.closest('.placeLine')?.querySelector('.disclose');
+  if(toggle){
+   const open=button!==toggle||toggle.getAttribute('aria-expanded')!=='true';
+   toggle.setAttribute('aria-expanded',open);
+   $(toggle.getAttribute('aria-controls')).hidden=!open;
+  }
+  if(!button.hasAttribute('data-place'))return;
+  select.value=select.value===button.dataset.place?'':button.dataset.place;
+  select.dispatchEvent(new Event('change',{bubbles:true}));
+ };
+}
 function showVenue(v){
  venue=v;
- if(!v)folded.list.clear();
- if(v){
-  const {borough:b,district:d}=V[v];
-  folded.list.delete(b);folded.list.delete(b+'/'+d);
- }
+ folded.list.clear();
 }
-$('rail').innerHTML='<div class="kicker">By cinema</div>'+option('')+geography('rail',option);
-$('mobile').innerHTML='<option value="">All cinemas</option>'+zones.map(({b,d,keys})=>'<optgroup label="'+esc(d?b+' · '+d:b)+'">'+keys.map(v=>'<option value="'+esc(v)+'">'+esc(V[v].name)+' · '+esc(V[v].area)+'</option>').join('')+'</optgroup>').join('');
+venueDirectory($('rail'),$('mobile'),V,zones,'cinemas');
 function syncExpand(){
  const groups=[...document.querySelectorAll('#list details.fold')];
  $('expand').hidden=!groups.length;
@@ -935,8 +1051,8 @@ $('expand').onclick=()=>{
 function filters(){
  rowNumber=0;
  const q=norm($('search').value.trim()),f=$('fmt').value;
- const selected=D.rows.filter(r=>(!day||day===r.date)&&(!venue||venue===r.adapter)&&(!f||format(r).includes(f))&&norm([r.title,r.director,r.country,r.event,V[r.adapter].name,V[r.adapter].area,V[r.adapter].borough,V[r.adapter].district,r.year].join(' ')).includes(q));
- document.querySelectorAll('[data-venue]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.venue===venue));
+ const selected=D.rows.filter(r=>(!day||day===r.date)&&atVenue(venue,r.adapter,V)&&(!f||format(r).includes(f))&&norm([r.title,r.director,r.country,r.event,V[r.adapter].name,V[r.adapter].area,V[r.adapter].borough,V[r.adapter].district,r.year].join(' ')).includes(q));
+
  $('mobile').value=venue;reflectFilters($('cinema'));
  $('heading').textContent=day?long(day)+(day<today?' · Past screenings':''):week;
  const out=geography('list',v=>{
@@ -944,7 +1060,7 @@ function filters(){
    return rows.length?group(v,rows):'';
  });
  const waiting=day&&!D.rows.some(r=>r.date===day);
- $('list').innerHTML=waiting?'<p class="notice">No confirmed screenings for '+long(day)+' yet.</p>':out||'<div class="plain"><p>No matching screenings.'+(venue?' '+url(V[venue].url,V[venue].name+' calendar'):'')+'</p><button class="more" data-reset>Show the full week</button></div>';
+ $('list').innerHTML=waiting?'<p class="notice">No confirmed screenings for '+long(day)+' yet.</p>':out||'<div class="plain"><p>No matching screenings.'+(V[venue]?' '+url(V[venue].url,V[venue].name+' calendar'):'')+'</p><button class="more" data-reset>Show the full week</button></div>';
  syncExpand();
 }
 function render(){
@@ -957,9 +1073,9 @@ document.addEventListener('click',e=>{
  if(e.target.closest('a[href="#cinema"]')&&location.hash==='#cinema'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
   e.preventDefault();resetGeography();render();window.scrollTo(0,0);return;
  }
- const summary=e.target.closest('#cinema details.fold>summary');
+ const summary=e.target.closest('#list details.fold>summary');
  if(summary){
-  const el=summary.parentElement,set=folded[el.closest('#rail')?'rail':'list'];
+  const el=summary.parentElement,set=folded.list;
   if(el.open)set.add(el.dataset.key);else set.delete(el.dataset.key);
   requestAnimationFrame(syncExpand);
   return;
@@ -972,7 +1088,6 @@ document.addEventListener('click',e=>{
  }
  let a=b.dataset;
  if('day' in a){day=a.day;if(day&&day>=today){homeDay=visitDay=day;explicitDay=true}}
- else if('venue' in a){showVenue(a.venue);if($('heading').getBoundingClientRect().top<80)$('tools').scrollIntoView()}
  else if(b.id==='reset'){resetGeography();venue='';$('fmt').value=$('search').value='';return render()}
  else if('reset' in a)return reset();
  else return;
@@ -1038,7 +1153,7 @@ function dateStrip(d,attr,full=false){
   }).join('');
   const whole=full?'<button '+key+'="" aria-label="Full week · '+span(ed.days)+'" aria-pressed="'+(current&&!d)+'">Full<b>week</b></button>':'';
  
-  return '<div class="weekRow'+(full?' withFull':'')+'" role="group" aria-label="'+weekName+' · '+span(ed.days)+'"><span class="weekCaption">'+weekName+'<small>'+span(ed.days)+'</small></span>'+cells+whole+'</div>';
+  return '<div class="weekRow'+(full?' withFull':'')+'" role="group" aria-label="'+weekName+' · '+span(ed.days)+'">'+cells+whole+'</div>';
  }).join('');
 }
 document.addEventListener('click',async e=>{
@@ -1065,7 +1180,7 @@ document.addEventListener('click',async e=>{
   for(const [k,v] of Object.entries(previous))if([...$(k).options].some(o=>o.value===v))$(k).value=v;
   $('bookSearch').value=words;bookDate=target;drawBooks();
  }else if(strip==='galleryDates'){
-  galleryOptions();drawGalleries();
+  drawGalleries();
  }else if(strip==='museumDates'){
   setMuseumDate(periodStart());drawMuseums();
  }
@@ -1224,6 +1339,16 @@ function areaChoices(){
  const opts='<option value="">All areas</option>'+areas.map(a=>'<option>'+esc(a)+'</option>').join('');
  if($('endArea').innerHTML!==opts)$('endArea').innerHTML=opts;
  $('endArea').value=place;
+ $('areaSelect').hidden=zone;
+ const places=$('areaLinks');
+ places.hidden=!zone;
+ if(zone){
+  if(!places.children.length)places.innerHTML=['',...areas].map(a=>'<a href="'+districtHash(a)+'">'+esc(a||'All areas')+'</a>').join('');
+  for(const a of places.children){
+   if(a.hash===districtHash(place))a.setAttribute('aria-current','location');
+   else a.removeAttribute('aria-current');
+  }
+ }
  $('dayChoice').hidden=$('areaWeekField').hidden=!zone;
  $('areaWeek').value=ahead?'1':'0';
  $('areaDays').hidden=zone||closing;
@@ -1490,14 +1615,12 @@ function setMuseumDate(s){
 function museumDirectory(){
  const venues=museums.venues;
  museumZones=makeZones(venues);
- const option=v=>'<button data-museum="'+esc(v)+'" aria-pressed="'+(!v)+'"><span>'+(v?esc(venues[v].name)+'<small>'+esc(venues[v].area)+'</small>':'All museums')+'</span></button>';
- $('museumRail').innerHTML='<div class="kicker">By museum</div>'+option('')+geography('rail',option,museumZones,closed());
- $('museumMobile').innerHTML='<option value="">All museums</option>'+museumZones.map(({b,d,keys})=>'<optgroup label="'+esc(d?b+' · '+d:b)+'">'+keys.map(v=>'<option value="'+esc(v)+'">'+esc(venues[v].name)+'</option>').join('')+'</optgroup>').join('');
+ venueDirectory($('museumRail'),$('museumMobile'),venues,museumZones,'museums');
 }
 function museumSelection(){
  const words=norm($('museumSearch').value.trim()).split(/\s+/);
  return museums.shows.filter(r=>{
-  if(museum&&museum!==r.v)return false;
+  if(!atVenue(museum,r.v,museums.venues))return false;
   if(period!=='dates'&&r.end&&r.end<asOf)return false;
   if(period==='dates'){if(!onView(r,visitDay))return false}
   else if(ahead&&period!=='future'){
@@ -1533,7 +1656,7 @@ function museumSection(v,rows){
  if(!rows.length&&!planning)return '';
  const m=museums.venues[v],info=visits[v];
  if(planning){
-  if(museum&&v!==museum||!info)return '';
+  if(!atVenue(museum,v,museums.venues)||!info)return '';
   const haystack=norm([m.name,m.alias,m.area,m.borough,m.district,...info.hours,...info.prices,...info.access].join(' '));
   if(!norm($('museumSearch').value.trim()).split(/\s+/).every(w=>haystack.includes(w)))return '';
  }
@@ -1549,7 +1672,7 @@ function museumExpandState(){
 }
 function drawMuseums(){
  if(!museums)return;
- document.querySelectorAll('[data-museum]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.museum===museum));
+
  document.querySelectorAll('[data-period]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.period===period));
  $('museumMobile').value=museum;reflectFilters($('museumGuide'));
  const planning=period==='visit';
@@ -1583,7 +1706,7 @@ function drawMuseums(){
 }
 function resetMuseums(){
  museum='';period='current';$('museumSearch').value='';
- document.querySelectorAll('#museumRail details.fold').forEach(el=>{el.open=false});
+
  drawMuseums();
 }
 async function ensureMuseums(){
@@ -1616,10 +1739,7 @@ $('museumGuide').onclick=e=>{
   if((period==='visit')!==(b.dataset.period==='visit'))$('museumSearch').value='';
   period=b.dataset.period;drawMuseums()
  }
- else if('museum' in b.dataset){
-  museum=b.dataset.museum;drawMuseums();
-  if($('museumTools').getBoundingClientRect().top<75)$('museumTools').scrollIntoView();
- }else if(b.id==='museumExpand'){
+ else if(b.id==='museumExpand'){
   const open=b.textContent==='Expand all';
   document.querySelectorAll('#museumList details.fold').forEach(el=>{el.open=open});
   museumExpandState();
@@ -2330,7 +2450,7 @@ async function ensureGalleries(){
  }catch{galleryRequest=null}
 }
 function galleryOptions(){
- const rows=galleryData.shows.filter(r=>gallerySeason(r,days[0]));
+ const rows=galleryData.shows.filter(r=>gallerySeason(r,editions[0].days[0]));
  const distinct=values=>[...new Set(values)].sort((a,b)=>a.localeCompare(b));
  const groups=boroughs.map(b=>[b,distinct(rows.filter(r=>galleryBorough(r)===b).map(r=>r.neighborhood))]).filter(([,areas])=>areas.length);
  const names=distinct(rows.map(r=>r.gallery));
@@ -2342,7 +2462,7 @@ function galleryOptions(){
  if(names.includes(before[1]))$('gName').value=before[1];
  const option=(id,value,label=value)=>'<button data-select="'+id+'" data-filter="'+esc(value)+'">'+esc(label)+'</button>';
  const section=(label,id,items,first='')=>'<details '+(id==='gArea'?'open ':'')+'class="fold '+(id==='gName'?'gByName':'gByArea')+'"><summary><span class="gLabel">'+esc(label)+'<small></small></span><span class="num" aria-hidden="true">'+items.length+'</span></summary>'+first+items.map(x=>option(id,x)).join('')+'</details>';
- $('galleryRail').innerHTML='<div class="kicker">Neighborhoods</div>'+option('gArea','','All areas')+groups.map(([b,items])=>section(b,'gArea',items)).join('')+section('Galleries','gName',names,option('gName','','All galleries'));
+ if(!$('galleryRail').children.length)$('galleryRail').innerHTML='<div class="kicker">Neighborhoods</div>'+option('gArea','','All areas')+groups.map(([b,items])=>section(b,'gArea',items)).join('')+section('Galleries','gName',names,option('gName','','All galleries'));
 }
 function reception(r,d){
  const m=r.reception?.match(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d)–(\d\d:\d\d) America\/New_York$/);
@@ -2416,7 +2536,7 @@ $('galleryGuide').addEventListener('click',e=>{
   return drawGalleries();
  }
  if(b.dataset.mode)galleryMode=b.dataset.mode;
- if(b.dataset.select)$(b.dataset.select).value=b.dataset.filter;
+ if(b.dataset.select){const input=$(b.dataset.select);input.value=input.value===b.dataset.filter?'':b.dataset.filter}
  drawGalleries();
 });
 $('gallerySearch').oninput=drawGalleries;
@@ -2476,7 +2596,14 @@ async function openCalendar(music,stage){
   }else if(key==='venue')rail+=group(id,'Venues',choices);
   else rail+='<div class="kicker">'+(key==='genre'?'Genre':key==='subject'?'Subject':'Admission')+'</div>'+choices;
  }
- $('bookRail').innerHTML=rail;
+ if($('bookRail').dataset.section!==key||$('bookRail')._choices!==rail){
+  const sidebar=$('bookRail');
+  sidebar.innerHTML=rail;
+  sidebar.dataset.section=key;
+  sidebar._choices=rail;
+  sidebar.scrollTop=0;
+  if(key==='books')sidebar.querySelectorAll('details').forEach(group=>group.open=false);
+ }
  $('bookDays').innerHTML=dateStrip(bookDate,'bday',true);
  drawBooks();
 }
@@ -2529,7 +2656,7 @@ function drawBooks(){
  for(const button of $('bookDays').querySelectorAll('[data-bday]'))button.setAttribute('aria-pressed',bookDate===button.dataset.bday);
  for(const button of $('bookRail').querySelectorAll('button'))button.setAttribute('aria-pressed',$(button.dataset.id).value===button.dataset.choice);
  for(const el of $('bookRail').querySelectorAll('details'))el.querySelector('small').textContent=el.querySelector('[aria-pressed=true]')?.dataset.choice||'';
- $('bookHeading').textContent=bookDate?long(bookDate):ahead?'Next week':'This week';
+ $('bookHeading').textContent=bookDate?long(bookDate):week;
  const display=musicMode||stageMode?groupSets(items,stageMode):items;
  $('bookCount').textContent=stageMode?items.length+' '+(items.length===1?'performance':'performances'):display.length+' '+(display.length===1?'event':'events');
  const html=days.map(d=>{
@@ -2541,7 +2668,7 @@ function drawBooks(){
  $('bookList').innerHTML=html||'<div class="plain">'+(bookStatus||(!bookRows.some(r=>!bookDate||r.date===bookDate)?'No events listed for '+(bookDate?long(bookDate):week)+'.': 'No events match these filters. <button id="bookClear">Show all events</button>'))+'</div>';
 }
 $('bookDays').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled&&'bday' in b.dataset){bookDate=b.dataset.bday;if(bookDate){homeDay=visitDay=bookDate;explicitDay=true}drawBooks()}};
-$('bookRail').onclick=e=>{const b=e.target.closest('button');if(b){$(b.dataset.id).value=b.dataset.choice;drawBooks()}};
+$('bookRail').onclick=e=>{const b=e.target.closest('button');if(b){const input=$(b.dataset.id);input.value=input.value===b.dataset.choice?'':b.dataset.choice;drawBooks()}};
 $('bookSearch').oninput=drawBooks;
 for(const id of Object.keys(bookFilters))$(id).onchange=drawBooks;
 $('bookReset').onclick=()=>{for(const id of Object.keys(bookFilters))$(id).value='';$('bookSearch').value='';drawBooks()};
@@ -2556,10 +2683,25 @@ const sectionPages=[...document.querySelectorAll('.sectionPage')];
 function reflectFilters(root){
  const selects=[...root.querySelectorAll('.choicesRow select')];
  const n=selects.filter(s=>s.value).length;
+ const pane=root.querySelector('aside');
+ for(const b of pane.querySelectorAll('[data-place]'))b.setAttribute('aria-pressed',b.dataset.place===selects[0].value);
+ for(const group of pane.querySelectorAll('.venueBranch')){
+  group.classList.toggle('containsChoice',!!group.querySelector('.placeItems [aria-pressed=true]'));
+ }
  root.querySelector('.refine').textContent=n?'Filters ('+n+')':'Filters';
  root.querySelector('.choicesRow button').hidden=!n&&!root.querySelector('input').value;
 }
 for(const root of sectionPages){
+ const pane=root.querySelector('aside');
+ pane.addEventListener('click',e=>{
+  if(!e.target.closest('button:not(.disclose)'))return;
+  requestAnimationFrame(()=>{
+   const results=root.querySelector('main');
+   if(!root.hidden&&results.getBoundingClientRect().top<$('sections').getBoundingClientRect().bottom){
+    results.scrollIntoView({block:'start'});
+   }
+  });
+ },true);
  const toggle=root.querySelector('.refine');
  toggle.onclick=()=>toggle.setAttribute('aria-expanded',toggle.getAttribute('aria-expanded')!=='true');
  root.addEventListener('change',()=>reflectFilters(root));
@@ -2576,6 +2718,7 @@ function route(){
  const k=location.hash.slice(1),isCinema=k==='cinema'||k==='search',isMuseum=k==='museums',isGuide=guideKeys.includes(k),isGallery=k==="galleries",isMusic=k==="music",isStage=k==="performance",isBooks=k==="books-talks"||isMusic||isStage,soon=!isBooks&&!isGallery&&!isGuide&&!isMuseum&&!isCinema&&Object.hasOwn(sections,k);
  document.querySelectorAll('#sections a').forEach(a=>{if(a.hash==='#'+(isCinema?'cinema':k))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  for(const root of sectionPages){
+  root.querySelector('aside').scrollTop=0;
   root.querySelector('.refine').setAttribute('aria-expanded','false');
   root.querySelector('.quickSearch').hidden=true;
   root.querySelector('input').value='';
@@ -2591,6 +2734,8 @@ function route(){
  document.body.classList.toggle('onCover',isHome);
  $('weekNav').hidden=!editions[1].reviewed||!(isGuide||closingView());
  $('front').hidden=!areaView();
+ $('areaSelect').hidden=districtPage(location.hash);
+ $('areaLinks').hidden=!districtPage(location.hash);
  guides.open=false;
  if(isHome){homeDay=visitDay=today;explicitDay=false;areaRoute=''}
  $('special').hidden=!isGuide;
