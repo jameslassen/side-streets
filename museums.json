@@ -943,6 +943,235 @@
    "title": "Imagined Lives: Alison Watt at the Frick",
    "end": "2027-08-02",
    "start": "2027-04-28"
+  },
+  {
+   "v": "met",
+   "title": "Graphic Modernity: Selections from the Department of Drawings and Prints",
+   "url": "https://www.metmuseum.org/exhibitions/graphic-modernity-selections-from-the-department-of-drawings-and-prints",
+   "start": "2027-01-07",
+   "end": "2027-05-11",
+   "room": "Gallery 690"
+  },
+  {
+   "v": "met",
+   "title": "Architectures of Chinese Painting",
+   "url": "https://www.metmuseum.org/exhibitions/architectures-of-chinese-painting",
+   "start": "2027-01-30",
+   "end": "2028-01-02",
+   "room": "Galleries 210–216",
+   "pause": [
+    "2027-07-12",
+    "2027-07-23"
+   ]
+  },
+  {
+   "v": "met",
+   "title": "Celebrating the Year of the Ram",
+   "url": "https://www.metmuseum.org/exhibitions/celebrating-the-year-of-the-ram",
+   "start": "2027-01-30",
+   "end": null,
+   "room": "Gallery 207",
+   "season": "January 2028"
+  },
+  {
+   "v": "met",
+   "title": "Alexandria: Jewel of the Mediterranean",
+   "url": "https://www.metmuseum.org/exhibitions/alexandria-jewel-of-the-mediterranean",
+   "start": "2027-02-16",
+   "end": "2029-01-07",
+   "room": "Gallery 302"
+  },
+  {
+   "v": "met",
+   "title": "The American Guitar: A Twentieth-Century Icon",
+   "url": "https://www.metmuseum.org/exhibitions/the-american-guitar-a-twentieth-century-icon",
+   "start": "2027-03-21",
+   "end": null,
+   "room": "Gallery 773"
+  },
+  {
+   "v": "met",
+   "title": "Small Trades: Real and Imagined, 1480–1950",
+   "url": "https://www.metmuseum.org/exhibitions/small-trades-real-and-imagined-1480-1950",
+   "start": "2027-03-25",
+   "end": "2027-08-08",
+   "room": "Galleries 691–693"
+  },
+  {
+   "v": "met",
+   "title": "Radiant World: Jahangir and Mughal India",
+   "url": "https://www.metmuseum.org/exhibitions/radiant-world-jahangir-and-mughal-india",
+   "start": "2027-04-25",
+   "end": "2027-08-15",
+   "room": "Gallery 899"
+  },
+  {
+   "v": "met",
+   "title": "extraORDINARY: Fashion and the Poetics of the Everyday",
+   "url": "https://www.metmuseum.org/exhibitions/extraordinary-fashion-and-the-poetics-of-the-everyday",
+   "start": "2027-05-09",
+   "end": "2028-01-09",
+   "room": "Gallery 099"
+  },
+  {
+   "v": "met",
+   "title": "Felix Gonzalez-Torres: The Spaces Between",
+   "url": "https://www.metmuseum.org/exhibitions/felix-gonzalez-torres-the-spaces-between",
+   "start": "2027-06-10",
+   "end": "2027-10-18",
+   "room": "Various locations"
+  },
+  {
+   "v": "moma",
+   "title": "Mondrian Boogie Woogie",
+   "url": "https://www.moma.org/calendar/exhibitions/5916",
+   "start": "2027-03-21",
+   "end": "2027-07-31",
+   "room": "Floor 3 · South"
+  },
+  {
+   "v": "moma",
+   "title": "Freedom and Futures: Emancipatory Art in Africa, 1956–1982",
+   "url": "https://www.moma.org/calendar/exhibitions/5958",
+   "start": "2027-05-03",
+   "end": "2027-08-14",
+   "room": "Floor 6"
+  },
+  {
+   "v": "moma",
+   "title": "Eva Hesse: Wild Space, 1957–1970",
+   "url": "https://www.moma.org/calendar/exhibitions/5951",
+   "start": "2027-05-30",
+   "end": "2027-09-25",
+   "room": "Floor 3"
+  },
+  {
+   "v": "brook",
+   "title": "Recent Acquisitions of Contemporary Art",
+   "url": "https://www.brooklynmuseum.org/exhibitions/recent-acquisitions-2027",
+   "start": "2027-02-19",
+   "end": null,
+   "room": "Stephanie and Tim Ingrassia Gallery of Contemporary Art · Floor 4"
+  },
+  {
+   "v": "brook",
+   "title": "David Hockney: “A Year in Normandie” and Other Works from the Collections of Jordan D. Schnitzer",
+   "url": "https://www.brooklynmuseum.org/exhibitions/david-hockney",
+   "start": "2027-04-09",
+   "end": "2027-08-15"
+  },
+  {
+   "v": "brook",
+   "title": "Georgia O’Keeffe: In the Conservation Lab with Caroline Keck",
+   "url": "https://www.brooklynmuseum.org/exhibitions/okeeffe-keck",
+   "start": "2027-04-09",
+   "end": "2027-08-15"
+  },
+  {
+   "v": "brook",
+   "title": "Brooklyn Now",
+   "url": "https://www.brooklynmuseum.org/exhibitions/brooklyn-now",
+   "start": "2027-05-28",
+   "end": "2027-11-27"
+  },
+  {
+   "v": "brook",
+   "title": "Rubin Museum Tibetan Buddhist Shrine Room",
+   "url": "https://www.brooklynmuseum.org/exhibitions/rubin-museum-tibetan-buddhist-shrine-room",
+   "start": "2025-06-11",
+   "end": "2031-04-20"
+  },
+  {
+   "v": "morgan",
+   "title": "Tullio Lombardo's Double Portrait from the Ca’ d'Oro",
+   "url": "https://www.themorgan.org/exhibitions/tullio-lombardo",
+   "start": "2027-01-19",
+   "end": "2027-04-25"
+  },
+  {
+   "v": "morgan",
+   "title": "William Blake: Paradise Lost",
+   "url": "https://www.themorgan.org/exhibitions/william-blake",
+   "start": "2027-02-26",
+   "end": "2027-05-23"
+  },
+  {
+   "v": "morgan",
+   "title": "Lapis Lazuli: Seeing Blue in Ancient Western Asia",
+   "url": "https://www.themorgan.org/exhibitions/lapis-lazuli",
+   "start": "2027-06-04",
+   "end": "2028-03-05"
+  },
+  {
+   "v": "morgan",
+   "title": "Drawing, Reinvented: New Directions in Dutch Art around 1600",
+   "url": "https://www.themorgan.org/exhibitions/drawing-reinvented",
+   "start": "2027-06-18",
+   "end": "2027-09-26"
+  },
+  {
+   "v": "morgan",
+   "title": "Charles Dickens's A Christmas Carol",
+   "url": "https://www.themorgan.org/exhibitions/charles-dickens-a-christmas-carol",
+   "start": "2026-11-24",
+   "end": "2027-01-10"
+  },
+  {
+   "v": "morgan",
+   "title": "Forest Floor: Still Lives",
+   "url": "https://www.themorgan.org/exhibitions/forest-floor",
+   "start": "2026-11-10",
+   "end": "2027-11-14"
+  },
+  {
+   "v": "morgan",
+   "title": "A Generous Bequest",
+   "url": "https://www.themorgan.org/exhibitions/a-generous-bequest",
+   "start": "2026-10-13",
+   "end": "2027-03-07"
+  },
+  {
+   "v": "morgan",
+   "title": "Collections Spotlight",
+   "url": "https://www.themorgan.org/exhibitions/collections-spotlight-fall-2026",
+   "start": "2026-09-15",
+   "end": "2027-01-10"
+  },
+  {
+   "v": "queen",
+   "title": "DOOSAN International Exhibition in partnership with Queens Museum",
+   "url": "https://queensmuseum.org/exhibition/doosan-international-exhibition-in-partnership-with-queens-museum/",
+   "start": "2027-03-20",
+   "end": "2027-08-08"
+  },
+  {
+   "v": "queen",
+   "title": "Christina Barrera: Cuando Me Acuesto Me Vuelvo Una Barrera (When I Lay Down I Become a Barrier)",
+   "url": "https://queensmuseum.org/exhibition/christina-barrera-cuando-me-acuesto-me-vuelvo-una-barrera-when-i-lay-down-i-become-a-barrier/",
+   "start": "2027-03-20",
+   "end": "2027-08-08"
+  },
+  {
+   "v": "queen",
+   "title": "Keli Safia Maksud: In the beginning",
+   "url": "https://queensmuseum.org/exhibition/keli-safia-maksud-in-the-beginning/",
+   "start": "2027-03-20",
+   "end": "2027-08-08"
+  },
+  {
+   "v": "queen",
+   "title": "Alex Strada: Public Address",
+   "url": "https://queensmuseum.org/exhibition/alex-strada-public-address/",
+   "start": "2027-03-20",
+   "end": "2027-10-03"
+  },
+  {
+   "v": "queen",
+   "title": "Maia Ruth Lee: Glyphs for Reverie",
+   "url": "https://queensmuseum.org/exhibition/maia-ruth-lee-glyphs-for-reverie/",
+   "start": "2027-03-20",
+   "end": "2029-02-27",
+   "room": "Large Wall"
   }
  ],
  "updated": "2026-12-27"
