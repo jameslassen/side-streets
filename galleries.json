@@ -33,6 +33,26 @@
       "reception": "2027-01-21 18:00–20:00 America/New_York"
     },
     {
+      "gallery": "Gladstone Gallery",
+      "title": "Salvo: A night, a street, a lamp, a drugstore",
+      "address": "515 West 24th Street",
+      "neighborhood": "Chelsea",
+      "start": "2027-01-22",
+      "end": "2027-02-27",
+      "url": "https://gladstonegallery.com/exhibit/a-night-a-street-a-lamp-a-drugstore/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Gladstone Gallery",
+      "title": "Sarah Lucas & Cerith Wyn Evans: Je Pense",
+      "address": "530 West 21st Street",
+      "neighborhood": "Chelsea",
+      "start": "2026-11-12",
+      "end": "2027-01-16",
+      "url": "https://gladstonegallery.com/exhibit/sarah-lucas-cerith-wyn-evans-je-pense/",
+      "verified": "2026-12-28"
+    },
+    {
       "gallery": "Matthew Marks",
       "title": "101 DRAWINGS",
       "address": "523 West 24th Street",
@@ -60,6 +80,119 @@
       "start": null,
       "end": "2027-01-23",
       "url": "https://matthewmarks.com/exhibitions/wade-guyton-sculpture-10-26",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "David Zwirner",
+      "title": "James Welling: Light Sources",
+      "address": "52 Walker Street",
+      "neighborhood": "Tribeca",
+      "start": "2027-01-08",
+      "end": "2027-02-27",
+      "url": "https://www.davidzwirner.com/exhibitions/2027/james-welling-light-sources",
+      "verified": "2026-12-28",
+      "reception": "2027-01-08 18:00–20:00 America/New_York"
+    },
+    {
+      "gallery": "David Zwirner",
+      "title": "On Kawara: Todays",
+      "address": "537 West 20th Street",
+      "neighborhood": "Chelsea",
+      "start": "2027-01-14",
+      "end": "2027-02-27",
+      "url": "https://www.davidzwirner.com/exhibitions/2027/on-kawara-todays",
+      "verified": "2026-12-28",
+      "reception": "2027-01-14 18:00–20:00 America/New_York"
+    },
+    {
+      "gallery": "David Zwirner",
+      "title": "René Daniëls",
+      "address": "533 West 19th Street",
+      "neighborhood": "Chelsea",
+      "start": "2027-01-14",
+      "end": "2027-02-20",
+      "url": "https://www.davidzwirner.com/exhibitions/2027/rene-daniels",
+      "verified": "2026-12-28",
+      "reception": "2027-01-14 18:00–20:00 America/New_York"
+    },
+    {
+      "gallery": "Hauser & Wirth",
+      "title": "Cristina Iglesias: Possible Matter",
+      "address": "542 West 22nd Street",
+      "neighborhood": "Chelsea",
+      "start": "2026-11-05",
+      "end": "2027-01-23",
+      "url": "https://www.hauserwirth.com/hauser-wirth-exhibitions/cristina-iglesias-possible-matter/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Hauser & Wirth",
+      "title": "Harmony Korine: UX LAM",
+      "address": "443 West 18th Street",
+      "neighborhood": "Chelsea",
+      "start": "2026-11-12",
+      "end": "2027-01-16",
+      "url": "https://www.hauserwirth.com/hauser-wirth-exhibitions/harmony-korine-ux-lam/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Hauser & Wirth",
+      "title": "Mike Kelley: Jerry Meandering",
+      "address": "443 West 18th Street",
+      "neighborhood": "Chelsea",
+      "start": "2026-11-12",
+      "end": "2027-01-16",
+      "url": "https://www.hauserwirth.com/hauser-wirth-exhibitions/mike-kelley-jerry-meandering/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Hauser & Wirth",
+      "title": "Rashid Johnson: Birthday Boys",
+      "address": "134 Wooster Street",
+      "neighborhood": "SoHo",
+      "start": "2026-11-03",
+      "end": "2027-01-16",
+      "url": "https://www.hauserwirth.com/hauser-wirth-exhibitions/rashid-johnson-birthday-boys/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Hauser & Wirth",
+      "title": "Zeng Fanzhi",
+      "address": "542 West 22nd Street",
+      "neighborhood": "Chelsea",
+      "start": "2026-11-05",
+      "end": "2027-01-23",
+      "url": "https://www.hauserwirth.com/hauser-wirth-exhibitions/zeng-fanzhi-new-york/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Marian Goodman",
+      "title": "Nairy Baghramian: nameless",
+      "address": "385 Broadway",
+      "neighborhood": "Tribeca",
+      "start": "2026-11-11",
+      "end": "2027-01-16",
+      "url": "https://www.mariangoodman.com/exhibitions/639-nairy-baghramian-nameless/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Marian Goodman",
+      "title": "Andrea Fraser",
+      "address": "385 Broadway",
+      "neighborhood": "Tribeca",
+      "start": "2027-01-29",
+      "end": "2027-04-17",
+      "url": "https://www.mariangoodman.com/exhibitions/640-andrea-fraser/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Marian Goodman",
+      "title": "Carmen de Monteflores",
+      "address": "385 Broadway",
+      "neighborhood": "Tribeca",
+      "start": "2027-01-29",
+      "end": "2027-04-17",
+      "url": "https://www.mariangoodman.com/exhibitions/642-carmen-de-monteflores/",
       "verified": "2026-12-28"
     },
     {

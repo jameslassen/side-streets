@@ -308,7 +308,17 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 #galleryTabs button{padding:11px 0;font-size:1.48rem}
 #galleryReset,#galleryList button{text-decoration:underline;text-underline-offset:4px;font-size:.92rem}
 #gallerySearch{scroll-margin-top:7rem}
-#galleryRail .kicker:not(:first-child){margin-top:16px;border-top:1px solid var(--ink)}
+#galleryRail .kicker{padding:13px 0 10px}
+#galleryRail summary{font:bold 1.18rem/1.2 var(--serif);letter-spacing:-.02em;padding:13px 0;border-bottom:1px solid var(--ink)}
+#galleryRail .num{font:normal .86rem var(--sans);margin-left:auto;align-self:center;color:var(--muted)}
+#galleryRail details button{padding-left:17px}
+#galleryRail details button[aria-pressed=true]{padding-left:17px}
+#galleryRail .gByName{margin-top:22px;border-top:2px solid var(--ink)}
+#galleryRail .gActive{color:var(--red)}
+#galleryRail .gActive .num{color:inherit}
+#galleryRail summary .gLabel{overflow-wrap:anywhere}
+#galleryRail .gActive .gLabel small{font:normal .85rem/1.4 var(--sans);color:var(--red);margin-top:3px}
+#galleryRail details[open] summary small{display:none}
 #galleryGuide .head{flex-wrap:wrap;gap:5px}
 #galleryGuide .exhibit{align-items:center;padding:15px 12px}
 #galleryGuide .exhibit small{font-size:.91rem;margin-top:6px}
@@ -1073,7 +1083,7 @@ const freeLibraryFilm=r=>r.adapter==='bpl'&&r.film_url?.startsWith('https://www.
 function guideEntries(key,start,stop,now){
  const items=[],runs=new Map(),future=(date,t)=>date>start||t>=now;
  if(key==='last-chance'&&galleryData)for(const r of galleryData.shows){
-  if(gallerySeason(r,start)&&r.end<=stop&&!(r.start>start))items.push({date:r.end,kind:'gallery',venue:{name:r.gallery,area:r.neighborhood,borough:'Manhattan',url:r.url},title:galleryTitle(r),href:r.url,show:r});
+  if(gallerySeason(r,start)&&r.end<=stop&&!(r.start>start))items.push({date:r.end,kind:'gallery',venue:{name:r.gallery,area:r.neighborhood,borough:galleryBorough(r),url:r.url},title:galleryTitle(r),href:r.url,show:r});
  }
  if(museums&&key==='last-chance'){
   for(const r of museums.shows){
@@ -1244,7 +1254,13 @@ document.addEventListener('visibilitychange',refreshGuide);
 setInterval(refreshGuide,60000);
 
 let galleryData, galleryRequest, galleryMode='current', galleryTick='';
-const galleryHosts={'Pace':'www.pacegallery.com','Gagosian':'gagosian.com','Matthew Marks':'matthewmarks.com','Paula Cooper':'www.paulacoopergallery.com'};
+const gallerySources={
+ 'Pace':'www.pacegallery.com/exhibitions/','Gagosian':'gagosian.com/exhibitions/',
+ 'Matthew Marks':'matthewmarks.com/exhibitions/','Paula Cooper':'www.paulacoopergallery.com/exhibitions/',
+ 'David Zwirner':'www.davidzwirner.com/exhibitions/','Hauser & Wirth':'www.hauserwirth.com/hauser-wirth-exhibitions/',
+ 'Gladstone Gallery':'gladstonegallery.com/exhibit/','Marian Goodman':'www.mariangoodman.com/exhibitions/'
+};
+const galleryBorough=r=>r.borough||'Manhattan';
 const galleryFilters=[['gArea','neighborhood','Neighborhoods','All areas'],['gName','gallery','Galleries','All galleries']];
 const galleryMap=r=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.gallery+', '+r.address+', New York, NY');
 const galleryTitle=r=>({'WADE GUYTON Sculpture':'Wade Guyton: Sculpture','101 DRAWINGS':'101 Drawings','JASPER JOHNS Recent Drawings':'Jasper Johns: Recent Drawings'}[r.title]||r.title);
@@ -1259,22 +1275,26 @@ async function ensureGalleries(){
   if(!galleryRequest)galleryRequest=fetch('./galleries.json',{cache:'no-cache'}).then(async res=>{
    if(!res.ok)throw Error();
    const j=await res.json();
-   if(!Array.isArray(j.shows)||!j.shows.every(r=>Object.hasOwn(galleryHosts,r.gallery)&&r.url.startsWith('https://'+galleryHosts[r.gallery]+'/exhibitions/')&&r.title&&r.address&&r.end))throw Error();
+   if(!Array.isArray(j.shows)||!j.shows.every(r=>Object.hasOwn(gallerySources,r.gallery)&&r.url.startsWith('https://'+gallerySources[r.gallery])&&r.title&&r.address&&r.end))throw Error();
    return j;
   });
   galleryData=await galleryRequest;
  }catch{galleryRequest=null}
 }
 function galleryOptions(){
- let html='';
- for(const [id,field,label,all] of galleryFilters){
-  const options=['',...new Set(galleryData.shows.filter(r=>gallerySeason(r,localDay())).map(r=>r[field]).sort())];
-  const last=$(id).value;
-  $(id).innerHTML=options.map(x=>'<option value="'+esc(x)+'">'+esc(x||all)+'</option>').join('');
-  if(options.includes(last))$(id).value=last;
-  html+='<div class="kicker">'+label+'</div>'+options.map(x=>'<button data-select="'+id+'" data-filter="'+esc(x)+'" aria-pressed="'+(x===$(id).value)+'">'+esc(x||all)+'</button>').join('');
- }
- $('galleryRail').innerHTML=html;
+ const rows=galleryData.shows.filter(r=>gallerySeason(r,localDay()));
+ const distinct=values=>[...new Set(values)].sort((a,b)=>a.localeCompare(b));
+ const groups=boroughs.map(b=>[b,distinct(rows.filter(r=>galleryBorough(r)===b).map(r=>r.neighborhood))]).filter(([,areas])=>areas.length);
+ const names=distinct(rows.map(r=>r.gallery));
+ const options=items=>items.map(x=>'<option>'+esc(x)+'</option>').join('');
+ const before=[$('gArea').value,$('gName').value];
+ $('gArea').innerHTML='<option value="">All areas</option>'+groups.map(([b,items])=>'<optgroup label="'+esc(b)+'">'+options(items)+'</optgroup>').join('');
+ $('gName').innerHTML='<option value="">All galleries</option>'+options(names);
+ if(rows.some(r=>r.neighborhood===before[0]))$('gArea').value=before[0];
+ if(names.includes(before[1]))$('gName').value=before[1];
+ const option=(id,value,label=value)=>'<button data-select="'+id+'" data-filter="'+esc(value)+'">'+esc(label)+'</button>';
+ const section=(label,id,items,first='')=>'<details class="fold '+(id==='gName'?'gByName':'gByArea')+'"><summary><span class="gLabel">'+esc(label)+'<small></small></span><span class="num" aria-hidden="true">'+items.length+'</span></summary>'+first+items.map(x=>option(id,x)).join('')+'</details>';
+ $('galleryRail').innerHTML='<div class="kicker">Neighborhoods</div>'+option('gArea','','All areas')+groups.map(([b,items])=>section(b,'gArea',items)).join('')+section('Galleries','gName',names,option('gName','','All galleries'));
 }
 function reception(r,d){
  const m=r.reception?.match(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d)–(\d\d:\d\d) America\/New_York$/);
@@ -1293,15 +1313,20 @@ function drawGalleries(){
  galleryTick=d+localTime();
  const filtered=galleryData.shows.filter(r=>{
   if(!gallerySeason(r,d)||galleryFilters.some(([id,f])=>$(id).value&&r[f]!==$(id).value))return false;
-  const hay=norm([galleryTitle(r),r.address,r.gallery,r.neighborhood].join(' '));
+  const hay=norm([galleryTitle(r),r.address,r.gallery,r.neighborhood,galleryBorough(r)].join(' '));
   return words.every(w=>hay.includes(w));
  });
  const rows=filtered.filter(r=>mode==='receptions'?reception(r,d):mode==='upcoming'?r.start>d:!(r.start>d)&&(mode!=='closing'||r.end<=soon));
  const groupKey=r=>mode==='current'?r.neighborhood:mode==='upcoming'?r.start:mode==='closing'?r.end:reception(r,d).date;
  const street=r=>+(r.address.match(/West (\d+)/)?.[1]||0);
- rows.sort((a,b)=>groupKey(a).localeCompare(groupKey(b))||street(a)-street(b)||parseInt(a.address)-parseInt(b.address)||a.title.localeCompare(b.title));
+ rows.sort((a,b)=>groupKey(a).localeCompare(groupKey(b))||street(a)-street(b)||a.address.localeCompare(b.address,undefined,{numeric:true})||a.title.localeCompare(b.title));
  document.querySelectorAll('#galleryTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
  document.querySelectorAll('#galleryRail button').forEach(b=>b.setAttribute('aria-pressed',$(b.dataset.select).value===b.dataset.filter));
+ document.querySelectorAll('#galleryRail details').forEach(el=>{
+  const picked=el.querySelector('button[aria-pressed="true"]')?.dataset.filter||'';
+  el.querySelector('summary').classList.toggle('gActive',!!picked);
+  el.querySelector('summary small').textContent=picked;
+ });
  $('galleryHeading').textContent=({current:'On view',closing:'Closing by '+short(soon),upcoming:'Upcoming exhibitions',receptions:'Opening receptions'})[mode];
  $('galleryCount').textContent=rows.length+' '+(mode==='receptions'?'reception':'exhibition')+(rows.length===1?'':'s');
  const note=$('galleryNote');
