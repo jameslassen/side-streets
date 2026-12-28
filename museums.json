@@ -901,6 +901,49 @@
    "title": "Collection Spotlight: The Panorama Archives",
    "url": "https://queensmuseum.org/exhibition/collection-spotlight-the-panorama-archives-2026/",
    "end": "2027-04-04"
+  },
+  {
+   "v": "whitney",
+   "url": "https://whitney.org/exhibitions/da-corte",
+   "title": "Alex Da Corte: Hot Dog with Ketchup",
+   "end": "2027-05-10",
+   "room": "Outdoor billboard · Across from the Whitney"
+  },
+  {
+   "v": "studio",
+   "url": "https://www.studiomuseum.org/exhibitions/woody-de-othello-coming-forth-by-day",
+   "title": "Woody De Othello: coming forth by day",
+   "end": "2027-05-16",
+   "start": "2027-02-11"
+  },
+  {
+   "v": "studio",
+   "url": "https://www.studiomuseum.org/exhibitions/mavis-pusey-mobile-images",
+   "title": "Mavis Pusey: Mobile Images",
+   "end": "2027-09-05",
+   "start": "2027-04-09"
+  },
+  {
+   "v": "gug",
+   "url": "https://www.guggenheim.org/exhibition/peggy-guggenheim-in-london-the-making-of-a-collector",
+   "title": "Peggy Guggenheim in London: The Making of a Collector",
+   "end": "2027-09-12",
+   "start": "2027-04-16"
+  },
+  {
+   "v": "frick",
+   "url": "https://www.frick.org/exhibitions/de_court",
+   "title": "Painting with Fire: Susanne de Court and the Art of Enamel",
+   "end": "2027-07-12",
+   "start": "2027-04-08"
+  },
+  {
+   "v": "frick",
+   "url": "https://www.frick.org/exhibitions/watt",
+   "title": "Imagined Lives: Alison Watt at the Frick",
+   "end": "2027-08-02",
+   "start": "2027-04-28"
   }
- ]
+ ],
+ "updated": "2026-12-27"
 }
