@@ -243,66 +243,7 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
  .guideLine small{margin-top:2px}.guideMore{padding:12px 10px}
  .guideMore .slot{flex-wrap:wrap;gap:4px}.guideMore .slot strong{flex-basis:100%}
 }
-#front .dateline{border-bottom:1px solid var(--ink)}
-#dates button:disabled{color:var(--muted);opacity:.52;background:none;cursor:default}
-#dailyHeading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:15px 0 12px;border-bottom:2px solid}
-#front #whats{font:bold italic clamp(1.85rem,3.3vw,2.7rem)/1.05 var(--serif);letter-spacing:-.055em;color:var(--red);margin:0}
-#dailyHeading nav{display:flex;gap:23px;border:0;font-size:.91rem}
-#dailyHeading a,.coverTitle a,.deskLink,.briefTitle a{text-decoration:none}
-#dailyHeading a:hover,.coverTitle a:hover,.deskLink:hover,.briefTitle a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-#daily{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);margin:18px 0 21px}
-#daily.single{display:block}
-#daily .lead{padding:6px clamp(23px,3.4vw,47px) 8px 0}
-#daily.single .lead{padding-right:0}
-.coverTitle,.briefTitle{font-family:var(--serif);text-wrap:balance;overflow-wrap:anywhere}
-.coverTitle{font-size:clamp(1.6rem,2.5vw,2rem);line-height:1.06;letter-spacing:-.038em;margin:6px 0}
-.lead .coverTitle{font-size:clamp(2.9rem,5.6vw,4.85rem);letter-spacing:-.058em;line-height:.99;margin:12px 0 9px}
-.lead .coverTitle.long{font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.03}
-.coverLabel,.briefStamp{font:650 .785rem/1.4 var(--sans);letter-spacing:.075em;text-transform:uppercase;color:var(--red);overflow-wrap:anywhere}
-.coverCredit{font:italic 1.1rem/1.35 var(--serif);margin:4px 0 9px;color:var(--muted)}
-.lead .coverCredit{font-size:1.32rem;margin-bottom:18px}
-.lead blockquote{margin:16px 0 21px;padding:0;max-width:46ch;font:normal clamp(1.12rem,1.7vw,1.32rem)/1.35 var(--serif)}
-.lead cite{white-space:nowrap;font-size:.92em}
-.coverPlace{font-size:.93rem;line-height:1.45}
-.coverPlace b{font-weight:600}
-.coverPlace span{color:var(--muted)}
-.coverTime{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 12px;margin-top:5px;font-size:.98rem;color:var(--red);font-weight:600}
-.coverTime a{text-decoration-thickness:1px}
-.coverTime small{color:var(--muted);font-weight:400}
-.lead .coverTime{font-size:1.13rem}
-.secondaries{border-left:1px solid var(--ink);padding-left:clamp(21px,2.5vw,32px)}
-.secondaries article{padding:6px 0}
-.secondaries article+article{margin-top:12px;border-top:1px solid var(--line);padding-top:17px}
-#frontGuides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:5px double var(--ink);padding:15px 0 0}
-#frontGuides section{padding:0 clamp(16px,2vw,26px) 5px}
-#frontGuides section+section{border-left:1px solid}
-#frontGuides section:first-child{padding-left:0}
-#frontGuides section:last-child{padding-right:0}
-.deskLink{display:flex;justify-content:space-between;align-items:baseline;color:var(--red);font:bold italic clamp(1.55rem,2.6vw,2rem)/1.1 var(--serif);letter-spacing:-.045em;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
-.deskLink span{font:normal 1.15rem var(--sans);padding-right:2px}
-.briefStamp{letter-spacing:.055em;font-size:.75rem;color:var(--muted)}
-.briefTitle{font-size:1.32rem;letter-spacing:-.025em;line-height:1.16;margin:6px 0 5px}
-#frontGuides small{display:block;overflow-wrap:anywhere}
-#front .deskNotice{margin:15px 0;color:var(--muted);font-size:.9rem}
-#front .deskNotice button{text-decoration:underline}
-@media(max-width:740px){
- #dailyHeading{align-items:flex-start;flex-direction:column;padding:12px 0 10px;gap:8px}
- #dailyHeading nav{gap:19px;font-size:.89rem}
- #daily{display:block;margin:0}
- #daily .lead,.secondaries article,.secondaries article+article{padding:16px 0 17px;margin:0}
- .secondaries article{border-top:1px solid var(--line)}
- .secondaries{padding:0;border-left:0}
- .lead .coverTitle{font-size:clamp(2.7rem,12vw,3.8rem);margin:8px 0 6px}
- .lead .coverTitle.long{font-size:clamp(2rem,8.4vw,3rem)}
- .lead .coverCredit{font-size:1.15rem;margin-bottom:11px}
- .lead blockquote{margin:12px 0}
- .lead .coverTime{font-size:1rem}
- #frontGuides{display:block;padding-top:0}
- #frontGuides section:nth-child(n){border-left:0;padding:12px 0 14px}
- #frontGuides section+section{border-top:1px solid}
- .deskLink{padding:0;margin:0 0 7px;border:0}
- .coverLabel{font-size:.75rem}
-}
+.coverLabel{font:650 .785rem/1.4 var(--sans);letter-spacing:.075em;text-transform:uppercase;color:var(--red);overflow-wrap:anywhere}
 #galleryGuide h1{font-size:2.2rem;color:var(--red);padding:.45rem 0;letter-spacing:-.04em}
 #galleryTabs{justify-content:flex-start;gap:clamp(14px,4vw,42px)}
 #galleryTabs button{padding:11px 0;font-size:1.48rem}
@@ -409,27 +350,6 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 #bookGuide .curtain small{font-weight:400;font-size:.78rem;margin:0}
 #bookGuide .setTimes:has(.curtain){column-gap:1.2rem;row-gap:4px}
 @media(max-width:800px){#bookGuide .curtain{align-items:flex-start}}
-#districts{padding:14px 0 12px;border-bottom:4px double}
-.atlasHead,.sectionHead,.districtTools{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-#areaHeading,.sectionHead :is(h1,h2){font:bold italic clamp(1.8rem,3.3vw,2.7rem)/1.1 var(--serif);letter-spacing:-.05em;color:var(--red);margin:0}
-#areaLinks a[aria-current]{color:var(--red);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-#areaLinks{display:flex;gap:0 1.25em;flex-wrap:wrap;margin-top:10px;border:none;font:1.17rem/1.25 var(--serif);letter-spacing:-.017em}
-#areaLinks a{padding:5px 0;text-decoration:none}
-#areaLinks a:hover,.agendaRow h3 a:hover,.town:hover{text-decoration:underline}
-#front select{padding:6px 3px;font:500 .94rem var(--sans);border-bottom:1px solid var(--ink);color:var(--ink);max-width:100%}
-#dailyHeading,.sectionHead{padding:13px 0 9px;border-bottom:2px solid}
-#toNight,#nightMore{font:600 .97rem var(--sans);text-decoration:underline;text-underline-offset:4px}
-.town{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-#extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(30%,245px),1fr));border-top:1px solid;margin:0 0 18px;padding-top:14px}
-#extras article{padding:0 20px;min-width:0}
-#extras article+article{border-left:1px solid var(--line)}
-#extras article:first-child{padding-left:0}
-#extras article:last-child{padding-right:0}
-#extras h2{font-size:clamp(1.42rem,2.2vw,1.86rem)}
-#night{border-top:4px double;margin-bottom:18px;scroll-margin-top:85px}
-#nightMore{display:block;margin:14px auto;padding:7px 12px}
-#openLate{padding:12px 0;border-bottom:1px solid var(--line);font-size:.96rem;line-height:1.65}
-#openLate b{font:italic bold 1.15rem var(--serif);margin-right:10px}
 .agendaRow{display:grid;grid-template-columns:minmax(120px,17%) 1fr 26%;align-items:baseline;gap:18px;padding:13px 0;overflow-wrap:anywhere}
 .agendaRow+.agendaRow{border-top:1px solid var(--line)}
 .agendaRow h3{font:bold 1.39rem/1.12 var(--serif);letter-spacing:-.025em;margin-top:3px}
@@ -439,71 +359,19 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 .turn a{white-space:nowrap}
 .turn small{display:block;font-size:.8rem}
 .where{color:var(--muted);font-size:.94rem;line-height:1.45}
-.sectionHead>a{font-size:.94rem}
-#areaDays{flex:1;max-width:820px;border:none}
-#areaDays :disabled{color:var(--muted);opacity:.46;cursor:default;background:none}
-.districtTools{align-items:center;margin-bottom:4px}
-#weeklyArt{border-top:1px solid;padding:4px 0 10px}
-#weeklyArt summary{font:bold italic 1.45rem var(--serif);letter-spacing:-.025em;padding:7px 0}
-#weeklyArt summary span{color:var(--red);font:500 1rem var(--sans);padding-left:5px}
 .dayBand{padding:7px 12px;background:var(--wash);font:bold 1.34rem var(--serif);letter-spacing:-.03em;border-top:1px solid}
-#localView .sectionHead{align-items:center}
-@media(max-width:930px){
- .atlasHead{align-items:center}
- #areaLinks{font-size:1.08rem;column-gap:1em}
-}
 @media(max-width:740px){
- #districts{padding:9px 0}
- #areaHeading{font-size:clamp(1.15rem,5vw,1.68rem)}
- #areaLinks{margin-top:5px;font-size:1rem;column-gap:1em}
- #areaLinks a{padding:4px 0}
- #dailyHeading{flex-direction:row;align-items:baseline;padding:10px 0 8px}
- #front #whats,.sectionHead :is(h1,h2){font-size:clamp(1.48rem,6.4vw,2rem)}
- #toNight{font-size:.87rem;white-space:nowrap}
- #extras{display:block;border-top:none;padding:0;margin:0}
- #extras article,#extras article+article{padding:15px 0;border-top:1px solid var(--line);border-left:none}
  .agendaRow{grid-template-columns:5.8rem minmax(0,1fr);gap:4px 10px;align-items:start}
  .agendaRow h3{font-size:1.22rem}
  .agendaTime{gap:8px;font-size:.89rem}
  .agendaRow .where{grid-column:2;font-size:.86rem}
- .districtTools{display:block;margin:0 0 10px}
- #front #areaKind{width:100%}
- #localView .sectionHead a{white-space:nowrap}
- #front .sectionHead{align-items:center}
- #night{scroll-margin-top:95px}
 }
 .artLine .agendaTime{display:block}
 .artLine .agendaTime span{white-space:nowrap}
-#areaHeading{text-wrap:balance}
-@media(max-width:740px){
- #front #localName{margin:0}
- #areaHeading{font-size:clamp(1.08rem,4.7vw,1.75rem);letter-spacing:-.05em}
- .atlasHead{gap:5px}
- #areaLinks{column-gap:.91rem;justify-content:flex-start}
- .agendaTime{font-size:.85rem}
- .artLine .agendaTime span{display:block}
- .artLine .agendaTime{max-width:6rem}
-}
-
-@media(max-width:740px){
- .artLine .agendaTime span{display:block;font-size:.81rem}
- .artLine .agendaTime{display:block}
-}
+@media(max-width:740px){.artLine .agendaTime span{display:block}.artLine .agendaTime{max-width:6rem}}
 @media(max-width:365px){.artLine .agendaTime span{white-space:normal}}
-
-#planner,#areaLinks{display:flex;flex-wrap:wrap;align-items:center;border:0}
-#planner{gap:1.2em;font:700 1.23rem/1.25 var(--serif);letter-spacing:-.025em}
-#planner a{text-underline-offset:4px;text-decoration-thickness:1px;padding:6px 0}
-#planner a[aria-current],#planner a:hover{color:var(--red)}
-#areaLinks{gap:.3rem 1.6rem;font:600 1.03rem var(--sans);margin-top:9px}
-#areaLinks a:nth-child(4):not(:last-child){border-right:1px solid var(--line);padding-right:1.6rem}
-#front #localName{margin:0}
 .days.seven{grid-template-columns:repeat(7,minmax(0,1fr))}
 .days button:disabled{opacity:.42;cursor:default}
-#front .districtTools{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin:8px 0}
-#front .districtTools .search{flex:1 1 160px;min-width:100px}
-#front .districtTools input{width:100%;font:1rem var(--sans)}
-#front #areaDays{max-width:none;padding:8px 0;border-bottom:1px solid var(--line)}
 #agendaNote,.visitNote{font:.93rem/1.45 var(--sans);color:var(--muted);margin:12px 0}
 .roomGroup{border-top:1px solid var(--ink)}
 .roomGroup summary{font:italic 700 1.3rem/1.3 var(--serif);letter-spacing:-.02em;padding:10px 0;cursor:pointer}
@@ -515,28 +383,13 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 .work a{text-decoration:none}
 .work a:hover{text-decoration:underline}
 .stop small{font:.89rem/1.35 var(--sans);color:var(--muted);margin-top:4px}
-#closingPreview{border-top:4px double;margin-bottom:18px}
-#closingPreview h2 a{text-decoration:none}
-#closingPreview .where{overflow-wrap:anywhere}
-#front .districtTools select{width:auto}
 @media(max-width:740px){
- #districts .atlasHead{flex-wrap:wrap;align-items:center}
- #planner{gap:1.1rem;font-size:1.09rem}
- #areaLinks{column-gap:1rem;font-size:.94rem}
- #areaLinks a:nth-child(4):not(:last-child){padding-right:0;border:0}
  .agendaRow.stop{grid-template-columns:5.8rem minmax(0,1fr);align-items:start;gap:6px 10px}
  .works{grid-column:2}
- #front .districtTools{gap:8px 12px}
- #front .districtTools .search{flex-basis:100%}
- #front .districtTools select{flex:1;min-width:0}
  #galleryTabs,#museumTabs{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}
  #galleryTabs button,#museumTabs button{font-size:clamp(.91rem,3.7vw,1.25rem);padding:10px 0}
 }
 @media(max-width:540px){
- #districts .atlasHead{display:block}
- #planner{justify-content:space-between;border-bottom:1px solid var(--line);margin-top:4px}
- #front #areaHeading{font-size:1.55rem}
- #areaLinks{justify-content:flex-start;column-gap:1.05rem}
  #galleryTabs,#museumTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
  #galleryTabs button,#museumTabs button{font-size:1.02rem;white-space:normal;line-height:1.05}
  #galleryTabs button:first-child,#museumTabs button:first-child{grid-row:span 2;border-right:1px solid var(--line)}
@@ -555,109 +408,158 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
  .weekCaption{grid-column:1/-1;display:flex;align-items:baseline;gap:9px;padding:2px 0 7px;font-size:1rem}
  .weekCaption small{margin:0}
 }
-body:has(#front:not([hidden]) #cityView:not([hidden]),#localView:not([hidden]) #areaDays:not([hidden])) #front:not([hidden]) .weekCaption{color:var(--red)}
-body:has(#front:not([hidden]) #cityView:not([hidden]),#front:not([hidden]) #localView:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#bookGuide:not([hidden]),#galleryGuide:not([hidden]) #galleryDates:not([hidden]),#museumGuide:not([hidden]) #museumDates:not([hidden])) #weekNav{display:none}
-/* Daily cover */
-.onCover .wrap{max-width:1020px}
-.onCover .mast{padding:24px 0 22px}
-.onCover .sky{width:clamp(250px,28vw,335px)}
-.onCover .brand{font:italic 1.1rem/1.25 var(--serif)}
-.onCover #sections{position:static;border-bottom:1px solid;font:normal clamp(1.1rem,1.8vw,1.32rem)/1.3 var(--serif)}
-.onCover #sections a{padding:13px 0}
-#cityView,#about{max-width:820px;margin:0 auto}
-.todayHeading{display:flex;justify-content:space-between;align-items:baseline;padding:38px 0 16px;border-bottom:1px solid var(--line)}
-#front .todayHeading #whats,#about h1{margin:0;color:var(--red);font:italic bold 2.15rem/1.1 var(--serif);letter-spacing:-.045em}
-#datestamp{font:normal 1.16rem var(--serif);letter-spacing:-.015em}
-#picks article{display:grid;grid-template-columns:112px minmax(0,1fr) minmax(125px,23%);align-items:baseline;gap:16px;padding:24px 0 25px;border-bottom:1px solid var(--line)}
-.pickSection{font:italic 1.1rem/1.3 var(--serif);color:var(--muted)}
-.pickText h2{font:normal clamp(1.56rem,2.6vw,2rem)/1.11 var(--serif);letter-spacing:-.032em;overflow-wrap:anywhere;text-wrap:pretty}
-.pickText h2 a,#browse a,#edition a,.pickTime a{text-decoration:none}
-.pickText h2 a:hover,#browse a:hover,#edition a:hover,.pickTime a:hover{text-decoration:underline;text-decoration-thickness:1px}
-.pickText p{margin-top:7px;font-size:.965rem;line-height:1.4}
-.pickText .pickNote{margin-top:3px;color:var(--muted);font:italic 1.02rem/1.35 var(--serif)}
-.pickTime{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 14px;font:500 1rem/1.35 var(--sans);font-variant-numeric:tabular-nums}
-.pickTime a{white-space:nowrap}
-#browse{display:flex;justify-content:center;gap:10px clamp(24px,5vw,65px);flex-wrap:wrap;border:none;padding:29px 0;font:normal 1.17rem var(--serif)}
-#browse a{padding:5px 0}
-.quietEnd{padding:28px 0}
+body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#bookGuide:not([hidden]),#galleryGuide:not([hidden]) #galleryDates:not([hidden]),#museumGuide:not([hidden]) #museumDates:not([hidden])) #weekNav{display:none}
+/* Shared nameplate and section links */
+.mast,#sections,#browse{width:min(100%,850px);margin-inline:auto}
+.mast{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:16px 0 19px}
+.brand{font:italic clamp(.875rem,1.88vw,1.0625rem)/1.2 var(--serif);letter-spacing:-.025em}
+.sky{width:clamp(212px,30vw,287px)}
+#find{width:40px;height:40px}
+#find svg{width:21px;height:21px}
+#sections{border-block:1px solid;gap:0;padding:4px 0;font:normal clamp(17px,2.35vw,21px)/1.25 var(--serif);letter-spacing:-.035em}
+#sections a,#sections a:nth-child(-n+3){display:flex;justify-content:center;align-items:center;border:none;padding:8px 0;min-height:42px}
+#sections a:hover{text-decoration-thickness:1px}
+.onCover .wrap{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:40px 0 max(92px,12svh)}
+.onCover .mast{padding:0 0 32px}
+.onCover #sections{position:static}
+.onCover #edition,body:not(.onCover) #cover{display:none}
+#browse{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 clamp(18px,3.8vw,38px);color:#555650;border:0;padding-top:14px;font:italic clamp(15px,1.8vw,17px)/1.25 var(--serif);letter-spacing:-.02em}
+#browse a,#browse summary{display:flex;align-items:center;justify-content:center;text-decoration:none;font:inherit;white-space:nowrap;min-height:42px;list-style:none}
+#browse details{position:relative}
+#browse summary::-webkit-details-marker{display:none}
+#browse summary:after{content:'+';font:normal 14px var(--serif);margin-left:5px}
+#browse details[open] summary{color:var(--red)}
+#browse details[open] summary:after{content:'−'}
+#browse details div{position:absolute;z-index:2;left:50%;transform:translateX(-50%);background:var(--paper);border:1px solid var(--line);padding:4px 22px}
+#browse a:hover{color:var(--red)}
 #edition nav{flex-wrap:wrap}
-.onCover #edition{border-top:1px solid var(--line);display:flex;justify-content:center;margin:16px 0 0;padding:18px 0 28px}
-.onCover #edition nav{margin:0;gap:24px}
-.onCover #edition :is(#range,[href="#home"],[href="#calendar"],[href="#areas"]){display:none}
-#about{max-width:540px;padding:clamp(48px,8vw,96px) 0}
+#edition a{text-decoration:none}
+#edition a:hover{text-decoration:underline}
+#about{max-width:540px;margin:auto;padding:clamp(48px,8vw,96px) 0}
+#about h1{margin:0;color:var(--red);font:italic bold 2.15rem/1.1 var(--serif);letter-spacing:-.045em}
 #about p{font:normal 1.35rem/1.5 var(--serif);margin-top:18px;text-wrap:pretty}
-#areaLinks a:nth-child(3){border:0;padding-right:0}
-#localView .sectionHead{padding-block:14px}
-#front #localName{margin:0;font-size:1.6rem;color:var(--ink)}
+#about:not([hidden])~#edition,#about:not([hidden])~#edition nav{justify-content:center}
+.elapsed{color:var(--muted)}
 @media(max-width:740px){
- .onCover .wrap{width:90%}
- .onCover .mast{padding:14px 0 16px}
- .onCover .brand{font-size:.97rem}
- .onCover .sky{width:min(68vw,270px)}
- .onCover #sections{font-size:clamp(.92rem,4.1vw,1.16rem)}
- .onCover #sections a{padding:9px 0}
- .onCover #sections a:nth-child(-n+3){border:none;padding-bottom:4px}
- .todayHeading{padding:24px 0 13px}
- #front .todayHeading #whats{font-size:1.85rem}
- #datestamp{font-size:1rem}
- #picks article{grid-template-columns:1fr auto;gap:7px 12px;padding:18px 0 20px}
- .pickSection{font-size:1rem}
- .pickTime{grid-area:1/2;font-size:.92rem}
- .pickText{grid-column:1/-1}
- .pickText h2{font-size:1.55rem}
- .pickText p{font-size:.925rem;margin-top:5px}
- .pickText .pickNote{font-size:.96rem}
- #browse{justify-content:space-between;gap:6px 10px;font-size:clamp(.91rem,3.85vw,1.15rem);padding:18px 0}
- .onCover #edition{margin:0}
+ #sections{grid-template-columns:repeat(3,minmax(0,1fr));font-size:clamp(15px,4.15vw,19px);padding:3px 0}
+ #sections a,#sections a:nth-child(-n+3){min-height:44px}
+ .mast{padding:12px 0 15px}
+ .sky{width:clamp(210px,56vw,235px)}
+ .brand{font-size:clamp(13px,3.7vw,15px)}
+ #find{width:36px}
  #about{padding-inline:10px}
 }
-.elapsed{color:var(--muted)}
-#about:not([hidden])~#edition{justify-content:center}
-#about:not([hidden])~#edition nav{justify-content:center}
-@media(max-width:355px){#browse{justify-content:center;column-gap:20px}}
-@media(min-width:741px) and (max-height:800px){
- .onCover .mast{padding:12px 0 16px}
- .onCover .sky{width:282px}
- .todayHeading{padding:23px 0 12px}
- #picks article{padding:18px 0}
- #browse{padding:16px 0}
- .onCover #edition{margin-top:5px}
+@media(max-width:460px){
+ #browse{display:grid;grid-template-columns:auto auto;column-gap:30px}
+ #browse details div{left:auto;right:0;transform:none}
+ .onCover .wrap{padding-bottom:max(120px,15svh)}
 }
-
+@media(max-width:355px){
+ .brand{font-size:12px}
+ .sky{width:199px}
+ #find{width:33px}
+}
+@media(max-height:600px){.onCover .wrap:has(details[open]){padding-bottom:150px}}
+/* Neighborhood and date filters */
+#front{max-width:950px;margin:auto}
+.areaHead{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:26px 0 14px}
+#front #localName{font:italic bold clamp(1.8rem,3.4vw,2.24rem)/1.1 var(--serif);letter-spacing:-.045em;color:var(--red);margin:0}
+.areaChoices{display:flex;align-items:center;gap:20px;max-width:100%}
+.areaChoices label{position:relative;min-width:0}
+.areaChoices label:after{content:'';position:absolute;right:5px;top:41%;width:6px;height:6px;border:solid;border-width:0 1.4px 1.4px 0;transform:rotate(45deg);pointer-events:none}
+.areaChoices select{appearance:none;max-width:100%;field-sizing:content;min-height:40px;padding:6px 24px 6px 0;font:1.06rem var(--serif);border-bottom:1px solid var(--line);border-radius:0}
+.areaChoices select:hover{color:var(--red)}
+#areaKinds{display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap;padding:4px 0 20px}
+#areaKinds button{font:normal .94rem/1.25 var(--sans);min-height:36px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:6px 15px;white-space:nowrap}
+#areaKinds button:hover{border-color:var(--ink)}
+#areaKinds button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+#agendaField{margin:0 0 14px;scroll-margin-top:110px}
+#agendaField input{font-size:1rem}
+#front #areaDays{margin:0 0 12px;max-width:none}
+#agendaNote{font-size:.9rem;margin:0 0 14px}
+#front .dateGroup{border-top:1px solid var(--line)}
+#front .dateGroup:last-child{border-bottom:1px solid var(--line)}
+#front .dateGroup>summary{display:flex;align-items:center;gap:12px;padding:16px 0;font:normal 1.44rem/1.18 var(--serif);letter-spacing:-.025em;list-style:none}
+#front .dateGroup>summary::-webkit-details-marker{display:none}
+#front .dateGroup>summary:after{content:'+';font:normal 1.25rem var(--sans);color:var(--red);width:18px;text-align:center}
+#front .dateGroup[open]>summary:after{content:'−'}
+#front .dateGroup>summary small{margin-left:auto;font:normal .9rem var(--sans);letter-spacing:0}
+#front .dateGroup[open]>summary{border-bottom:1px solid var(--ink)}
+#front .agendaRow:not(.stop){grid-template-columns:minmax(125px,17%) minmax(0,1fr) 28%;align-items:baseline;gap:6px 20px;padding:16px 0}
+#front .agendaRow h3{font:normal 1.32rem/1.2 var(--serif);letter-spacing:-.022em;margin:0}
+#front .agendaRow h3 a{text-decoration:none}
+#front .agendaRow h3 a:hover{text-decoration:underline;text-decoration-thickness:1px}
+#front .agendaTime{font:normal .96rem/1.35 var(--sans);font-variant-numeric:tabular-nums;gap:5px 10px}
+#front .agendaTime a{text-decoration:none}
+#front .agendaTime a:hover{text-decoration:underline}
+#front .agendaRow .where{font-size:.94rem;color:var(--ink)}
+#front .where small,#front .agendaRow .listingNote{display:block;margin-top:3px;color:var(--muted);font:normal .9rem/1.4 var(--sans)}
+#front .agendaRow .listingNote:empty{display:none}
+#front .agendaRow+.agendaRow{border-top-color:#deded6}
+#front .dayBand{background:none;padding:12px 0;font:normal 1.35rem var(--serif)}
+#front .areaEmpty{padding:32px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted)}
+#front .areaEmpty button{display:block;margin:14px auto;color:var(--red);text-decoration:underline;text-underline-offset:4px}
+#front .deskNotice{color:var(--muted);margin:12px 0;font-size:.95rem}
+#front .deskNotice button{text-decoration:underline}
+@media(max-width:740px){
+ .areaHead{margin:20px 0 12px;gap:7px 15px}
+ #areaKinds{gap:7px 6px;padding:2px 0 17px}
+ #areaKinds button{font-size:.89rem;padding:7px 12px;min-height:39px}
+ #front .dateGroup>summary{font-size:1.24rem}
+ #front .agendaRow:not(.stop){grid-template-columns:5.75rem minmax(0,1fr);gap:4px 12px;align-items:start;padding:14px 0}
+ #front .agendaRow:not(.stop) .agendaTime{grid-row:1/3;padding-top:2px;font-size:.88rem}
+ #front .agendaRow h3{font-size:1.18rem}
+ #front .agendaRow .where{font-size:.9rem}
+ #front .where small{display:inline;font-size:.86rem}
+ #front .where small:before{content:' · '}
+ #front .agendaRow .listingNote{font-size:.86rem}
+}
+@media(max-width:530px){
+ .areaChoices{width:100%;justify-content:space-between}
+ .areaChoices select{font-size:1rem}
+ #areaKinds{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+ #areaKinds button{grid-column:span 3;min-height:42px;padding-inline:2px;font-size:clamp(13px,3.6vw,15px)}
+ #areaKinds button:nth-child(n+5){grid-column:span 4}
+ #areaKinds.shortSet button{grid-column:span 4}
+}
 </style>
-</head><body>
+</head><body class="onCover">
 <div class="wrap"><noscript>Enable JavaScript to see the current listings.</noscript>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 -1.3 0 1.12 0"/></filter></defs></svg>
 <header class="mast">
 <a href="#home" aria-label="Side Streets home" id="mastlink" class="brand"><span class="sky" role="img" aria-label="Side Streets"></span><span>An independent guide to New York culture</span></a>
-<button id="find" aria-label="Search cinema listings"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><path d="m17 17 9 9"/></svg></button>
+<button hidden id="find" aria-label="Search cinema listings"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><path d="m17 17 9 9"/></svg></button>
 </header>
-<nav id="sections" aria-label="Sections"></nav>
+<nav id="sections" aria-label="Sections">
+<a href="#galleries">Galleries</a><a href="#cinema">Cinema</a><a href="#museums">Museums</a><a href="#books-talks">Books &amp; Talks</a><a href="#music">Music</a><a href="#performance">Performance</a>
+</nav>
+<main id="cover">
+<nav id="browse" aria-label="Browse listings">
+<a href="#calendar">Daily calendar</a><a href="#areas">This week by area</a>
+<details id="guides"><summary>Guides</summary><div><a href="#closing-soon">Closing soon</a><a href="#last-chance">Last Chance</a><a href="#off-hours">Off Hours</a></div></details>
+<a href="#about">About</a>
+</nav>
+</main>
+<p id="loadNotice" class="notice" hidden>We couldn’t load the schedule. <button onclick="location.reload()">Try again</button></p>
 <nav id="weekNav" class="tabset" aria-label="Edition" hidden><button type="button" aria-pressed="true">This week<small></small></button><button type="button" aria-pressed="false">Next week<small></small></button></nav>
 <main id="about" hidden>
 <h1>About</h1>
 <p>Side Streets is an independent guide to New York culture.</p>
 <p>We collect listings from cinemas, galleries, museums, bookstores and performance venues across the city. All times are local. Follow a listing to the venue for tickets and updates.</p>
 </main>
-<main id="front">
-<section hidden id="districts" aria-labelledby="areaHeading">
-<div class="atlasHead"><h2 id="areaHeading">This week by area</h2>
-<nav id="planner" aria-label="City guides"><a href="#calendar">Daily calendar</a><a href="#closing-soon">Closing soon</a></nav></div>
-<nav id="areaLinks" aria-label="Browse by area"></nav>
-</section>
+<main id="front" hidden>
+<div class="areaHead">
+<h1 id="localName">This week by area</h1>
+<div class="areaChoices">
+<label><select id="endArea" aria-label="Area"><option value="">All areas</option></select></label>
+<label id="dayChoice"><select id="agendaDay" aria-label="Day"><option value="">Full week</option></select></label>
+</div></div>
+<div class="days seven" id="areaDays" role="group" aria-label="Event dates" hidden></div>
+<div id="areaKinds" role="group" aria-label="Filter by category"></div>
+<label hidden class="search" id="agendaField"><input id="agendaSearch" type="search" aria-label="Search calendar" placeholder="Title, venue or neighborhood"></label>
 <p class="deskNotice" id="deskNotice" hidden></p>
-<section id="localView" hidden>
-<div class="sectionHead"><h1 id="localName"></h1><a href="#home">All New York ↑</a></div>
-<div class="days" id="areaDays" role="group" aria-label="Event dates"></div>
-<div class="districtTools"><label class="search"><input id="agendaSearch" type="search" aria-label="Search calendar" placeholder="Title, venue or neighborhood"></label><select id="endArea" aria-label="Area" hidden></select><select id="areaKind" aria-label="Section"></select></div>
-<p id="agendaNote"></p>
+<p id="agendaNote" hidden></p>
 <div id="areaAgenda"></div>
-</section>
-<div id="cityView">
-<div class="todayHeading"><h1 id="whats">Today</h1><p id="datestamp"></p></div>
-<div id="picks" aria-live="polite" aria-labelledby="whats"></div>
-<nav id="browse" aria-label="Browse listings"><a href="#calendar">Daily calendar</a><a href="#areas">This week by area</a><a href="#closing-soon">Closing soon</a></nav>
-</div>
 </main>
 <div id="bookGuide" hidden>
 <nav class="between" aria-label="Books and talks"><h1><em>Books &amp; Talks</em></h1><a href="#home">All sections</a></nav>
@@ -727,6 +629,11 @@ body:has(#front:not([hidden]) #cityView:not([hidden]),#front:not([hidden]) #loca
 </div>
 <script>
 'use strict';
+const guides=document.getElementById('guides');
+document.addEventListener('click',e=>{if(!guides.contains(e.target)||e.target.closest('a'))guides.open=false});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&guides.open){guides.open=false;guides.querySelector('summary').focus()}
+});
 async function loadGuide(){
  const response=await fetch('./listings.json',{cache:'no-cache'});
  if(!response.ok)throw new Error();
@@ -776,10 +683,18 @@ function editionWeeks(feed,review,today){
    if(checked.length&&feed.built.slice(0,10)<=record.reviewed)continue;
    rows.set(key(r),r);
   }
-  const result=[...rows.values()].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  const result=[...rows.values()].map(r=>r.adapter==='afa'?{...r,title:anthologyTitle(r.title)}:r).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   return {...feed,reviewed:!!record,days:span,rows:result,books:record?.books,music:record?.music,performance:record?.performance,stageChecked:record?.reviewed};
  }
  return [select(monday),select(next)];
+}
+// Normalize display titles once for listings, calendar, guides and accessibility labels.
+function anthologyTitle(title){
+ return title.replace(/^EC: GEORGES MÉLIÈS, PROGRAM #/i,'Georges Méliès · Program ')
+  .replace(/\p{L}+(?:[’']\p{L}+)*/gu,word=>{
+   if(/^(?:EC|USA|USSR|NYC|UK|TV|DVD|DCP|Q|[IVX]{2,})$/.test(word))return word;
+   return word.slice(0,1).toUpperCase()+word.slice(1).toLowerCase();
+  });
 }
 const weekday=d=>dt(d,{weekday:'short'});
 const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'});
@@ -803,7 +718,7 @@ function selectWeek(index){
 selectWeek(0);
 $('fmt').innerHTML+=[...new Set(editions.filter(Boolean).flatMap(x=>x.rows.flatMap(format)))].sort().map(t=>'<option>'+esc(t)+'</option>').join('');
 function film(r,shows,schedule){
- const title=r.adapter==='afa'?r.title.replace(/^EC: GEORGES MÉLIÈS, PROGRAM #/,'Georges Méliès · Program '):r.title;
+ const title=r.title;
  const meta=credits(r),panel='program-'+(++rowNumber),v=V[r.adapter];
  const source=shows.find(x=>x.quote&&x.film_url);
  const notes=[...new Set(shows.filter(x=>x.event).map(x=>(shows.every(s=>s.event===x.event)?'':short(x.date)+' · '+time(x.time)+' · ')+x.event))];
@@ -912,9 +827,6 @@ document.addEventListener('click',e=>{
  if(e.target.closest('a[href="#cinema"]')&&location.hash==='#cinema'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
   e.preventDefault();resetGeography();render();window.scrollTo(0,0);return;
  }
- if(e.target.closest('a[href="#home"]')&&!areaView()&&!$('front').hidden&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
-  e.preventDefault();return;
- }
  const summary=e.target.closest('#cinema details.fold>summary');
  if(summary){
   const el=summary.parentElement,set=folded[el.closest('#rail')?'rail':'list'];
@@ -940,102 +852,6 @@ $('fmt').onchange=reveal;$('mobile').onchange=e=>{showVenue(e.target.value);filt
 const sections={'galleries':'Galleries','cinema':'Cinema','museums':'Museums','books-talks':'Books & Talks','music':'Music','performance':'Performance','last-chance':'Last Chance','off-hours':'Off Hours'};
 let homeDay=day;
 const links=Object.entries(sections);
-$('sections').innerHTML=links.slice(0,6).map(([k,n])=>'<a href="#'+k+'">'+n+'</a>').join('');
-// The issue specifies works, never screening times, descriptions or links.
-// Each choice must still match the published schedule. Order is intentional.
-const dailyIssue={
- '2026-12-27':[
-  ['mom','The Four Horsemen of the Apocalypse','1962','35mm'],
-  ['studio','A sustained becoming: Studio Museum Artists in Residence 2026'],
-  ['mg','Phantom Thread','2017','35mm']
- ],
- '2026-12-28':[
-  ['ff','The Doll','1919','event'],
-  ['ps1','Masao Gozu: Windows and Bars'],
-  ['roxy','Belly','1998','35mm']
- ],
- '2026-12-29':[
-  ['bpl','Ghostkeeper','1981'],
-  ['met','City of Memory: Nanjing in the Seventeenth Century'],
-  ['mom','Stand by Me','1986','35mm']
- ],
- '2026-12-30':[
-  ['bronx','Beyond the Margins: Bronx Museum Teens Activate the Permanent Collection'],
-  ['mg','Il Posto','1961','35mm'],
-  ['roxy','Possible Love','2026','35mm']
- ],
- '2026-12-31':[
-  ['ff','So This is Paris','1926','event'],
-  ['mom','Overexposed: Art, Technology, and the Body'],
-  ['mg','The Sacrifice','1986','35mm']
- ],
- '2027-01-01':[
-  ['whitney','The Lost World: The Art of Minnie Evans'],
-  ['mg','Tabu: A Story of the South Seas','1931','35mm'],
-  ['flc','Goodbye South, Goodbye','1996','restoration']
- ],
- '2027-01-02':[
-  ['moma','Architects of Liberation: Modernism in Western Africa'],
-  ['afa','Marie Menken','1957–1966','16mm'],
-  ['roxy','Cabaret Boys + Q&A','2027','event']
- ]
-};
-const dayLabel=(d,base)=>d===base?'today':d===plusDays(base,1)?'tomorrow':dt(d,{weekday:'long'});
-const guestEvent=r=>/\b(?:live (?:piano|music|score|accompaniment)|q\s*&\s*a|in person|introduced by|discussion with)\b/i.test(r.event||'');
-const finalFilm=r=>r.final_screening===true||r.date===(r.run_end||announcedEnds.get(r.film_url));
-function issueSelection(date,now){
- const selected=[],names=new Set(),places=new Set();
- const films=D.rows.filter(r=>r.date===date&&r.time>now&&r.film_url&&V[r.adapter]&&!r.cancelled&&!r.sold_out);
-
- function include(item){
-  const name=norm(item.title),place=norm(item.venue.name);
-  if(selected.length===3||names.has(name)||places.has(place))return;
-  if(selected.filter(x=>x.type===item.type).length>=2)return;
-  names.add(name);places.add(place);selected.push(item);
- }
- function screening(r,reason){
-  const matches=s=>s.adapter===r.adapter&&s.title===r.title&&s.year===r.year&&s.film_url===r.film_url;
-  const hook=s=>reason==='event'?guestEvent(s)&&s.event===r.event:reason==='final'?finalFilm(s):reason==='restoration'?s.film_url==='https://www.filmlinc.org/films/goodbye-south-goodbye/':!reason||format(s).includes(reason);
-  const times=films.filter(s=>matches(s)&&hook(s)).sort((a,b)=>a.time.localeCompare(b.time));
-  if(!times.length||reason==='final'&&D.rows.some(s=>matches(s)&&s.date>date))return;
-  const label=reason==='event'?r.event:reason==='final'?'Final day':reason==='restoration'?'New 4K restoration':reason?reason+' screening':'Cinema';
-  include({type:'film',title:r.title,venue:V[r.adapter],href:r.film_url,label,r,times});
- }
- function exhibition(show,manual){
-  if(!show||!show.url||!onView(show,date))return;
-  const venue=museums.venues[show.v];
-  if(!venue)return;
-  const open=museumVisit(show,date);
-  if(open.state!=='scheduled'||open.end<=now)return;
-  const last=show.end===date,first=show.start===date;
-  const label=last?'Last day':first?'Opening day':manual&&show.end&&show.end<=plusDays(date,6)?'Final week':manual?'Museum exhibition':'';
-  if(!label)return;
-  include({type:'museum',title:show.title,venue,href:show.url,label,show,slot:{...open,link:open.source}});
- }
- const choices=dailyIssue[date];
- if(choices){
-  for(const [v,title,year,reason] of choices){
-   if(!year){exhibition(museums?.shows.find(s=>s.v===v&&s.title===title),true);continue}
-   const film=films.find(r=>r.adapter===v&&r.title===title&&String(r.year)===year&&(reason!=='event'||guestEvent(r)));
-   if(film)screening(film,reason);
-  }
-  return selected;
- }
- // Between edited issues use only documented, date-specific occasions.
- // A print format or the last showtime in the feed is never enough on its own.
- // When several qualify, surface the ones with the fewest remaining
- // opportunities first. An earlier deadline breaks a tie.
- const occasions=films.filter(r=>guestEvent(r)||finalFilm(r));
- const remaining=r=>occasions.filter(s=>s.film_url===r.film_url&&s.event===r.event).length;
- const ordered=occasions.sort((a,b)=>remaining(a)-remaining(b)||a.time.localeCompare(b.time)||a.title.localeCompare(b.title));
- for(const r of ordered.filter(guestEvent))screening(r,'event');
- const shows=(museums?.shows||[]).filter(s=>s.start===date||s.end===date).sort((a,b)=>Number(b.end===date)-Number(a.end===date)||(a.end||'z').localeCompare(b.end||'z')||a.title.localeCompare(b.title));
- for(const s of shows)exhibition(s,false);
- for(const r of ordered.filter(r=>!guestEvent(r)&&finalFilm(r)))screening(r,'final');
- return selected;
-}
-// Use the same source checks on the front page and in each full calendar.
-// Only the current week can fall back to a dated launch file.
 const calendars=['books','music','performance'],calendarRequests=new WeakMap();
 async function calendar(edition,key){
  if(Array.isArray(edition[key]))return edition[key];
@@ -1073,24 +889,9 @@ const areas=[...districts,...boroughs.slice(1)];
 const areaHash=v=>'#neighborhood/'+slug(v.borough)+(v.borough==='Manhattan'?'/'+slug(areaName(v)):'');
 const areaView=()=>location.hash.startsWith('#neighborhood/')||['#areas','#calendar','#closing-soon'].includes(location.hash);
 const closingView=()=>location.hash==='#closing-soon';
-let closingArea='',query='',visitDay='';
+let selectedArea='',query='',visitDay='';
 const byZone=(a,b)=>areas.indexOf(areaName(a.venue))-areas.indexOf(areaName(b.venue))||
  a.venue.area.localeCompare(b.venue.area)||a.venue.name.localeCompare(b.venue.name)||a.venue.address.localeCompare(b.venue.address,undefined,{numeric:true});
-function directory(){
- const venues=[...city.art,...city.timed].map(x=>x.venue).filter(v=>v.area&&boroughs.includes(v.borough));
- const active=venues.find(v=>areaHash(v)===location.hash||'#neighborhood/'+slug(v.borough)+'/'+slug(v.area)===location.hash);
- const group=active&&areaName(active);
- const links=areas.map(label=>{
-  const venue=venues.find(v=>areaName(v)===label);
-  return venue?'<a href="'+areaHash(venue)+'"'+(group===label?' aria-current="page"':'')+'>'+esc(label)+'</a>':'';
- });
- $('areaHeading').textContent=(ahead?'Next':'This')+' week by area';
- $('areaLinks').innerHTML='<a href="#areas"'+(location.hash==='#areas'?' aria-current="page"':'')+'>All areas</a>'+links.join('');
- for(const a of $('planner').querySelectorAll('a')){
-  if(location.hash===a.hash)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
- }
- return group;
-}
 // Each strip lists published editions only. Keep data and filters scoped to one edition.
 function dateStrip(d,attr,full=false){
  const available=attr==='day'||editions[1].reviewed?editions:editions.slice(0,1);
@@ -1121,7 +922,7 @@ document.addEventListener('click',async e=>{
  homeDay=visitDay=target&&target>=today?target:periodStart();
  if(strip==='areaDays'){
   areaDate=target;
-  await home();
+  await loadAgenda();
  }else if(strip==='days'){
   day=target;render();
  }else if(strip==='bookDays'){
@@ -1222,7 +1023,7 @@ function closingList(items){
 }
 const itemKey=x=>norm([x.venue.name,x.title].join('|'));
 const sectionOf=x=>sections[x.section];
-const townLink=v=>'<a class="town" href="'+areaHash(v)+'">'+esc(v.area)+'</a>';
+
 const titleKey=r=>[r.date,r.section,itemKey(r),r.r?.year,r.r?.program,r.r?.kind,r.href].join('|');
 const validLink=u=>typeof u==='string'&&/^https:\/\/[^/\s]+[/?]/i.test(u);
 const scheduled=(a,b)=>(a.date+a.time).localeCompare(b.date+b.time)||a.title.localeCompare(b.title);
@@ -1269,117 +1070,135 @@ function eventTime(x){
  const notes=[r.access,status?status+(x.section==='performance'&&D.stageChecked?' as of '+short(D.stageChecked):''):''].filter(Boolean);
  return '<span class="turn"><a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(x.title+' · '+label)+'"><time datetime="'+x.date+'T'+x.time+'">'+esc(label)+'</time></a>'+(notes.length?'<small>'+esc(notes.join(' · '))+'</small>':'')+'</span>';
 }
-function pickRow(x){
- const r=x.r,place=x.venue;
- const section=x.type==='film'?'Cinema':x.type==='museum'?'Museums':sectionOf(x);
- const label=x.label&&x.label!==section&&x.label!=='Museum exhibition'&&x.label!==x.title?x.label:'';
- const times=x.times?x.times.map(t=>url(t.ticket||t.box||x.href,clock(t.time))).join(' '):
-  x.slot?url(x.slot.link||place.url,interval(x.slot.start,x.slot.end)):x.slots.map(eventTime).join('');
- const detail=r?.director?[r.director,r.year].filter(Boolean).join(', '):'';
- return '<article><div class="pickSection">'+esc(section)+'</div><div class="pickText"><h2>'+url(x.href,x.title)+'</h2>'+
-  '<p>'+esc([place.name,place.area].filter(Boolean).join(' · '))+'</p>'+
-  (label||detail?'<p class="pickNote">'+esc([detail,label].filter(Boolean).join(' · '))+'</p>':'')+'</div>'+
-  '<div class="pickTime">'+times+'</div></article>';
+let city={art:[],timed:[]},areaDate='',areaRoute='';
+const chosenKinds=new Set();
+const districtPage=h=>h==='#areas'||h.startsWith('#neighborhood/');
+const districtHash=label=>label?'#neighborhood/'+(districts.includes(label)?'manhattan/':'')+slug(label):'#areas';
+function districtLabel(hash){
+ const label=areas.find(a=>districtHash(a)===hash);
+ if(label||hash==='#areas')return label||'';
+ // Keep older links to individual neighborhoods working.
+ const current=[...city.art,...city.timed].map(x=>x.venue).find(v=>v.area&&boroughs.includes(v.borough)&&
+  (areaHash(v)===hash||'#neighborhood/'+slug(v.borough)+'/'+slug(v.area)===hash));
+ return current?areaName(current):'';
 }
-function highlights(d,now){
- const selected=issueSelection(d,d===today?now:'');
- const events=groupedEvents(city.timed.filter(x=>x.date===d&&!x.r.sold_out&&!['Sold out','Waitlist'].includes(x.r.availability)));
- const kind=x=>x.section||(x.type==='film'?'cinema':'museums');
- const priority=x=>x.section==='galleries'?0:x.section==='books-talks'?1:
-  x.section==='performance'&&x.r.availability?4:x.section==='music'&&x.r.kind==='Doors'?3:
-  x.section==='cinema'?5:2;
- const pool=events.sort((a,b)=>priority(a)-priority(b)||scheduled(a,b));
- for(const diverse of [true,false]){
-  for(const x of pool){
-   if(selected.length>=3)break;
-   if(selected.some(y=>norm(y.title)===norm(x.title)||y.venue.name===x.venue.name))continue;
-   if(selected.filter(y=>kind(y)===kind(x)).length>=(diverse?1:2))continue;
-   selected.push(x);
-  }
+function areaChoices(){
+ const zone=districtPage(location.hash),closing=closingView();
+ const place=zone?districtLabel(location.hash):selectedArea;
+ const title=zone?(ahead?'Next':'This')+' week by area':closing?'Closing soon':'Daily calendar';
+ document.title='Side Streets · '+(place||title);
+ $('localName').textContent=title;
+ const opts='<option value="">All areas</option>'+areas.map(a=>'<option>'+esc(a)+'</option>').join('');
+ if($('endArea').innerHTML!==opts)$('endArea').innerHTML=opts;
+ $('endArea').value=place;
+ $('dayChoice').hidden=!zone;
+ $('areaDays').hidden=zone||closing;
+ if(zone){
+  const dates='<option value="">Full week</option>'+days.filter(d=>d>=today).map(d=>'<option value="'+d+'">'+weekday(d)+', '+short(d)+'</option>').join('');
+  if($('agendaDay').innerHTML!==dates)$('agendaDay').innerHTML=dates;
+  $('agendaDay').value=areaDate;
+ }else if(!closing){
+  $('areaDays').innerHTML=dateStrip(areaDate,'local');
  }
- return selected;
+ const group=$('areaKinds');
+ if(group.dataset.mode!==String(closing)){
+  const items=links.slice(0,6).filter(([k])=>!closing||['museums','galleries'].includes(k));
+  group.innerHTML=[['','All'],...items].map(([key,name])=>'<button type="button" data-kind="'+key+'">'+esc(name)+'</button>').join('');
+  group.dataset.mode=String(closing);
+  group.classList.toggle('shortSet',closing);
+ }
+ for(const b of group.children)b.setAttribute('aria-pressed',b.dataset.kind?chosenKinds.has(b.dataset.kind):chosenKinds.size===0);
+ return place;
 }
-
-let city={art:[],timed:[]},areaDate='',areaSection='',areaRoute='';
-function optionsFor(list){
- const kinds=links.slice(0,6).filter(([k])=>list.some(x=>x.section===k));
- return '<option value="">All sections</option>'+kinds.map(([k,name])=>'<option value="'+k+'">'+esc(name)+'</option>').join('');
-}
-function lineItem(x,local=false){
- const r=x.r||{},museum=x.section==='museums';
+function lineItem(x){
+ const r=x.r||{},s=x.show,v=x.venue;
  const info=x.section==='cinema'?[r.year,r.event||r.format]:[x.label,r.program];
- const stamp=[sectionOf(x),...info].filter((v,i,a)=>v&&a.indexOf(v)===i&&v!==x.title);
- const tag=stamp.map(esc).join(' · ');
- const venue=esc(x.venue.name)+(local?' · '+esc(x.venue.area)+(x.venue.address?' · '+esc(x.venue.address):''):' · '+townLink(x.venue));
+ const tag=[chosenKinds.size===1?'':sectionOf(x),...info].filter((v,i,a)=>v&&a.indexOf(v)===i&&v!==x.title&&(i===0||v!==sections[x.section])).map(esc).join(' · ');
+ const location=[v.area,v.address,s?.room].filter(Boolean).map(esc).join(' · ');
  let timing;
- if(x.show){
-  const s=x.show;
+ if(s){
   const artDate=(word,d)=>word+' <span>'+esc(short(d))+(d.slice(0,4)!==today.slice(0,4)?', '+esc(d.slice(0,4)):'')+'</span>';
   const dates=[s.start>=periodStart()?artDate('Opens',s.start):'',s.end?artDate('Through',s.end):s.season?'Through '+esc(s.season):'',s.pause&&s.pause[0]<=days[6]&&s.pause[1]>=periodStart()?'Closed '+short(s.pause[0])+'–'+short(s.pause[1]):''].filter(Boolean);
   timing=dates.join('<br>')||'On view';
  }else timing=(x.slots||[x]).map(eventTime).join('');
- return '<article class="agendaRow'+(x.show?' artLine':'')+'"><div class="agendaTime">'+timing+'</div><div><p class="coverLabel">'+tag+'</p><h3>'+url(x.href,x.title)+'</h3></div><div class="where">'+venue+(museum&&x.show.room?'<br>'+esc(x.show.room):'')+'</div></article>';
+ return '<article data-section="'+x.section+'" class="agendaRow'+(s?' artLine':'')+'"><div class="agendaTime">'+timing+'</div><div><h3>'+url(x.href,x.title)+'</h3><span class="listingNote">'+tag+'</span></div><div class="where">'+esc(v.name)+(location?'<small>'+location+'</small>':'')+'</div></article>';
 }
-function areaPage(active){
- $('localView').hidden=!areaView();$('cityView').hidden=areaView();
- if(!areaView()){$('areaAgenda').replaceChildren();return}
- const overview=location.hash==='#areas',closing=closingView(),all=location.hash==='#calendar',weekly=!closing&&!all&&!areaDate;
- const place=closing?closingArea:all?'':active;
- const name=overview?'All areas':closing?'Closing soon':all?'Daily calendar':active||'Area unavailable';
- document.title='Side Streets · '+name;
- $('localName').textContent=name;
- $('areaDays').hidden=closing;
- $('endArea').hidden=!closing;
- if(closing){
-  $('endArea').innerHTML='<option value="">All areas</option>'+areas.map(a=>'<option>'+esc(a)+'</option>').join('');
-  $('endArea').value=closingArea;
- }else{
-  $('areaDays').classList.toggle('seven',all);
-  $('areaDays').innerHTML=dateStrip(areaDate,'local',!all);
- }
- $('areaKind').innerHTML=optionsFor(links.slice(0,6).filter(([k])=>!closing||['museums','galleries'].includes(k)).map(([section])=>({section})));
- $('areaKind').value=areaSection;
+function areaPage(keepOpen=false){
+ if(!areaView())return;
+ const place=areaChoices(),closing=closingView(),weekly=!closing&&!areaDate;
  const words=norm(query.trim()).split(/\s+/);
- const match=x=>(overview||closing||all||active)&&(!place||areaName(x.venue)===place)&&(!areaSection||x.section===areaSection)&&
+ const match=x=>(!place||areaName(x.venue)===place)&&(!chosenKinds.size||chosenKinds.has(x.section))&&
   words.every(w=>norm([x.title,x.venue.name,x.venue.address,x.venue.area,x.venue.borough,x.r?.director,x.r?.program,x.label].join(' ')).includes(w));
  const art=(closing?closingRows():city.art).filter(match);
  let body='';
+ $('agendaNote').hidden=!closing;
  if(closing){
   $('agendaNote').textContent='Exhibitions ending '+short(periodStart())+' – '+short(plusDays(periodStart(),6))+' · Last scheduled visiting hours';
   body=closingList(art);
  }else{
   const timed=city.timed.filter(x=>match(x)&&(!areaDate||x.date===areaDate));
-  $('agendaNote').textContent=(weekly?week:long(areaDate))+' · New York time'+(areaDate===today?' · Remaining today':'');
   if(weekly){
-   if(art.length)body='<details id="weeklyArt"'+(!timed.length||$('weeklyArt')?.open?' open':'')+'><summary>Exhibitions this week · '+art.length+'</summary><small>Select a day for visiting hours.</small>'+art.sort(byZone).map(x=>lineItem(x,true)).join('')+'</details>';
+   const existing=Array.from($('areaAgenda').querySelectorAll('.dateGroup'));
+   const open=new Set(existing.filter(el=>el.open).map(el=>el.dataset.dayKey));
+   const group=(key,name,rows,expanded)=>{
+    if(!rows.length)return '';
+    const show=keepOpen&&existing.length?open.has(key):expanded;
+    return '<details class="dateGroup" data-day-key="'+key+'"'+(show?' open':'')+'><summary>'+name+'<small>'+rows.length+'</small></summary>'+rows.map(lineItem).join('')+'</details>';
+   };
+   body=group('art','Exhibitions',art.sort(byZone),!timed.length);
    for(const d of days){
     const items=groupedEvents(timed.filter(x=>x.date===d));
-    if(items.length)body+='<section><h2 class="dayBand">'+long(d)+'</h2>'+items.map(x=>lineItem(x,true)).join('')+'</section>';
+    body+=group(d,long(d),items,d===timed[0]?.date);
    }
   }else{
    const entries=art.filter(x=>onView(x.show,areaDate));
    if(entries.length)body=roomList(entries,areaDate,timed.length?'mixed':'art').html;
-   if(timed.length)body+='<h2 class="dayBand">By time · '+timed.length+'</h2>'+timed.map(x=>lineItem(x,true)).join('');
+   if(timed.length)body+='<h2 class="dayBand">'+long(areaDate)+'</h2>'+timed.map(lineItem).join('');
   }
  }
- $('areaAgenda').innerHTML=body||'<p class="notice">No matching listings.</p>';
+ $('areaAgenda').innerHTML=body||'<div class="areaEmpty">No matching listings.<button type="button" id="clearArea">Clear filters</button></div>';
 }
-$('endArea').onchange=e=>{closingArea=e.target.value;areaPage(directory())};
-$('agendaSearch').oninput=e=>{query=e.target.value;areaPage(directory())};
-$('areaKind').onchange=e=>{areaSection=e.target.value;areaPage(directory())};
+$('endArea').onchange=e=>{
+ const label=e.target.value;
+ if(districtPage(location.hash)){
+  location.hash=districtHash(label);
+ }else{selectedArea=label;areaPage()}
+};
+$('agendaSearch').oninput=e=>{query=e.target.value;areaPage()};
+$('areaKinds').onclick=e=>{
+ const b=e.target.closest('[data-kind]');
+ if(!b)return;
+ const k=b.dataset.kind;
+ if(!k)chosenKinds.clear();
+ else if(!chosenKinds.delete(k))chosenKinds.add(k);
+ if(chosenKinds.size===$('areaKinds').children.length-1)chosenKinds.clear();
+ areaPage();
+};
+function pickAreaDate(value){
+ areaDate=value;
+ if(value){explicitDay=true;visitDay=homeDay=value}else explicitDay=false;
+ areaPage();
+}
 $('areaDays').onclick=e=>{
  const b=e.target.closest('button[data-local]');
  if(!b)return;
- areaDate=b.dataset.local;
- if(areaDate){explicitDay=true;visitDay=homeDay=areaDate}else explicitDay=false;
- areaPage(directory());$('areaDays').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+ pickAreaDate(b.dataset.local);
+ $('areaDays').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
 };
-let homeSerial=0,explicitDay=false,displayDay='',refreshAt='';
-async function home(){
- const serial=++homeSerial;
+$('agendaDay').onchange=e=>pickAreaDate(e.target.value);
+$('areaAgenda').onclick=e=>{
+ if(e.target.id!=='clearArea')return;
+ chosenKinds.clear();query=selectedArea=$('agendaSearch').value='';
+ areaDate=location.hash==='#calendar'?periodStart():'';
+ if(location.hash.startsWith('#neighborhood/'))location.hash='areas';
+ else areaPage();
+};
+let agendaSerial=0,explicitDay=false,displayDay='',refreshAt='';
+async function loadAgenda(){
+ const serial=++agendaSerial;
  const data=D;
  await Promise.all([ensureGalleries(),ensureMuseums(),...calendars.map(key=>calendar(data,key))]);
- if(serial!==homeSerial||$('front').hidden||D!==data)return;
+ if(serial!==agendaSerial||$('front').hidden||D!==data)return;
  const base=localDay(),now=localTime();
  displayDay=base;
  city=assemble(now);
@@ -1390,37 +1209,26 @@ async function home(){
  $('deskNotice').hidden=!missing.length;
  $('deskNotice').innerHTML=missing.length?esc(missing.join(', '))+' listings unavailable. <button type="button" id="reloadDesk">Try again</button>':'';
  refreshAt=[...city.timed.filter(x=>x.date===base).map(x=>x.end||x.time),...city.art.filter(x=>onView(x.show,base)).map(x=>visitFor(x.show,base).end),'17:00','17:30'].filter(t=>t>now).sort()[0]||'';
- const target=areaView()?location.hash:'';
+ const target=location.hash,refresh=areaRoute===target;
  if(areaRoute!==target){
-  const district=h=>h==='#areas'||h.startsWith('#neighborhood/');
+  const district=districtPage;
   if(!(district(areaRoute)&&district(target))){
-   areaDate='';areaSection='';query=closingArea=$('agendaSearch').value='';
+   areaDate='';chosenKinds.clear();query=selectedArea=$('agendaSearch').value='';$('agendaField').hidden=true;
    if(target==='#calendar'||(target.startsWith('#neighborhood/')&&explicitDay))areaDate=days.includes(homeDay)&&homeDay>=base?homeDay:periodStart();
   }
   areaRoute=target;
-  if($('weeklyArt'))$('weeklyArt').open=false;
+
  }
  if(target==='#calendar'&&(!days.includes(areaDate)||areaDate<periodStart()))areaDate=periodStart();
- if(target){areaPage(directory());return}
- homeDay=today;
- explicitDay=false;
- let picked=highlights(today,now);
- let date=today;
- if(!picked.length){
-  const following=plusDays(today,1);
-  if(days.includes(following)){picked=highlights(following,'');if(picked.length)date=following}
- }
- $('whats').textContent=date===today?'Today':'Tomorrow';
- $('datestamp').textContent=long(date);
- $('picks').innerHTML=picked.length?picked.map(pickRow).join(''):'<p class="quietEnd">No more listings today. <a href="#cinema">See upcoming screenings →</a></p>';
+ areaPage(refresh);
 }
-$('deskNotice').onclick=e=>{if(e.target.id==='reloadDesk')home()};
-function refreshHome(){
+$('deskNotice').onclick=e=>{if(e.target.id==='reloadDesk')loadAgenda()};
+function refreshAgenda(){
  if($('front').hidden||document.hidden||!displayDay)return;
- if(localDay()!==displayDay||refreshAt&&localTime()>=refreshAt)home();
+ if(localDay()!==displayDay||refreshAt&&localTime()>=refreshAt)loadAgenda();
 }
-document.addEventListener('visibilitychange',refreshHome);
-setInterval(refreshHome,30000);
+document.addEventListener('visibilitychange',refreshAgenda);
+setInterval(refreshAgenda,30000);
 
 // Public gallery hours, admission and access programs checked Dec 27, 2026.
 // Special entries disappear after their dates in New York. No ticket availability is implied.
@@ -2610,10 +2418,9 @@ function route(){
  $('edition').querySelector('[href="#about"]').hidden=isAbout;
  document.body.classList.toggle('onCover',isHome);
  $('weekNav').hidden=!editions[1].reviewed||soon||isAbout||isHome;
- $('districts').hidden=!areaView();
- $('cityView').hidden=!isHome;
- $('localView').hidden=!areaView();
- $('front').hidden=isAbout||isBooks||isGallery||isMuseum||isCinema||isGuide||soon;
+ $('front').hidden=!areaView();
+ guides.open=false;
+ if(isHome){homeDay=visitDay=today;explicitDay=false;areaRoute=''}
  $('special').hidden=!isGuide;
  $('museumGuide').hidden=!isMuseum;
  updateRange();
@@ -2631,20 +2438,38 @@ function route(){
   render();
  }else if(soon){
   $('section').textContent=sections[k];
- }else home();
+ }else if(areaView())loadAgenda();
  window.scrollTo(0,0);
  if(k==='search')$('search').focus();
 }
-$('find').onclick=()=>{if(!$('bookGuide').hidden){$('bookSearch').focus();$('bookSearch').scrollIntoView({block:'center'});return}if(location.hash==='#galleries'){$('gallerySearch').focus();$('gallerySearch').scrollIntoView({block:'center'});return}if(!$('special').hidden){$('guideSearch').focus();$('guideSearch').scrollIntoView({block:'center'});return}if(location.hash==='#museums'){$('museumSearch').focus();$('museumSearch').scrollIntoView({block:'center'});return}if(areaView()){$('agendaSearch').focus();$('agendaSearch').scrollIntoView({block:'center'});return}if(location.hash==='#search')route();else location.hash='search'};
+$('find').onclick=()=>{if(!$('bookGuide').hidden){$('bookSearch').focus();$('bookSearch').scrollIntoView({block:'center'});return}if(location.hash==='#galleries'){$('gallerySearch').focus();$('gallerySearch').scrollIntoView({block:'center'});return}if(!$('special').hidden){$('guideSearch').focus();$('guideSearch').scrollIntoView({block:'center'});return}if(location.hash==='#museums'){$('museumSearch').focus();$('museumSearch').scrollIntoView({block:'center'});return}if(areaView()){
+ const field=$('agendaField');
+ field.hidden=!field.hidden;
+ if(!field.hidden){$('agendaSearch').focus();field.scrollIntoView({block:'nearest'})}
+ else{query=$('agendaSearch').value='';areaPage()}
+ return}if(location.hash==='#search')route();else location.hash='search'};
 window.addEventListener('hashchange',route);
 buttons.forEach((el,i)=>el.onclick=()=>{
  if(!editions[i]||ahead===(i===1))return;
- selectWeek(i);homeDay=day;areaDate='';areaSection='';areaRoute='';explicitDay=false;visitDay='';if(galleryMode!=='dates')galleryMode='current';route();
+ selectWeek(i);homeDay=day;areaDate='';chosenKinds.clear();areaRoute='';explicitDay=false;visitDay='';if(galleryMode!=='dates')galleryMode='current';route();
 });
 function rollover(){if(!document.hidden&&today!==localDay())location.reload()}
 document.addEventListener('visibilitychange',rollover);
 setInterval(rollover,60000);
 route();
 }
-loadGuide().catch(()=>{document.querySelector('#front').innerHTML='<h2>Listings unavailable</h2><p>We couldn’t load the schedule. <a href="./">Try again</a>.</p>';document.querySelector('#front').hidden=false;document.querySelector('#cinema').hidden=true});
+// The title page and its navigation work before any calendar downloads.
+function openSection(){
+ const home=!location.hash||location.hash==='#home';
+ document.body.classList.toggle('onCover',home);
+ if(home)return;
+ window.removeEventListener('hashchange',openSection);
+ loadGuide().catch(()=>{
+  const notice=document.getElementById('loadNotice');
+  const show=()=>{notice.hidden=!location.hash||location.hash==='#home';document.body.classList.toggle('onCover',notice.hidden)};
+  window.addEventListener('hashchange',show);show();
+ });
+}
+window.addEventListener('hashchange',openSection);
+openSection();
 </script></body></html>
