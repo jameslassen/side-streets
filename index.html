@@ -311,7 +311,7 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 #galleryRail .kicker{padding:13px 0 10px}
 #galleryRail summary{font:bold 1.18rem/1.2 var(--serif);letter-spacing:-.02em;padding:13px 0;border-bottom:1px solid var(--ink)}
 #galleryRail .num{font:normal .86rem var(--sans);margin-left:auto;align-self:center;color:var(--muted)}
-#galleryRail details button{padding-left:17px}
+#galleryRail details button{padding-left:17px;overflow-wrap:anywhere;line-height:1.2}
 #galleryRail details button[aria-pressed=true]{padding-left:17px}
 #galleryRail .gByName{margin-top:22px;border-top:2px solid var(--ink)}
 #galleryRail .gActive{color:var(--red)}
@@ -1312,6 +1312,23 @@ setInterval(refreshGuide,60000);
 
 let galleryData, galleryRequest, galleryMode='current', galleryTick='';
 const gallerySources={
+ "Alexander Gray Associates":"www.alexandergray.com/exhibitions/",
+ "Andrew Kreps Gallery":"www.andrewkreps.com/exhibitions/",
+ "Bortolami":"www.bortolamigallery.com/exhibitions/",
+ "Derek Eller Gallery":"www.derekeller.com/exhibitions/",
+ "Ellie Rines Gallery":"56henry.nyc/exhibitions/",
+ "Howard Greenberg Gallery":"www.howardgreenberg.com/exhibitions/",
+ "Karma":"karmakarma.org/exhibitions/",
+ "Luhring Augustine":"www.luhringaugustine.com/exhibitions/",
+ "Miles McEnery Gallery":"www.milesmcenery.com/exhibitions/",
+ "Norr Cohan":"www.norrcohan.com/gallery-exhibitions/",
+ "Ortuzar":"www.ortuzar.com/exhibitions/",
+ "Petzel":"www.petzel.com/exhibitions/",
+ "P·P·O·W":"www.ppowgallery.com/exhibitions/",
+ "Sean Kelly":"www.skny.com/exhibitions/",
+ "Tanya Bonakdar Gallery":"www.tanyabonakdargallery.com/exhibitions/",
+ "Yancey Richardson":"www.yanceyrichardson.com/exhibitions/",
+
  'Pace':'www.pacegallery.com/exhibitions/','Gagosian':'gagosian.com/exhibitions/',
  'Matthew Marks':'matthewmarks.com/exhibitions/','Paula Cooper':'www.paulacoopergallery.com/exhibitions/',
  'David Zwirner':'www.davidzwirner.com/exhibitions/','Hauser & Wirth':'www.hauserwirth.com/hauser-wirth-exhibitions/',
@@ -1387,8 +1404,9 @@ function drawGalleries(){
  $('galleryHeading').textContent=({current:ahead?'On view · '+week:'On view',closing:'Closing by '+short(soon),upcoming:'Upcoming exhibitions',receptions:'Opening receptions'})[mode];
  $('galleryCount').textContent=rows.length+' '+(mode==='receptions'?'reception':'exhibition')+(rows.length===1?'':'s');
  const note=$('galleryNote');
- note.hidden=!(mode==='current'&&d>='2026-12-24'&&d<'2027-01-05'&&rows.length);
- note.textContent='Holiday break · '+(rows.length===1?'This gallery reopens':'These galleries reopen')+' Tuesday, January 5.';
+ note.hidden=!(mode==='current'&&d>='2026-12-24'&&d<'2027-01-06'&&rows.length);
+ const originalBreak=rows.every(r=>['Pace','Gagosian','Matthew Marks','Paula Cooper','Marian Goodman','Gladstone Gallery','David Zwirner','Hauser & Wirth'].includes(r.gallery));
+ note.textContent=originalBreak&&d<'2027-01-05'?'Holiday break · '+(new Set(rows.map(r=>r.gallery)).size===1?'This gallery reopens':'These galleries reopen')+' Tuesday, January 5.':rows.every(r=>r.gallery==='Karma')?'Holiday break · Closed through January 5.':'Holiday hours vary. Check the gallery’s website before visiting.';
  let html='';
  for(const key of new Set(rows.map(groupKey))){
   const label=mode==='current'?key:long(key);
