@@ -201,6 +201,60 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 .venueSide small{flex:1}.visitToggle{border:0;padding:6px 0 6px 12px}.visitPanel{padding:13px 10px}}
 @media(max-width:550px){.visitInfo{display:block}.visitInfo>div+div{margin-top:13px}.visitInfo dd+dd{margin-top:2px}.visitInfo dt{margin-bottom:4px}}
 @media(max-width:345px){#museumTabs button{font-size:.94rem}}
+#guideNav{display:flex;gap:clamp(22px,4vw,52px);align-items:baseline}
+#guideNav :is(a,h1){font:bold italic clamp(1.45rem,3.25vw,2.3rem)/1.2 var(--serif);letter-spacing:-.045em}
+#guideNav a{padding:12px 0 9px;text-decoration:none;display:block}
+#guideNav a:hover{text-decoration:underline}
+#guideNav h1{color:var(--red);box-shadow:0 3px var(--red)}
+.guideScope{display:flex;justify-content:space-between;gap:10px;margin:12px 0;align-items:baseline;color:var(--muted);font-size:.94rem}
+#guideRange{white-space:nowrap;color:var(--ink);font:italic 1.1rem var(--serif)}
+#guideTools{margin:15px 0 22px;gap:12px}
+#guideTools .search{min-width:170px}
+#guideReset,#special .notice button{text-decoration:underline;text-underline-offset:4px;font-size:.95rem}
+.guideDate{border-top:2px solid var(--ink);margin:0 0 23px}
+.guideDate h2{color:var(--red);font:bold italic 1.62rem/1.15 var(--serif);letter-spacing:-.035em;padding:7px 0 8px;border-bottom:1px solid var(--ink)}
+.guideRow{border-bottom:1px solid var(--line)}
+.guideLine{display:grid;grid-template-columns:17% minmax(0,1.55fr) minmax(0,1fr) 36px;align-items:baseline;gap:15px;padding:14px 0}
+.guideLine h3{font-size:1.36rem;line-height:1.16}
+.guideLine .byline,.guideLine small{display:block;margin-top:3px}
+.guideLine>div,.guideInfo{overflow-wrap:anywhere}
+.guideInfo{font-size:.96rem}
+.guideInfo a{text-decoration-thickness:1px}
+.guideTime{font:600 .99rem/1.45 var(--sans);color:var(--red);font-variant-numeric:tabular-nums}
+.guideTime a{text-decoration-thickness:1px}
+.guideLine .moreFilm{width:36px;height:36px;align-self:center;margin:-6px 0;font-size:1.42rem}
+.guideMore{background:#fffaf4;border-top:1px dotted var(--line);padding:12px 15px}
+.guideMore .visitPanel{border:0;padding:0}
+.guideMore .exhibit{display:block;padding:9px 0}
+.guideMore .exhibit h4{font-size:1.08rem;margin:0}
+.guideMore .exhibit small{margin:0}
+.guideMore .kicker{margin:12px 0 5px;color:var(--red)}
+.guideMore .kicker:first-child{margin-top:0}
+.guideMore .slot{justify-content:flex-start;padding:5px 0}
+.guideMore .slot strong{flex-basis:114px;flex-shrink:0}
+.guideMore .times{justify-content:flex-start;text-align:left}
+@media(max-width:900px){
+ #guideTools{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:9px}
+ #guideTools .search{grid-column:1/-1}
+ #guideTools select{min-width:0;width:100%}
+ .guideLine{grid-template-columns:150px minmax(0,1.4fr) minmax(0,1fr) 32px;gap:10px}
+}
+@media(max-width:700px){
+ #guideNav{gap:0;justify-content:space-between}
+ #guideNav :is(a,h1){font-size:clamp(1.17rem,5.85vw,1.65rem)}
+ .guideScope{display:block;font-size:.86rem;margin:11px 0}
+ #guideRange{display:block;margin-top:4px;font-size:1rem}
+ #guideTools{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin:12px 0 15px}
+ #guideTools select{padding:9px 23px 9px 8px;background-position:right 5px center;font-size:.9rem}
+ #guideReset{justify-self:end;padding:8px 5px}
+ .guideDate h2{font-size:1.38rem}
+ .guideLine{grid-template-columns:minmax(0,1fr) 36px;gap:5px 6px;padding:12px 0}
+ .guideLine>div{grid-column:1}
+ .guideLine .moreFilm{grid-row:1/3;grid-column:2;align-self:start;margin:-6px 0}
+ .guideLine h3{font-size:1.27rem}.guideInfo,.guideTime{font-size:.91rem}
+ .guideLine small{margin-top:2px}.guideMore{padding:12px 10px}
+ .guideMore .slot{flex-wrap:wrap;gap:4px}.guideMore .slot strong{flex-basis:100%}
+}
 </style>
 </head><body>
 <div class="wrap"><noscript>Enable JavaScript to see the current listings.</noscript>
@@ -227,6 +281,18 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 <main><div class="between head"><h2 id="museumHeading" aria-live="polite">Selected exhibitions</h2><button id="museumExpand" hidden>Collapse all</button></div><div id="museumList">Loading exhibitions…</div></main></div>
 <footer class="foot"><span id="museumCredit"></span><span id="museumNotice">Exhibition dates only · Check museum hours before visiting</span></footer>
 </div>
+<main id="special" hidden>
+ <nav id="guideNav" aria-label="Special sections"></nav>
+ <div class="guideScope"><p id="guideRule"></p><span id="guideRange"></span></div>
+ <div class="tools" id="guideTools">
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input type="search" id="guideSearch" placeholder="Title, venue, neighborhood…" aria-label="Search this section"></label>
+  <select id="guideDay" aria-label="Date"></select>
+  <select id="guideKind" aria-label="Category"><option value="">All listings</option><option value="museum">Museums</option><option value="film">Cinema</option></select>
+  <select id="guideBorough" aria-label="Borough"></select>
+  <button id="guideReset">Reset</button>
+ </div>
+ <div id="guideResults" aria-live="polite"></div>
+</main>
 <main id="soon" hidden>
 <div><h1 id="section"></h1><h2>Coming soon</h2><p><a href="#cinema">Cinema listings →</a></p><a class="home-link" href="#home">All sections</a></div>
 </main>
@@ -636,8 +702,7 @@ function resetMuseums(){
  document.querySelectorAll('#museumRail details.fold').forEach(el=>{el.open=false});
  drawMuseums();
 }
-async function openMuseums(){
- setMuseumDate(new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'}));
+async function ensureMuseums(){
  if(!museums){
   try{
    if(!request)request=fetch('./museums.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()});
@@ -647,7 +712,11 @@ async function openMuseums(){
    request=null;museums=null;$('museumList').innerHTML='<p class="notice">Exhibitions unavailable. <button id="retryMuseums">Try again</button></p>';return;
   }
  }
- resetMuseums();
+}
+async function openMuseums(){
+ setMuseumDate(localDay());
+ await ensureMuseums();
+ if(museums)resetMuseums();
 }
 $('museumGuide').onclick=e=>{
  const b=e.target.closest('button');
@@ -677,16 +746,255 @@ $('museumGuide').onclick=e=>{
 $('museumSearch').oninput=drawMuseums;
 $('museumMobile').onchange=e=>{museum=e.target.value;drawMuseums()};
 
+// Dated guides. The visitor policies above are maintained alongside these
+// calendar rules. Times are local to the venue. A date override replaces the
+// regular window for the same program, including for early holiday closings.
+const guideRules={
+ 'free':'Free admission & screenings · Eligibility and reservations as listed',
+ 'last-chance':'Exhibitions closing & film runs ending in the next two weeks',
+ 'off-hours':'Museums open until 7 pm or later · Films before 10 am or from 10 pm'
+};
+const guideKeys=Object.keys(guideRules);
+const plusDays=(d,n)=>new Date(Date.parse(d+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
+const localDay=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'});
+const localTime=()=>new Date().toLocaleTimeString('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit'});
+const onView=(r,d)=>(!r.start||r.start<=d)&&(!r.end||r.end>=d)&&!(r.pause&&r.pause[0]<=d&&d<=r.pause[1]);
+const clock=t=>time(t).replace(':00','').toLowerCase();
+const interval=(a,b)=>clock(a).replace(/ (am|pm)$/,m=>clock(b).endsWith(m)?'':m)+'–'+clock(b);
+const holidayClosings={
+ '2026-12-31':['bronx','photo','jew','newm'],
+ '2027-01-01':['ps1','bronx','mom','met','morgan','studio','nag','photo','si','queen','brook','newm'],
+ '2027-05-03':['met']
+};
+function museumWindows(date){
+ const dow=new Date(date+'T12:00:00Z').getUTCDay(),week=Math.ceil(+date.slice(-2)/7);
+ const slots=[];
+ function add(v,start,end,free='',note='',link=''){
+  if(!museums?.venues[v]||holidayClosings[date]?.includes(v))return;
+  slots.push({v,start,end,free,note,link});
+ }
+ const special=v=>visits[v].special[1];
+ if([0,1,4,5,6].includes(dow))add('ps1',dow===6?'10:00':'12:00',date==='2026-12-31'?'16:00':'18:00','Free admission');
+ if(![1,2].includes(dow))add('bronx','11:00','18:00','Free admission','North Wing');
+ if(dow===0){
+  add('studio','11:00','18:00','Free admission');
+  if(week===2)add('whitney','10:30','18:00','Free Second Sundays','Advance tickets required',special('whitney'));
+  if(week===1)add('morgan','10:30','17:00','College students');
+ }
+ if([0,2].includes(dow))add('morgan','15:00','17:00','Historic rooms only');
+ if(dow===4){
+  const eve=date==='2026-12-31';
+  add('mom',eve?'12:00':'14:00',eve?'16:00':'18:00','Free galleries','Screenings ticketed separately');
+  add('photo','17:00','20:00','District 1 residents','Eligible ZIP code on NY State ID',special('photo'));
+  add('jew',week===3?'17:00':'11:00','20:00',week===3?'Free admission':'');
+  add('newm','11:00','21:00','','Pay what you wish from 7 pm',special('newm'));
+ }
+ if(dow===5){
+  add('whitney','17:00','22:00','Free Friday Nights','Advance tickets required',special('whitney'));
+  add('moma','17:30','20:30','NY State residents','Advance reservation, MoMA account & proof of residency',special('moma'));
+  add('morgan','17:00','20:00','Free Friday evenings','Reservation required');
+  add('studio','11:00','21:00');
+  add('mom','14:00','20:00');
+  if(week===1&&!['01','09'].includes(date.slice(5,7)))add('frick','17:30','21:00','First Fridays','Ages 10+',special('frick'));
+ }
+ if(dow===6)add('jew','11:00','18:00','Free admission');
+ if(dow===5||dow===6)add('met','10:00','21:00');
+ if(date>='2026-12-26'&&date<='2026-12-31')add('moma','09:30','19:00','','Holiday hours');
+ if(['2027-01-08','2027-02-05'].includes(date))add('nag','17:00','20:00','First Fridays','Ages 12+ · First come, first served',special('nag'));
+ if(date==='2027-02-06')add('brook','17:00','22:00','First Saturdays','Advance registration required',special('brook'));
+ return slots;
+}
+// Explicit venue announcements only. Never infer a closing from the end
+// of a seven-day schedule. New structured run_end / final_screening and
+// free flags can travel with showtimes as the collector adds them.
+const announcedEnds=new Map([
+ ['https://filmforum.org/film/accident-2026','2027-01-07'],
+ ['https://filmforum.org/film/fatherland','2027-01-07'],
+ ['https://filmforum.org/film/the-friends-house-is-here','2026-12-31'],
+ ['https://filmforum.org/film/trouble-in-paradise','2026-12-31']
+]);
+// BPL public calendar programs are free unless otherwise specified.
+const freeLibraryFilm=r=>r.adapter==='bpl'&&r.film_url?.startsWith('https://www.bklynlibrary.org/calendar/')&&r.free!==false&&!r.admission;
+function guideEntries(key,start,stop,now){
+ const items=[],runs=new Map(),future=(date,t)=>date>start||t>=now;
+ if(museums&&key==='last-chance'){
+  for(const r of museums.shows){
+   if(!r.end||r.end<start||r.end>stop||!onView(r,start)||!onView(r,r.end))continue;
+   items.push({date:r.end,kind:'museum',v:r.v,venue:museums.venues[r.v],title:r.title,href:r.url,show:r});
+  }
+ }else if(museums){
+  for(let date=start;date<=stop;date=plusDays(date,1)){
+   for(const s of museumWindows(date)){
+    if((key==='free'?!s.free:s.end<'19:00')||!future(date,s.end)||date===start&&s.end===now)continue;
+    const venue=museums.venues[s.v];
+    items.push({...s,date,kind:'museum',venue,title:venue.name,href:s.link||visits[s.v].visit||venue.url,sort:key==='free'?s.start:s.end});
+   }
+  }
+ }
+ for(const r of D.rows){
+  if(r.date<start||r.date>stop||!V[r.adapter]||!/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time))continue;
+  const venue=V[r.adapter],href=r.film_url||venue.url;
+  const entry={kind:'film',venue,title:r.title,href,r,date:r.date,sort:r.time};
+  if(key==='last-chance'){
+   const group=r.adapter+'|'+(r.film_url||id(r));
+   if(!runs.has(group))runs.set(group,{...entry,sort:'',shows:[],end:''});
+   const run=runs.get(group);
+   const end=r.final_screening===true?r.date:r.run_end||announcedEnds.get(href);
+   if(end&&/^\d{4}-\d{2}-\d{2}$/.test(end))run.end=end;
+   run.shows.push(r);
+  }else if(future(r.date,r.time)&&(key==='free'?(r.free===true||r.admission==='free'||freeLibraryFilm(r)):(r.time<'10:00'||r.time>='22:00'))){
+   items.push(entry);
+  }
+ }
+ for(const run of runs.values()){
+  if(!run.end||run.end<start||run.end>stop||run.shows.some(r=>r.date>run.end))continue;
+  run.shows=run.shows.filter(r=>future(r.date,r.time)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  if(!run.shows.length&&run.end<=days[6])continue;
+  items.push({...run,date:run.end});
+ }
+ return items.sort((a,b)=>a.date.localeCompare(b.date)||(a.sort||'').localeCompare(b.sort||'')||a.venue.name.localeCompare(b.venue.name)||a.title.localeCompare(b.title));
+}
+let guideKey='',guideStart='',guideStop='',guideRows=[],guideVersion=0;
+const areaLine=v=>esc([v.area,v.borough].filter(Boolean).join(' · '));
+function filmTimes(rows){
+ const dates=[...new Set(rows.map(r=>r.date))];
+ return dates.map(d=>'<div class="slot"><strong>'+weekday(d)+' '+short(d)+'</strong><div class="times">'+rows.filter(r=>r.date===d).map(r=>url(r.ticket||r.box||r.film_url||V[r.adapter].url,clock(r.time))).join('')+'</div></div>').join('');
+}
+function guideMore(item){
+ const {r,v,venue,shows,date}=item;
+ if(r){
+  const facts=[r.country,r.minutes&&r.minutes+' min',!shows&&r.format,!shows&&r.event].filter(Boolean);
+  const schedule=shows?.length?'<p class="kicker">Scheduled screenings</p>'+filmTimes(shows):'';
+  return (facts.length?'<p>'+facts.map(esc).join(' · ')+'</p>':'')+schedule+'<div class="visitBottom">'+url(item.href,'Program ↗')+url(venue.url,'Cinema calendar ↗')+'</div>';
+ }
+ const visit=visits[v]?visitPanel(v,'guide-visit-'+(++visitSerial),true):url(venue.url,'Visitor information ↗');
+ if(item.show){
+  const dates=[],now=localTime();
+  for(let d=guideStart;d<=date;d=plusDays(d,1)){
+   if(!onView(item.show,d))continue;
+   for(const s of museumWindows(d)){
+    if(s.v!==v||s.free==='Historic rooms only'||d===guideStart&&s.end<=now)continue;
+    const label=s.free?s.free+' · '+interval(s.start,s.end):'Open until '+clock(s.end);
+    dates.push('<div class="slot"><strong>'+weekday(d)+' '+short(d)+'</strong><span>'+esc(label)+(s.note?' · '+esc(s.note):'')+'</span></div>');
+   }
+  }
+  return visit+(dates.length?'<p class="kicker">Free or late museum hours before closing</p>'+dates.join(''):'');
+ }
+ if(item.free==='Historic rooms only')return visit;
+ const exhibits=museums.shows.filter(s=>s.v===v&&onView(s,date));
+ return visit+(exhibits.length?'<p class="kicker">On view · '+short(date)+'</p>'+exhibits.map(s=>'<div class="exhibit"><h4 class="title">'+url(s.url,s.title)+'</h4>'+(s.end?'<small>Through '+fullDate(s.end)+'</small>':'')+'</div>').join(''):'');
+}
+function guideRow(item,i){
+ const {title,venue,href,r,show,shows,start,end,free,note}=item;
+ const closing=guideKey==='last-chance',late=guideKey==='off-hours';
+ let timing,sub='',info='';
+ if(closing||r){
+  info=esc(venue.name)+'<small>'+areaLine(venue)+'</small>';
+  sub=r?credits(r):esc(show.room);
+  if(closing){
+   timing=r?'Film · Last day':'Exhibition';
+   if(shows){
+    const last=shows.filter(s=>s.date===end);
+    sub+=(sub?'<br>':'')+last.map(s=>url(s.ticket||s.box||href,clock(s.time))).join(' &nbsp; ');
+   }
+  }else{
+   timing=url(r.ticket||r.box||href,clock(r.time));
+   if(r.format&&/^Event /.test(r.format))info+='<small>'+esc(r.format)+'</small>';
+   if(r.eligibility)info+='<small>'+esc(r.eligibility)+'</small>';
+  }
+ }else{
+  timing=late?'Until '+clock(end):interval(start,end);
+  sub=areaLine(venue);
+  const label=late?(free?free+' · '+interval(start,end):note||'Evening hours'):free;
+  info=esc(label)+(note&&(!late||free)?'<small>'+esc(note)+'</small>':'');
+ }
+ const panel='guide-extra-'+i;
+ return '<article class="guideRow"><div class="guideLine"><div class="guideTime">'+timing+'</div><div><h3 class="title">'+url(href,title)+'</h3>'+(sub?'<div class="byline">'+sub+'</div>':'')+'</div><div class="guideInfo">'+info+'</div><button class="moreFilm" aria-label="Details for '+esc(title)+'" aria-expanded="false" aria-controls="'+panel+'"></button></div><div id="'+panel+'" class="guideMore" hidden>'+guideMore(item)+'</div></article>';
+}
+function drawGuide(){
+ const words=norm($('guideSearch').value.trim()).split(/\s+/);
+ const date=$('guideDay').value,kind=$('guideKind').value,borough=$('guideBorough').value;
+ const chosen=guideRows.filter(x=>{
+  if(date&&x.date!==date||kind&&x.kind!==kind||borough&&x.venue.borough!==borough)return false;
+  const v=x.venue,hay=norm([x.title,v.name,v.alias,v.area,v.borough,v.district,x.free,x.note,x.r?.director,x.r?.year,x.show?.room].join(' '));
+  return words.every(w=>hay.includes(w));
+ });
+ let html=museums?'':'<p class="notice">Museum listings unavailable. <button id="guideRetry">Try again</button></p>';
+ if(guideStart>days[6])html+='<p class="notice">Cinema schedule awaiting update.</p>';
+ if(!chosen.length&&guideRows.length)html+='<p class="notice">No matching listings. <button id="guideClear">Clear filters</button></p>';
+ if(!guideRows.length&&museums)html+='<p class="plain">No confirmed listings for these dates.</p>';
+ let last='';
+ chosen.forEach((x,i)=>{
+  if(last!==x.date){
+   html+=(last?'</section>':'')+'<section class="guideDate"><h2><time datetime="'+x.date+'">'+long(x.date)+'</time></h2>';
+   last=x.date;
+  }
+  html+=guideRow(x,i);
+ });
+ $('guideResults').innerHTML=html+(last?'</section>':'');
+}
+function resetGuide(){
+ for(const name of ['Search','Day','Kind','Borough'])$('guide'+name).value='';
+ drawGuide();
+}
+function updateGuide(){
+ guideStart=localDay();
+ guideStop=plusDays(guideStart,guideKey==='last-chance'?13:6);
+ setMuseumDate(guideStart);
+ guideRows=guideEntries(guideKey,guideStart,guideStop,localTime());
+ const range=short(guideStart)+' – '+short(guideStop);
+ $('guideRange').textContent=range;
+ $('range').textContent=sections[guideKey]+' · '+range;
+ const prev=$('guideDay').value;
+ const dates=[...new Set(guideRows.map(x=>x.date))];
+ $('guideDay').innerHTML='<option value="">All dates</option>'+dates.map(d=>'<option value="'+d+'">'+weekday(d)+' '+short(d)+'</option>').join('');
+ if(dates.includes(prev))$('guideDay').value=prev;
+ drawGuide();
+}
+async function openGuide(key){
+ const version=++guideVersion;
+ guideKey=key;
+ $('guideNav').innerHTML=guideKeys.map(k=>{
+  const a='<a href="#'+k+'"'+(k===key?' aria-current="page"':'')+'>'+sections[k]+'</a>';
+  return k===key?'<h1>'+a+'</h1>':a;
+ }).join('');
+ $('guideRule').textContent=guideRules[key];
+ $('guideRange').textContent='';
+ $('guideResults').textContent='Loading listings…';
+ $('guideBorough').innerHTML='<option value="">All boroughs</option>'+boroughs.map(b=>'<option>'+b+'</option>').join('');
+ $('guideDay').innerHTML='<option value="">All dates</option>';
+ $('guideKind').value='';$('guideSearch').value='';
+ await ensureMuseums();
+ if(version===guideVersion&&!$('special').hidden)updateGuide();
+}
+$('guideSearch').oninput=drawGuide;
+for(const name of ['Day','Kind','Borough'])$('guide'+name).onchange=drawGuide;
+$('guideReset').onclick=resetGuide;
+$('guideResults').onclick=e=>{
+ if(e.target.id==='guideClear')resetGuide();
+ if(e.target.id==='guideRetry')openGuide(guideKey);
+};
+function refreshGuide(){
+ if($('special').hidden||document.hidden||!guideStart)return;
+ if(guideStart!==localDay())return updateGuide();
+ const now=localTime();
+ if(guideRows.some(x=>x.r?(x.shows||[x.r]).some(s=>s.date===guideStart&&s.time<now):x.date===guideStart&&!x.show&&x.end<=now))updateGuide();
+}
+document.addEventListener('visibilitychange',refreshGuide);
+setInterval(refreshGuide,60000);
+
 function route(){
- const k=location.hash.slice(1),isCinema=k==='cinema'||k==='search',isMuseum=k==='museums',soon=!isMuseum&&!isCinema&&Object.hasOwn(sections,k);
+ const k=location.hash.slice(1),isCinema=k==='cinema'||k==='search',isMuseum=k==='museums',isGuide=guideKeys.includes(k),soon=!isGuide&&!isMuseum&&!isCinema&&Object.hasOwn(sections,k);
  document.querySelectorAll('#sections a').forEach(a=>{if(a.hash==='#'+(isCinema?'cinema':k))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- $('front').hidden=isMuseum||isCinema||soon;
+ $('front').hidden=isMuseum||isCinema||isGuide||soon;
+ $('special').hidden=!isGuide;
  $('museumGuide').hidden=!isMuseum;
  $('range').textContent=isCinema?'Updated '+stamp(D.built)+' ET':isMuseum?'Museums · New York':editionRange;
- $('find').setAttribute('aria-label',isMuseum?'Search exhibitions':'Search cinema listings');
+ $('find').setAttribute('aria-label',isGuide?'Search '+sections[k]:isMuseum?'Search exhibitions':'Search cinema listings');
  $('cinema').hidden=!isCinema;$('soon').hidden=!soon;
- document.title='Side Streets · '+(isCinema?'Cinema':isMuseum?'Museums':soon?sections[k]:'New York');
- if(isMuseum)openMuseums();
+ document.title='Side Streets · '+(isCinema?'Cinema':isMuseum?'Museums':(soon||isGuide)?sections[k]:'New York');
+ if(isGuide)openGuide(k);
+ else if(isMuseum)openMuseums();
  else if(isCinema){
   resetGeography();day=homeDay;venue='';$('search').value='';$('fmt').value='';
   if(k==='search')day='';
@@ -697,7 +1005,7 @@ function route(){
  window.scrollTo(0,0);
  if(k==='search')$('search').focus();
 }
-$('find').onclick=()=>{if(location.hash==='#museums'){$('museumSearch').focus();$('museumSearch').scrollIntoView({block:'center'});return}if(location.hash==='#search')route();else location.hash='search'};
+$('find').onclick=()=>{if(!$('special').hidden){$('guideSearch').focus();$('guideSearch').scrollIntoView({block:'center'});return}if(location.hash==='#museums'){$('museumSearch').focus();$('museumSearch').scrollIntoView({block:'center'});return}if(location.hash==='#search')route();else location.hash='search'};
 window.addEventListener('hashchange',route);
 const editionRange=(today>days[6]?'Archive · ':'')+short(days[0])+', '+days[0].slice(0,4)+' – '+short(days[6])+', '+days[6].slice(0,4);
 route();
