@@ -46,26 +46,16 @@ aside button span{display:block}aside button[aria-pressed=true]{color:var(--red)
 .mast button svg{width:26px;height:26px}
 #find{justify-self:end;grid-column:3} 
 #sections{position:sticky;top:0;z-index:10;display:flex;justify-content:space-evenly;gap:12px;border-top:1px solid;border-bottom:4px double;background:var(--paper);font:bold clamp(1rem,1.85vw,1.4rem)/1.2 var(--serif);letter-spacing:-.035em}
-#sections a,#selection a{text-decoration:none}
+#sections a{text-decoration:none}
 #sections a{padding:11px 0}
-#sections a:hover,#selection a:hover h3{text-decoration:underline}
+#sections a:hover{text-decoration:underline}
 #sections a[aria-current]{color:var(--red)}
 .dateline{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid}
 #when{font:bold italic clamp(1.15rem,2.25vw,1.8rem)/1.1 var(--serif);letter-spacing:-.04em;flex-basis:33%;color:var(--red);padding:0 10px 0 3px}
 #dates{flex:1;border:0;padding:0;grid-template-columns:repeat(7,1fr)}
 .days button{font:700 1rem/1 var(--serif);text-transform:uppercase;border-color:var(--ink);padding:7px 0;gap:2px}
 .days button b{font:bold 1.6rem/1 var(--serif)}.days button:hover{background:#f4e3d8}.days button[aria-pressed=true]{background:var(--red)}
-#front h1,#soon h1,#picks h2{font:bold italic clamp(2.6rem,5.9vw,4.65rem)/1 var(--serif);color:var(--red);letter-spacing:-.06em;margin:12px 0 14px}
-.features{display:flex;justify-content:center;gap:clamp(12px,2.5vw,30px);border-top:2px solid var(--ink);border-bottom:5px double var(--ink);color:var(--red);padding:8px 0 10px;margin-top:8px;font:bold italic clamp(1.26rem,2.78vw,2rem)/1.1 var(--serif);letter-spacing:-.04em}
-#picks h2{font-size:clamp(1.45rem,3vw,2rem);margin:0;letter-spacing:-.035em}
-#selection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 24px}
-#selection a{padding:18px 20px 20px 0;display:block;border-top:1px solid}
-#selection a:nth-child(3n+2){border-inline:1px solid;padding-left:20px}
-#selection a:nth-child(3n){padding:18px 0 20px 20px}
-#selection h3{font:bold clamp(1.6rem,2.9vw,2.25rem)/1.06 var(--serif);letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere;margin:7px 0 12px}
-#selection .info{font:600 .94rem/1.4 var(--sans)}
-#selection small{display:block;font-size:.91rem;margin-top:2px}
-#selection time{font:bold 1rem var(--sans);color:var(--red)}
+#soon h1{font:bold italic clamp(2.6rem,5.9vw,4.65rem)/1 var(--serif);color:var(--red);letter-spacing:-.06em;margin:12px 0 14px}
 #soon{padding:35px 0}
 #soon h2{font:italic 1.65rem var(--serif)}#soon p{margin:12px 0}#soon .home-link{font-weight:600}
 .primary button{font:bold italic 2.2rem var(--serif)}
@@ -79,8 +69,6 @@ aside button span{display:block}aside button[aria-pressed=true]{color:var(--red)
 .dateline{display:block;padding:6px 0}#when{font-size:1.32rem;margin-bottom:7px}
 #sections{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center;font-size:clamp(.93rem,4.3vw,1.2rem)}
 #sections a{padding:8px 0}#sections a:nth-child(-n+3){border-bottom:1px solid var(--line)}
-#selection{display:block}#selection a:nth-child(n){border-inline:none;padding:14px 0}
-#selection h3{margin:3px 0 7px}
 #soon{padding:16px 0}.days button{font-size:.88rem}.days button b{font-size:1.28rem}#front h1{margin:14px 0}
 #edition{display:block}#edition nav{margin-top:8px}
 #cinema .vhead h3{font-size:1.24rem}}
@@ -123,7 +111,7 @@ html{scroll-padding-top:90px}
 .moreFilm:hover{background:var(--wash)}.filmName .title{grid-column:2;grid-row:1;align-self:center}
 .filmName .title a{text-decoration:none}.filmName .title a:hover{text-decoration:underline}
 .byline{grid-column:2;font:italic 1.03rem/1.27 var(--serif);color:var(--muted);overflow-wrap:anywhere}
-#selection .byline{margin:-5px 0 9px}
+
 .program,.occasion{grid-column:1/-1;margin-left:27px}
 .occasion,.print{color:var(--red);font:600 .81rem/1.4 var(--sans)}
 .print{text-align:right;margin-bottom:3px}
@@ -150,7 +138,7 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
  .times{gap:5px 17px}.times a{padding:6px 0}
  .byline{font-size:1rem}
 }
-@media(max-width:740px){#selection .byline{margin:-1px 0 8px}.search input{font-size:1rem}.search input::placeholder{font-size:.88rem}}
+@media(max-width:740px){.search input{font-size:1rem}.search input::placeholder{font-size:.88rem}}
 #museumGuide h1{font-size:2.2rem;color:var(--red);padding:.45rem 0;letter-spacing:-.04em}
 #museumTabs{justify-content:flex-start;gap:clamp(14px,4vw,42px)}
 #museumTabs button{padding:11px 0;font-size:clamp(1.06rem,4.8vw,1.48rem)}
@@ -255,6 +243,66 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
  .guideLine small{margin-top:2px}.guideMore{padding:12px 10px}
  .guideMore .slot{flex-wrap:wrap;gap:4px}.guideMore .slot strong{flex-basis:100%}
 }
+#front .dateline{border-bottom:1px solid var(--ink)}
+#dates button:disabled{color:var(--muted);opacity:.52;background:none;cursor:default}
+#dailyHeading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:15px 0 12px;border-bottom:2px solid}
+#front #whats{font:bold italic clamp(1.85rem,3.3vw,2.7rem)/1.05 var(--serif);letter-spacing:-.055em;color:var(--red);margin:0}
+#dailyHeading nav{display:flex;gap:23px;border:0;font-size:.91rem}
+#dailyHeading a,.coverTitle a,.deskLink,.briefTitle a{text-decoration:none}
+#dailyHeading a:hover,.coverTitle a:hover,.deskLink:hover,.briefTitle a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#daily{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);margin:18px 0 21px}
+#daily.single{display:block}
+#daily .lead{padding:6px clamp(23px,3.4vw,47px) 8px 0}
+#daily.single .lead{padding-right:0}
+.coverTitle,.briefTitle{font-family:var(--serif);text-wrap:balance;overflow-wrap:anywhere}
+.coverTitle{font-size:clamp(1.6rem,2.5vw,2rem);line-height:1.06;letter-spacing:-.038em;margin:6px 0}
+.lead .coverTitle{font-size:clamp(2.9rem,5.6vw,4.85rem);letter-spacing:-.058em;line-height:.99;margin:12px 0 9px}
+.lead .coverTitle.long{font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.03}
+.coverLabel,.briefStamp{font:650 .785rem/1.4 var(--sans);letter-spacing:.075em;text-transform:uppercase;color:var(--red);overflow-wrap:anywhere}
+.coverCredit{font:italic 1.1rem/1.35 var(--serif);margin:4px 0 9px;color:var(--muted)}
+.lead .coverCredit{font-size:1.32rem;margin-bottom:18px}
+.lead blockquote{margin:16px 0 21px;padding:0;max-width:46ch;font:normal clamp(1.12rem,1.7vw,1.32rem)/1.35 var(--serif)}
+.lead cite{white-space:nowrap;font-size:.92em}
+.coverPlace{font-size:.93rem;line-height:1.45}
+.coverPlace b{font-weight:600}
+.coverPlace span{color:var(--muted)}
+.coverTime{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 12px;margin-top:5px;font-size:.98rem;color:var(--red);font-weight:600}
+.coverTime a{text-decoration-thickness:1px}
+.coverTime small{color:var(--muted);font-weight:400}
+.lead .coverTime{font-size:1.13rem}
+.secondaries{border-left:1px solid var(--ink);padding-left:clamp(21px,2.5vw,32px)}
+.secondaries article{padding:6px 0}
+.secondaries article+article{margin-top:12px;border-top:1px solid var(--line);padding-top:17px}
+#frontGuides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:5px double var(--ink);padding:15px 0 0}
+#frontGuides section{padding:0 clamp(16px,2vw,26px) 5px}
+#frontGuides section+section{border-left:1px solid}
+#frontGuides section:first-child{padding-left:0}
+#frontGuides section:last-child{padding-right:0}
+.deskLink{display:flex;justify-content:space-between;align-items:baseline;color:var(--red);font:bold italic clamp(1.55rem,2.6vw,2rem)/1.1 var(--serif);letter-spacing:-.045em;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
+.deskLink span{font:normal 1.15rem var(--sans);padding-right:2px}
+.briefStamp{letter-spacing:.055em;font-size:.75rem;color:var(--muted)}
+.briefTitle{font-size:1.32rem;letter-spacing:-.025em;line-height:1.16;margin:6px 0 5px}
+#frontGuides small{display:block;overflow-wrap:anywhere}
+#front .deskNotice{margin:15px 0;color:var(--muted);font-size:.9rem}
+#front .deskNotice button{text-decoration:underline}
+@media(max-width:740px){
+ #dailyHeading{align-items:flex-start;flex-direction:column;padding:12px 0 10px;gap:8px}
+ #dailyHeading nav{gap:19px;font-size:.89rem}
+ #daily{display:block;margin:0}
+ #daily .lead,.secondaries article,.secondaries article+article{padding:16px 0 17px;margin:0}
+ .secondaries article{border-top:1px solid var(--line)}
+ .secondaries{padding:0;border-left:0}
+ .lead .coverTitle{font-size:clamp(2.7rem,12vw,3.8rem);margin:8px 0 6px}
+ .lead .coverTitle.long{font-size:clamp(2rem,8.4vw,3rem)}
+ .lead .coverCredit{font-size:1.15rem;margin-bottom:11px}
+ .lead blockquote{margin:12px 0}
+ .lead .coverTime{font-size:1rem}
+ #frontGuides{display:block;padding-top:0}
+ #frontGuides section:nth-child(n){border-left:0;padding:12px 0 14px}
+ #frontGuides section+section{border-top:1px solid}
+ .deskLink{padding:0;margin:0 0 7px;border:0}
+ .coverLabel{font-size:.75rem}
+}
 </style>
 </head><body>
 <div class="wrap"><noscript>Enable JavaScript to see the current listings.</noscript>
@@ -266,9 +314,10 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 <nav id="sections" aria-label="Sections"></nav>
 <main id="front">
 <div class="dateline"><p id="when"></p><div class="days" id="dates" role="group" aria-label="Choose a date"></div></div>
-<h1 id="whats"></h1>
-<section id="picks"><div class="between"><h2>On screen</h2><a href="#cinema">All showtimes →</a></div><div id="selection"></div></section>
-<nav class="features" aria-label="Special sections"><a href="#free">Free</a><span>·</span><a href="#last-chance">Last Chance</a><span>·</span><a href="#off-hours">Off Hours</a></nav>
+<div id="dailyHeading"><h1 id="whats"></h1><nav aria-label="Full listings"><a href="#cinema">All showtimes →</a><a href="#museums">All exhibitions →</a></nav></div>
+<div id="daily" aria-live="polite" aria-labelledby="whats"></div>
+<p class="deskNotice" id="deskNotice" hidden></p>
+<div id="frontGuides" role="region" aria-label="Special sections"></div>
 </main>
 <div id="museumGuide" hidden>
 <nav class="between" aria-label="Museums"><h1><em>Museums</em></h1><a href="#home">All sections</a></nav>
@@ -468,8 +517,8 @@ document.addEventListener('click',e=>{
   b.setAttribute('aria-expanded',String(!panel.hidden));return;
  }
  let a=b.dataset;
- if('date' in a){homeDay=a.date;home();document.querySelector('[data-date="'+homeDay+'"]').focus({preventScroll:true});return}
- else if('day' in a){day=a.day;if(day)homeDay=day}
+ if('date' in a){explicitDay=true;homeDay=a.date;home();return}
+ else if('day' in a){day=a.day;if(day){homeDay=day;explicitDay=true}}
  else if('venue' in a){showVenue(a.venue);if($('heading').getBoundingClientRect().top<80)$('tools').scrollIntoView()}
  else if(b.id==='reset'||'reset' in a)return reset();
  else return;
@@ -481,23 +530,185 @@ const sections={'galleries':'Galleries','cinema':'Cinema','museums':'Museums','b
 let homeDay=day;
 const links=Object.entries(sections);
 $('sections').innerHTML=links.slice(0,6).map(([k,n])=>'<a href="#'+k+'">'+n+'</a>').join('');
-function home(){
- const list=D.rows.filter(r=>r.date===homeDay);
- $('when').textContent=long(homeDay)+', '+homeDay.slice(0,4);
- $('whats').textContent=homeDay===today?'What’s on today':'What’s on '+dt(homeDay,{weekday:'long'});
- $('dates').innerHTML=days.map(d=>'<button data-date="'+d+'" aria-pressed="'+(d===homeDay)+'" aria-label="'+long(d)+'">'+weekday(d)+'<b>'+Number(d.slice(-2))+'</b></button>').join('');
- const now=new Date().toLocaleTimeString('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit'});
- const upcoming=list.filter(r=>homeDay!==today||r.time>=now);
- const pool=upcoming.length?upcoming:list;
- const chosen=[],titles=new Set(),used=new Set();
- for(const r of pool){
-  if(titles.has(norm(r.title))||used.has(r.adapter))continue;
-  chosen.push(r);titles.add(norm(r.title));used.add(r.adapter);
-  if(chosen.length===6)break;
+// The issue specifies works, never screening times, descriptions or links.
+// Each choice must still match the published schedule. Order is intentional.
+const dailyIssue={
+ '2026-12-27':[
+  ['mom','The Four Horsemen of the Apocalypse','1962','35mm'],
+  ['studio','A sustained becoming: Studio Museum Artists in Residence 2026'],
+  ['mg','Phantom Thread','2017','35mm']
+ ],
+ '2026-12-28':[
+  ['ff','The Doll','1919','event'],
+  ['ps1','Masao Gozu: Windows and Bars'],
+  ['roxy','Belly','1998','35mm']
+ ],
+ '2026-12-29':[
+  ['bpl','Ghostkeeper','1981','free'],
+  ['met','City of Memory: Nanjing in the Seventeenth Century'],
+  ['mom','Stand by Me','1986','35mm']
+ ],
+ '2026-12-30':[
+  ['bronx','Beyond the Margins: Bronx Museum Teens Activate the Permanent Collection'],
+  ['mg','Il Posto','1961','35mm'],
+  ['roxy','Possible Love','2026','35mm']
+ ],
+ '2026-12-31':[
+  ['ff','So This is Paris','1926','event'],
+  ['mom','Overexposed: Art, Technology, and the Body'],
+  ['mg','The Sacrifice','1986','35mm']
+ ],
+ '2027-01-01':[
+  ['whitney','The Lost World: The Art of Minnie Evans'],
+  ['mg','Tabu: A Story of the South Seas','1931','35mm'],
+  ['flc','Goodbye South, Goodbye','1996','restoration']
+ ],
+ '2027-01-02':[
+  ['moma','Architects of Liberation: Modernism in Western Africa'],
+  ['afa','Marie Menken','1957–1966','16mm'],
+  ['roxy','Cabaret Boys + Q&A','2027','event']
+ ]
+};
+const dayLabel=(d,base)=>d===base?'today':d===plusDays(base,1)?'tomorrow':dt(d,{weekday:'long'});
+const guestEvent=r=>/\b(?:live (?:piano|music|score|accompaniment)|q\s*&\s*a|in person|introduced by|discussion with)\b/i.test(r.event||'');
+const finalFilm=r=>r.final_screening===true||r.date===(r.run_end||announcedEnds.get(r.film_url));
+const freeFilm=r=>r.free===true||r.admission==='free'||freeLibraryFilm(r);
+function issueSelection(date,now){
+ const selected=[],names=new Set(),places=new Set();
+ const films=D.rows.filter(r=>r.date===date&&r.time>now&&r.film_url&&V[r.adapter]&&!r.cancelled&&!r.sold_out);
+ const windows=museumWindows(date).filter(s=>s.end>now);
+ function include(item){
+  const name=norm(item.title),place=norm(item.venue.name);
+  if(selected.length===3||names.has(name)||places.has(place))return;
+  if(selected.filter(x=>x.type===item.type).length>=2)return;
+  names.add(name);places.add(place);selected.push(item);
  }
- $('picks').hidden=!chosen.length;
- $('selection').innerHTML=chosen.map(r=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.film_url||V[r.adapter].url)+'"><time datetime="'+r.date+'T'+r.time+'">'+time(r.time)+'</time><h3>'+esc(r.title)+'</h3>'+(credits(r)?'<p class="byline">'+credits(r)+'</p>':'')+'<p class="info">'+esc(V[r.adapter].name)+'</p><small>'+esc(V[r.adapter].area)+'</small></a>').join('');
+ function screening(r,reason){
+  const matches=s=>s.adapter===r.adapter&&s.title===r.title&&s.year===r.year&&s.film_url===r.film_url;
+  const hook=s=>reason==='event'?guestEvent(s)&&s.event===r.event:reason==='free'?freeFilm(s):reason==='final'?finalFilm(s):reason==='restoration'?s.film_url==='https://www.filmlinc.org/films/goodbye-south-goodbye/':!reason||format(s).includes(reason);
+  const times=films.filter(s=>matches(s)&&hook(s)).sort((a,b)=>a.time.localeCompare(b.time));
+  if(!times.length||reason==='final'&&D.rows.some(s=>matches(s)&&s.date>date))return;
+  const label=reason==='event'?r.event:reason==='free'?'Free screening':reason==='final'?'Final day':reason==='restoration'?'New 4K restoration':reason?reason+' screening':'Cinema';
+  include({type:'film',title:r.title,venue:V[r.adapter],href:r.film_url,label,r,times});
+ }
+ function exhibition(show,manual){
+  if(!show||!show.url||!onView(show,date)||holidayClosings[date]?.includes(show.v))return;
+  const venue=museums.venues[show.v];
+  if(!venue)return;
+  const slot=windows.find(s=>s.v===show.v&&s.free&&['Free admission','Free galleries','Free Friday Nights','Free Friday evenings','Free Second Sundays'].includes(s.free));
+  const last=show.end===date,first=show.start===date;
+  // Reviewed daytime hours for selections outside the free/late calendars.
+  const regular=({'2026-12-29/met':['10:00','17:00'],'2027-01-02/moma':['10:30','17:30']})[date+'/'+show.v];
+  const open=slot||windows.find(s=>s.v===show.v&&!s.free&&!s.note);
+  if(!open&&(!regular||regular[1]<=now))return;
+  const label=[last?'Last day':first?'Opening day':manual&&show.end&&show.end<=plusDays(date,6)?'Final week':'',slot?.free].filter(Boolean).join(' · ');
+  if(!label)return;
+  include({type:'museum',title:show.title,venue,href:show.url,label,show,slot:open||{start:regular[0],end:regular[1]}});
+ }
+ const choices=dailyIssue[date];
+ if(choices){
+  for(const [v,title,year,reason] of choices){
+   if(!year){exhibition(museums?.shows.find(s=>s.v===v&&s.title===title),true);continue}
+   const film=films.find(r=>r.adapter===v&&r.title===title&&String(r.year)===year&&(reason!=='event'||guestEvent(r)));
+   if(film)screening(film,reason);
+  }
+  return selected;
+ }
+ // Between edited issues use only documented, date-specific occasions.
+ // A print format or the last showtime in the feed is never enough on its own.
+ // When several qualify, surface the ones with the fewest remaining
+ // opportunities first. An earlier deadline breaks a tie.
+ const occasions=films.filter(r=>guestEvent(r)||finalFilm(r)||r.free===true||r.admission==='free');
+ const remaining=r=>occasions.filter(s=>s.film_url===r.film_url&&s.event===r.event).length;
+ const ordered=occasions.sort((a,b)=>remaining(a)-remaining(b)||a.time.localeCompare(b.time)||a.title.localeCompare(b.title));
+ for(const r of ordered.filter(guestEvent))screening(r,'event');
+ const shows=(museums?.shows||[]).filter(s=>s.start===date||s.end===date).sort((a,b)=>Number(b.end===date)-Number(a.end===date)||(a.end||'z').localeCompare(b.end||'z')||a.title.localeCompare(b.title));
+ for(const s of shows)exhibition(s,false);
+ for(const r of ordered.filter(r=>!guestEvent(r)&&finalFilm(r)))screening(r,'final');
+ for(const r of ordered.filter(r=>r.free===true||r.admission==='free'))screening(r,'free');
+ return selected;
 }
+function coverStory(x,lead){
+ const {r,title,href,venue,show,slot,times}=x;
+ const credit=r?[r.adapter==='afa'?'':r.director,r.year,r.minutes&&(r.adapter==='afa'?'c. ':'')+r.minutes+' min'].filter(Boolean).join(' · '):
+  [show.room,show.end&&show.end!==homeDay?'Through '+short(show.end):''].filter(Boolean).join(' · ');
+ const timing=r?times.map(s=>url(s.ticket||s.box||href,clock(s.time))).join(' '):url(slot.link||venue.url,interval(slot.start,slot.end));
+ const note=r?(r.eligibility||(/^Event /.test(r.format)?r.format:'')):slot.note;
+ const quote=lead&&r?.film_url==='https://filmforum.org/film/the-doll-silent-lubitsch'&&r.quote&&r.quote.split(/\s+/).length<=25?
+  '<blockquote>“'+esc(r.quote)+'” <cite>— '+url(href,venue.name)+'</cite></blockquote>':'';
+ return '<article'+(lead?' class="lead"':'')+'><p class="coverLabel">'+esc(x.label)+'</p>'+
+  '<h2 class="coverTitle'+(title.length>27?' long':'')+'">'+url(href,title)+'</h2>'+
+  (credit?'<p class="coverCredit">'+esc(credit)+'</p>':'')+quote+
+  '<p class="coverPlace"><b>'+esc(venue.name)+'</b> <span>· '+esc(venue.area)+'</span></p>'+
+  '<p class="coverTime">'+timing+(note?'<small>'+esc(note)+'</small>':'')+'</p></article>';
+}
+function frontGuides(selected,base,now){
+ const used=new Set(selected.flatMap(s=>[norm(s.title),norm(s.venue.name)]));
+ function preview(k){
+  const last=k==='last-chance',late=k==='off-hours';
+  const rows=guideEntries(k,base,plusDays(base,last?13:6),now).filter(x=>x.date>=homeDay&&!used.has(norm(x.title))&&!used.has(norm(x.venue.name)));
+  // The small calendar beneath the issue is factual. Prefer public, timed
+  // admission and announced deadlines over repeating a daily opening.
+  const x=last?rows.find(x=>x.date>base||x.shows?.length):
+   late?rows.find(x=>x.r&&x.r.adapter==='mg'&&['Thief','Millennium Mambo'].includes(x.title))||rows.find(x=>!x.r&&x.end>='20:00')||rows.find(x=>x.r&&x.r.time>='23:00')||rows.find(x=>!x.r):
+   rows.find(x=>!x.r&&x.free.startsWith('Free')&&x.start>='14:00')||rows.find(x=>!x.r&&x.free.startsWith('Free'));
+  let body='';
+  if(x){
+   used.add(norm(x.venue.name));used.add(norm(x.title));
+   const timing=last?(x.r?'Last day · ':'Closes ')+weekday(x.date)+', '+short(x.date):weekday(x.date)+', '+short(x.date)+' · '+(late?(x.r?clock(x.r.time):'Until '+clock(x.end)):interval(x.start,x.end));
+   const desc=x.r?[x.r.director,x.r.year,x.venue.name].filter(Boolean).join(' · '):last?x.venue.name:[x.venue.area,late?'':x.free,x.note].filter(Boolean).join(' · ');
+   body='<p class="briefStamp">'+esc(timing)+'</p><h3 class="briefTitle">'+url(x.href,x.title)+'</h3><small>'+esc(desc)+'</small>';
+  }
+  return '<section><h2><a class="deskLink" href="#'+k+'">'+sections[k]+'<span aria-hidden="true">→</span></a></h2>'+body+'</section>';
+ }
+ return guideKeys.map(preview).join('');
+}
+let lastCover='',lastTeasers='',homeSerial=0,explicitDay=false,displayDay='',refreshAt='';
+async function home(){
+ const serial=++homeSerial;
+ if(!$('when').textContent){
+  $('when').textContent=long(localDay());
+  $('whats').textContent='Side Streets';
+ }
+ if(!museums)await ensureMuseums();
+ if(serial!==homeSerial||$('front').hidden)return;
+ const base=localDay(),now=localTime();
+ displayDay=base;
+ const dates=days.filter(d=>d>=base);
+ if(!dates.includes(homeDay)){homeDay=dates[0]||base;explicitDay=false}
+ if(!explicitDay)homeDay=dates[0]||base;
+ let selected=issueSelection(homeDay,homeDay===base?now:'');
+ if(!explicitDay&&!selected.length&&homeDay===base&&dates.includes(plusDays(base,1))){
+  const tomorrow=issueSelection(plusDays(base,1),'');
+  if(tomorrow.length){homeDay=plusDays(base,1);selected=tomorrow}
+ }
+ $('when').textContent=long(homeDay)+', '+homeDay.slice(0,4);
+ $('whats').textContent=selected.length?(dailyIssue[homeDay]?'What’s on ':'On the calendar ')+dayLabel(homeDay,base):'The calendar';
+ $('dates').hidden=!dates.length;
+ const dateButtons=days.map(d=>'<button data-date="'+d+'" aria-pressed="'+(d===homeDay)+'" aria-label="'+long(d)+'"'+(d<base?' disabled':'')+'>'+weekday(d)+'<b>'+Number(d.slice(-2))+'</b></button>').join('');
+ if($('dates').innerHTML!==dateButtons){
+  const restore=$('dates').contains(document.activeElement);
+  $('dates').innerHTML=dateButtons;
+  if(restore)$('dates').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+ }
+ $('daily').hidden=!selected.length;
+ $('daily').classList.toggle('single',selected.length===1);
+ const copy=selected.length?coverStory(selected[0],true)+(selected.length>1?'<div class="secondaries">'+selected.slice(1).map(x=>coverStory(x,false)).join('')+'</div>':''):'';
+ const teasers=frontGuides(selected,base,now);
+ if(copy!==lastCover){$('daily').innerHTML=copy;lastCover=copy}
+ if(teasers!==lastTeasers){$('frontGuides').innerHTML=teasers;lastTeasers=teasers}
+ $('deskNotice').hidden=!!museums&&!!dates.length;
+ $('deskNotice').innerHTML=!museums?'Museum listings unavailable. <button type="button" id="reloadDesk">Try again</button>':!dates.length?'Cinema schedule awaiting update.':'';
+ refreshAt=[...D.rows.filter(r=>r.date===base).map(r=>r.time),...museumWindows(base).map(s=>s.end),...selected.filter(x=>homeDay===base&&x.slot).map(x=>x.slot.end)].filter(t=>t>now).sort()[0]||'';
+}
+$('deskNotice').onclick=e=>{if(e.target.id==='reloadDesk')home()};
+function refreshHome(){
+ if($('front').hidden||document.hidden||!displayDay)return;
+ if(localDay()!==displayDay||refreshAt&&localTime()>=refreshAt)home();
+}
+document.addEventListener('visibilitychange',refreshHome);
+setInterval(refreshHome,30000);
+
 // Public gallery hours, admission and access programs checked Dec 27, 2026.
 // Special entries disappear after their dates in New York. No ticket availability is implied.
 const visits={
@@ -996,7 +1207,7 @@ function route(){
  if(isGuide)openGuide(k);
  else if(isMuseum)openMuseums();
  else if(isCinema){
-  resetGeography();day=homeDay;venue='';$('search').value='';$('fmt').value='';
+  resetGeography();day=days.includes(homeDay)?homeDay:days[0];venue='';$('search').value='';$('fmt').value='';
   if(k==='search')day='';
   render();
  }else if(soon){
