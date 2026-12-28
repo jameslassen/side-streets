@@ -178,6 +178,29 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
  #museumGuide .foot{gap:4px}
 }
 @media(max-width:370px){#museumTabs{justify-content:space-between;gap:3px}#museumSearch::placeholder{font-size:.78rem}}
+#museumGuide .vhead{align-items:baseline}
+.venueSide{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.visitToggle{font-size:.89rem;font-weight:600;color:var(--red);padding:3px 0 3px 14px;border-left:1px solid var(--line)}
+.visitToggle:after{content:"+";display:inline-block;margin-left:6px;font:1.06rem/1 var(--sans)}
+.visitToggle[aria-expanded=true]:after{content:"−"}
+.visitToggle:hover,.visitToggle[aria-expanded=true]{text-decoration:underline;text-underline-offset:3px}
+.visitPanel{padding:15px 13px 13px;border-bottom:1px solid var(--line);background:#fffaf4}
+.visitInfo{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:18px;margin:0}
+.visitInfo dt{font:italic bold 1.13rem/1.2 var(--serif);letter-spacing:-.02em;color:var(--red);margin-bottom:6px}
+.visitInfo dd{margin:0;font-size:.9rem;line-height:1.45;overflow-wrap:anywhere}
+.visitInfo dd+dd{margin-top:4px}
+.visitInfo a,.visitBottom a{text-decoration-thickness:1px;text-underline-offset:3px}
+.visitBottom{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:7px 14px;flex-wrap:wrap;align-items:baseline;font-size:.86rem;color:var(--muted)}
+.visitBottom a{color:var(--ink);font-weight:500}
+.visitExtra{margin-top:9px;font-size:.88rem;font-weight:500;color:var(--red)}
+.visitExtra p{margin-top:4px}
+#museumGuide .vhead h3{flex:1 1 260px}
+@media(max-width:1050px){.visitInfo{grid-template-columns:1fr 1fr}.visitInfo>div:last-child{grid-column:1/-1}}
+@media(max-width:740px){#museumTabs{justify-content:space-between;gap:5px}#museumTabs button{font-size:clamp(.94rem,4.65vw,1.25rem)}
+#museumGuide .vhead{display:block;padding:9px 10px 6px}.venueSide{justify-content:space-between;margin-top:3px;align-items:center;gap:4px}
+.venueSide small{flex:1}.visitToggle{border:0;padding:6px 0 6px 12px}.visitPanel{padding:13px 10px}}
+@media(max-width:550px){.visitInfo{display:block}.visitInfo>div+div{margin-top:13px}.visitInfo dd+dd{margin-top:2px}.visitInfo dt{margin-bottom:4px}}
+@media(max-width:345px){#museumTabs button{font-size:.94rem}}
 </style>
 </head><body>
 <div class="wrap"><noscript>Enable JavaScript to see the current listings.</noscript>
@@ -195,14 +218,14 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 </main>
 <div id="museumGuide" hidden>
 <nav class="between" aria-label="Museums"><h1><em>Museums</em></h1><a href="#home">All sections</a></nav>
-<nav class="tabset primary" id="museumTabs" aria-label="Exhibition calendar"><button data-period="current" aria-pressed="true">On view</button><button data-period="closing" aria-pressed="false">Closing soon</button><button data-period="future" aria-pressed="false">Coming up</button></nav>
+<nav class="tabset primary" id="museumTabs" aria-label="Exhibition calendar"><button data-period="current" aria-pressed="true">On view</button><button data-period="closing" aria-pressed="false">Closing soon</button><button data-period="future" aria-pressed="false">Coming up</button><button data-period="visit" aria-pressed="false">Visit</button></nav>
 <div class="tools" id="museumTools">
 <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input id="museumSearch" type="search" placeholder="Exhibition, artist, museum or neighborhood" aria-label="Search exhibitions"></label>
 <select id="museumMobile" aria-label="Museum"></select><button id="museumReset">Reset</button>
 </div>
 <div class="layout"><aside id="museumRail" aria-label="Museum directory"></aside>
 <main><div class="between head"><h2 id="museumHeading" aria-live="polite">Selected exhibitions</h2><button id="museumExpand" hidden>Collapse all</button></div><div id="museumList">Loading exhibitions…</div></main></div>
-<footer class="foot"><span id="museumCredit"></span><span>Exhibition dates only · Check museum hours before visiting</span></footer>
+<footer class="foot"><span id="museumCredit"></span><span id="museumNotice">Exhibition dates only · Check museum hours before visiting</span></footer>
 </div>
 <main id="soon" hidden>
 <div><h1 id="section"></h1><h2>Coming soon</h2><p><a href="#cinema">Cinema listings →</a></p><a class="home-link" href="#home">All sections</a></div>
@@ -409,6 +432,119 @@ function home(){
  $('picks').hidden=!chosen.length;
  $('selection').innerHTML=chosen.map(r=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.film_url||V[r.adapter].url)+'"><time datetime="'+r.date+'T'+r.time+'">'+time(r.time)+'</time><h3>'+esc(r.title)+'</h3>'+(credits(r)?'<p class="byline">'+credits(r)+'</p>':'')+'<p class="info">'+esc(V[r.adapter].name)+'</p><small>'+esc(V[r.adapter].area)+'</small></a>').join('');
 }
+// Public gallery hours, admission and access programs checked Dec 27, 2026.
+// Special entries disappear after their dates in New York. No ticket availability is implied.
+const visits={
+ met:{
+  hours:['Sun–Tue, Thu 10 am–5 pm','Fri–Sat 10 am–9 pm','Closed Wed'],
+  prices:['Adults $30 · Seniors 65+ $22','Students $17 · Ages 12 & under free'],
+  access:['Pay what you wish · NY State residents and NY, NJ & CT students with ID','1¢ minimum · NJ & CT students in person'],
+  exceptions:[['2026-12-31','Dec 31 · 10 am–4:30 pm'],['2027-01-01','Jan 1 · Closed'],['2027-05-03','May 3 · Closed']]
+ },
+ moma:{
+  hours:['Sat–Thu 10:30 am–5:30 pm','Fri 10:30 am–8:30 pm'],
+  prices:['Adults $30 · Seniors 65+ $22','Full-time students $17','Ages 16 & under free'],
+  access:['Free Fri 5:30–8:30 pm for NY State residents','Advance reservation and proof of residency required'],
+  special:['UNIQLO Friday Nights','https://visit.moma.org/select/uniqlo'],
+  exceptions:[['2026-12-31','Dec 26–31 · 9:30 am–7 pm'],['2027-01-01','Jan 1 · 9:30 am–8:30 pm'],['2027-01-01','Select galleries members only before 10:30 am']]
+ },
+ whitney:{
+  hours:['Mon, Wed–Thu, Sat–Sun 10:30 am–6 pm','Fri 10:30 am–10 pm','Closed Tue'],
+  prices:['Adults $30','Seniors and students $24','Ages 25 & under free'],
+  access:['Free Fri 5–10 pm','Free second Sun of each month, all day','Advance tickets required'],
+  special:['Free tickets','https://whitney.org/visit/free-admission'],
+  exceptions:[['2026-12-29','Dec 29 · 10:30 am–6 pm'],['2026-12-31','Dec 31 · 10:30 am–5 pm']]
+ },
+ bronx:{
+  hours:['Wed–Sun 11 am–6 pm','Closed Mon–Tue and federal holidays'],
+  prices:['Free for everyone'],
+  access:['All opening hours','North Wing open during renovation'],
+  exceptions:[['2027-01-01','Dec 31 & Jan 1 · Closed']]
+ },
+ nag:{
+  hours:['Wed–Mon 10 am–6 pm','Last entry 5:30 pm','Closed Tue'],
+  prices:['Adults $28 · Seniors 65+ $18','Students and educators $15','Ages 12+ · Adult required for ages 12–16'],
+  access:['Free select Fri 5–8 pm','First come, first served'],
+  special:['First Fridays','https://www.neuegalerie.org/programs/firstfridays'],
+  exceptions:[['2026-12-30','Dec 30 · Last entry 5 pm'],['2026-12-31','Dec 31 · Closes 3 pm'],['2027-01-01','Jan 1 · Closed'],['2027-01-08','Jan 8 · Free 5–8 pm'],['2027-02-05','Feb 5 · Free 5–8 pm']]
+ },
+ photo:{
+  hours:['Fri–Wed 10:30 am–6:30 pm','Thu 10:30 am–8 pm'],
+  prices:['Adults $18 · Seniors 62+ $14','Students $12 · Ages 14 & under free'],
+  access:['Thu 5–8 pm · $5','Free during these hours for District 1 residents with eligible ZIP code on NY State ID'],
+  special:['Eligible ZIP codes','https://www.icp.org/content/free-and-discounted-admission-programs'],
+  exceptions:[['2026-12-31','Dec 31 · Closes 3 pm'],['2027-01-01','Jan 1 · Closed']]
+ },
+ studio:{
+  hours:['Wed–Thu, Sat–Sun 11 am–6 pm','Fri 11 am–9 pm','Closed Mon–Tue'],
+  prices:['Pay what you can · Suggested amounts','Adults $16 · Seniors 65+ and students $9','Ages 16 & under free'],
+  access:['Free every Sun, all day','Free for active US military and veterans']
+ },
+ jew:{
+  hours:['Sat–Mon 11 am–6 pm','Thu 11 am–8 pm · Fri 11 am–4 pm','Closed Tue–Wed'],
+  prices:['Adults $24 · Seniors 65+ $14','Students $10 · Ages 18 & under free'],
+  access:['Free Sat, all day','Free third Thu of each month 5–8 pm','Free on select holidays'],
+  exceptions:[['2026-12-31','Dec 31 · Closes 4 pm']]
+ },
+ mom:{
+  hours:['Thu 2–6 pm · Fri 2–8 pm','Sat–Sun 11 am–6 pm','Closed Mon–Wed'],
+  prices:['Adults $20 · Seniors 65+ and students $12','Ages 3–17 $10 · Under 3 free','Online fee $1.50 per ticket'],
+  access:['Free gallery admission Thu 2–6 pm','Screenings require tickets'],
+  exceptions:[['2026-12-30','Dec 28–30 · Noon–6 pm'],['2026-12-31','Dec 31 · Noon–4 pm'],['2027-01-01','Jan 1 · Closed']]
+ },
+ ps1:{
+  hours:['Thu–Fri, Sun–Mon noon–6 pm','Sat 10 am–6 pm','Closed Tue–Wed'],
+  prices:['Free for everyone'],
+  access:['All opening hours'],
+  exceptions:[['2026-12-31','Dec 31 · Noon–4 pm'],['2027-01-01','Jan 1 · Closed']]
+ },
+ si:{
+  hours:['Wed–Sun 11 am–5 pm','Last entry 4:45 pm','Closed Mon–Tue'],
+  prices:['Suggested admission','Adults $8 · Seniors and students $5','Ages 2–12 $2'],
+  access:['Free for NYCHA residents, active military and veterans with ID'],
+  exceptions:[['2026-12-31','Dec 31 · Closes 3 pm'],['2027-01-01','Jan 1 · Closed']]
+ },
+ brook:{
+  hours:['Wed–Sun 11 am–6 pm','Closed Mon–Tue'],
+  prices:['Suggested general admission','Adults $20 · Seniors 65+ and students 20+ $14 · Ages 19 & under free','Ticketed exhibitions $30 adult, including general admission'],
+  access:['Pay what you can at the admissions desk · General admission only','Free select first Sat evenings · Advance registration required'],
+  visit:'https://www.brooklynmuseum.org/visit/tickets',
+  special:['First Saturdays','https://www.brooklynmuseum.org/event-series/first-saturdays'],
+  exceptions:[['2027-01-01','Jan 1 · Closed'],['2027-02-06','Feb 6 · Free 5–10 pm']]
+ },
+ newm:{
+  hours:['Tue–Wed, Fri–Sun 11 am–6 pm','Thu 11 am–9 pm','Closed Mon'],
+  prices:['Adults $28 · Seniors 65+ $24','Students $19 · Ages 18 & under free'],
+  access:['Pay what you wish Thu 7–9 pm','Advance reservations required · Limited walk-up tickets'],
+  special:['Thursday tickets','https://www.newmuseum.org/visit/free-admission/'],
+  exceptions:[['2026-12-31','Dec 31 · Closes 5 pm'],['2027-01-01','Jan 1 · Closed']]
+ },
+ gug:{
+  hours:['Daily 10:30 am–5:30 pm'],
+  prices:['Adults $30','Seniors 65+ and students $19','Under 12 free'],
+  access:['Pay what you wish Tue & Sun 4–5:30 pm','Advance reservations recommended'],
+  exceptions:[['2026-12-30','Dec 26–30 · 9:30 am–6:30 pm'],['2026-12-29','Dec 27 & 29 · Pay what you wish 5–6:30 pm']]
+ },
+ frick:{
+  hours:['Wed–Mon 10:30 am–5:30 pm','Last ticket one hour before closing','Closed Tue'],
+  prices:['Adults $30 · Seniors 65+ $22','Students $17 · Ages 10–18 free','Under 10 not admitted'],
+  access:['Free first Fri 5:30–9 pm except Jan & Sep','Pay what you wish Wed 1:30–5:30 pm · $5 minimum online, other amounts in person'],
+  special:['First Fridays','https://www.frick.org/programs/first_fridays']
+ },
+ morgan:{
+  hours:['Tue–Thu, Sat–Sun 10:30 am–5 pm','Fri 10:30 am–8 pm','Closed Mon'],
+  prices:['Adults $25 · Seniors 65+ $17','Students $13 · Ages 12 & under free'],
+  access:['Free Fri 5–8 pm · Reservations required, available one week ahead','Historic rooms only · Free Tue & Sun 3–5 pm','College students free first Sun of each month'],
+  exceptions:[['2026-12-31','Dec 31 · Closes 5 pm'],['2027-01-01','Jan 1 · Closed']]
+ },
+ queen:{
+  hours:['Wed–Fri noon–5 pm','Sat–Sun 11 am–5 pm','Last entry 4:30 pm · Closed Mon–Tue'],
+  prices:['Pay what you wish · $8 suggested','Ages 12 & under free'],
+  access:['Free for IDNYC cardholders, active military and veterans with ID'],
+  exceptions:[['2026-12-31','Dec 31 · Noon–3 pm'],['2027-01-01','Jan 1 · Closed']]
+ }
+};
+
 let museums,period='current',museum='',museumZones,asOf,cutoff,request;
 const fullDate=s=>dt(s,{month:'short',day:'numeric',year:'numeric'});
 function setMuseumDate(s){
@@ -420,7 +556,6 @@ function museumDirectory(){
  const option=v=>'<button data-museum="'+esc(v)+'" aria-pressed="'+(!v)+'"><span>'+(v?esc(venues[v].name)+'<small>'+esc(venues[v].area)+'</small>':'All museums')+'</span></button>';
  $('museumRail').innerHTML='<div class="kicker">By museum</div>'+option('')+geography('rail',option,museumZones,closed());
  $('museumMobile').innerHTML='<option value="">All museums</option>'+museumZones.map(({b,d,keys})=>'<optgroup label="'+esc(d?b+' · '+d:b)+'">'+keys.map(v=>'<option value="'+esc(v)+'">'+esc(venues[v].name)+'</option>').join('')+'</optgroup>').join('');
- $('museumCredit').textContent='Selected exhibitions · Updated '+fullDate(museums.updated||museums.verified);
 }
 function museumSelection(){
  const words=norm($('museumSearch').value.trim()).split(/\s+/);
@@ -440,10 +575,29 @@ function exhibit(r){
  const label=r.end?(r.end===asOf?'Last day':'Through <time datetime="'+r.end+'">'+fullDate(r.end)+'</time>'):r.season?'Through '+esc(r.season):r.start>asOf?'':'On view';
  return '<article class="exhibit"><div><h4 class="title">'+url(r.url,r.title)+'</h4>'+(meta?'<small>'+meta+'</small>':'')+'</div>'+(period!=='closing'&&label?'<span class="run'+(r.end&&r.end<=cutoff?' ending':'')+'">'+label+'</span>':'')+'</article>'
 }
+let visitSerial=0;
+function visitPanel(v,id,visible){
+ const info=visits[v],m=museums.venues[v];
+ const extra=(info.exceptions||[]).filter(([when])=>when>=asOf&&when<=cutoff).map(([,note])=>'<p>'+esc(note)+'</p>').join('');
+ const column=(name,lines)=>'<div><dt>'+esc(name)+'</dt>'+lines.map(line=>'<dd>'+esc(line)+'</dd>').join('')+'</div>';
+ const visitLink=info.visit||m.url;
+ return '<div class="visitPanel" id="'+id+'"'+(visible?'':' hidden')+'><dl class="visitInfo">'+column('Regular hours',info.hours)+column('Admission',info.prices)+column('Free & reduced',info.access)+'</dl>'+
+  (extra?'<div class="visitExtra">'+extra+'</div>':'')+
+  '<div class="visitBottom">'+url(visitLink,'Visitor information ↗')+(info.special?url(info.special[1],info.special[0]+' ↗'):'')+'<span>Holiday hours may vary</span></div></div>';
+}
 function museumSection(v,rows){
- if(!rows.length)return '';
- const m=museums.venues[v];
- return '<section class="group"><div class="vhead"><h3>'+url(m.url,m.name)+'</h3><small>'+esc(m.area)+'</small></div>'+rows.map(exhibit).join('')+'</section>';
+ const planning=period==='visit';
+ if(!rows.length&&!planning)return '';
+ const m=museums.venues[v],info=visits[v];
+ if(planning){
+  if(museum&&v!==museum||!info)return '';
+  const haystack=norm([m.name,m.alias,m.area,m.borough,m.district,...info.hours,...info.prices,...info.access].join(' '));
+  if(!norm($('museumSearch').value.trim()).split(/\s+/).every(w=>haystack.includes(w)))return '';
+ }
+ const id='visit-'+(++visitSerial);
+ const toggle=info&&!planning?'<button type="button" class="visitToggle" aria-controls="'+id+'" aria-expanded="false" aria-label="Visit '+esc(m.name)+'">Visit</button>':'';
+ const head='<div class="vhead"><h3>'+url(v==='brook'?'https://www.brooklynmuseum.org/visit':m.url,m.name)+'</h3><div class="venueSide"><small>'+esc(m.area)+'</small>'+toggle+'</div></div>';
+ return '<section class="group">'+head+(info?visitPanel(v,id,planning):'')+(planning?'':rows.map(exhibit).join(''))+'</section>';
 }
 function museumExpandState(){
  const groups=[...document.querySelectorAll('#museumList details.fold')];
@@ -455,10 +609,16 @@ function drawMuseums(){
  document.querySelectorAll('[data-museum]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.museum===museum));
  document.querySelectorAll('[data-period]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.period===period));
  $('museumMobile').value=museum;
- const rows=museumSelection();
- $('museumHeading').textContent=period==='current'?'On view · '+fullDate(asOf):period==='closing'?'Closing · '+short(asOf)+' – '+short(cutoff):'Upcoming openings';
+ const planning=period==='visit';
+ $('museumSearch').placeholder=planning?'Museum, neighborhood or admission':'Exhibition, artist, museum or neighborhood';
+ $('museumSearch').setAttribute('aria-label',planning?'Search museums and admission':'Search exhibitions');
+ $('museumCredit').textContent=planning?'Visitor information · Checked Dec 27, 2026':'Selected exhibitions · Updated '+fullDate(museums.updated||museums.verified);
+ $('museumNotice').textContent=planning?'General admission · Special exhibitions may require separate tickets':'Exhibition dates only · Check museum hours before visiting';
+ const rows=planning?[]:museumSelection();
+ visitSerial=0;
+ $('museumHeading').textContent=planning?'Hours & admission':period==='current'?'On view · '+fullDate(asOf):period==='closing'?'Closing · '+short(asOf)+' – '+short(cutoff):'Upcoming openings';
  let body='';
- if(period==='current'){
+ if(planning||period==='current'){
   body=geography('list',v=>museumSection(v,rows.filter(r=>r.v===v)),museumZones,new Set());
  }else{
   const key=period==='future'?'start':'end';
@@ -468,7 +628,7 @@ function drawMuseums(){
    for(const v of new Set(subset.map(r=>r.v)))body+=museumSection(v,subset.filter(r=>r.v===v));
   }
  }
- $('museumList').innerHTML=body||'<div class="plain"><p>No matching exhibitions in this view.</p><button id="clearMuseums">Show all current exhibitions</button></div>';
+ $('museumList').innerHTML=body||'<div class="plain"><p>No matching '+(planning?'museums':'exhibitions')+' in this view.</p><button id="clearMuseums">'+(planning?'Show all museums':'Show all current exhibitions')+'</button></div>';
  museumExpandState();
 }
 function resetMuseums(){
@@ -494,7 +654,14 @@ $('museumGuide').onclick=e=>{
  if(!b){if(e.target.closest('#museumList summary'))requestAnimationFrame(museumExpandState);return}
  if(b.id==='retryMuseums')return openMuseums();
  if(!museums)return;
- if('period' in b.dataset){period=b.dataset.period;drawMuseums()}
+ if(b.classList.contains('visitToggle')){
+  const panel=$(b.getAttribute('aria-controls'));
+  panel.hidden=!panel.hidden;b.setAttribute('aria-expanded',String(!panel.hidden));return;
+ }
+ if('period' in b.dataset){
+  if((period==='visit')!==(b.dataset.period==='visit'))$('museumSearch').value='';
+  period=b.dataset.period;drawMuseums()
+ }
  else if('museum' in b.dataset){
   museum=b.dataset.museum;drawMuseums();
   if($('museumTools').getBoundingClientRect().top<75)$('museumTools').scrollIntoView();
@@ -502,7 +669,10 @@ $('museumGuide').onclick=e=>{
   const open=b.textContent==='Expand all';
   document.querySelectorAll('#museumList details.fold').forEach(el=>{el.open=open});
   museumExpandState();
- }else if(b.id==='clearMuseums'||b.id==='museumReset')resetMuseums();
+ }else if(b.id==='clearMuseums'||b.id==='museumReset'){
+  if(period==='visit'){museum='';$('museumSearch').value='';drawMuseums()}
+  else resetMuseums();
+ }
 };
 $('museumSearch').oninput=drawMuseums;
 $('museumMobile').onchange=e=>{museum=e.target.value;drawMuseums()};
