@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="New York cinema showtimes and selected museum exhibitions by borough, neighborhood and venue."><title>Side Streets · New York</title>
+<meta name="description" content="New York cinema showtimes and selected museum and gallery exhibitions by borough, neighborhood and venue."><title>Side Streets · New York</title>
 <style>
 :root{--paper:#faf9f3;--ink:#202320;--muted:#5b605b;--red:#a72d21;--line:#c8c9bf;--wash:#eeeee6;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.45 var(--sans)}
@@ -303,6 +303,39 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
  .deskLink{padding:0;margin:0 0 7px;border:0}
  .coverLabel{font-size:.75rem}
 }
+#galleryGuide h1{font-size:2.2rem;color:var(--red);padding:.45rem 0;letter-spacing:-.04em}
+#galleryTabs{justify-content:flex-start;gap:clamp(14px,4vw,42px)}
+#galleryTabs button{padding:11px 0;font-size:1.48rem}
+#galleryReset,#galleryList button{text-decoration:underline;text-underline-offset:4px;font-size:.92rem}
+#gallerySearch{scroll-margin-top:7rem}
+#galleryRail .kicker:not(:first-child){margin-top:16px;border-top:1px solid var(--ink)}
+#galleryGuide .head{flex-wrap:wrap;gap:5px}
+#galleryGuide .exhibit{align-items:center;padding:15px 12px}
+#galleryGuide .exhibit small{font-size:.91rem;margin-top:6px}
+#galleryGuide .exhibit small a{text-decoration-color:var(--line);text-underline-offset:3px}
+#galleryGuide .exhibit small a:hover{text-decoration-color:currentColor}
+#galleryGuide .run{font-size:1.08rem}
+#galleryGuide .group{margin-bottom:22px}
+#galleryGuide .galleryNote{font:italic 1.04rem/1.4 var(--serif);margin:0 0 14px}
+#galleryGuide .head small{font-size:.87rem}
+#galleryGuide .galTime{display:block;font-weight:600;color:var(--red);margin-top:3px}
+#galleryGuide select{display:none}
+#dailyHeading nav{flex-wrap:wrap;row-gap:6px}
+@media(max-width:740px){
+ #galleryTabs{justify-content:space-between;gap:3px}
+ #galleryTabs button{font-size:clamp(.91rem,4.2vw,1.24rem);letter-spacing:-.04em}
+ #galleryGuide select{display:block}
+ #galleryGuide .tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:9px}
+ #galleryGuide .exhibit{padding:12px 6px;gap:5px}
+ #galleryGuide .run{text-align:left;font-size:1rem}
+ #galleryGuide .foot{flex-direction:column;align-items:start;gap:3px}
+ #galleryGuide .vhead h3{font-size:1.23rem}
+ #galleryGuide .galTime{display:inline;margin-left:7px}
+ #galleryGuide .exhibit small{font-size:.86rem}
+ #edition nav{gap:11px;flex-wrap:wrap}
+}
+@media(max-width:410px){#galleryTabs button{font-size:3.92vw;white-space:nowrap}}
+@media(max-width:350px){#galleryTabs{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}#galleryTabs button{font-size:1rem;padding:9px 0}}
 </style>
 </head><body>
 <div class="wrap"><noscript>Enable JavaScript to see the current listings.</noscript>
@@ -314,11 +347,22 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 <nav id="sections" aria-label="Sections"></nav>
 <main id="front">
 <div class="dateline"><p id="when"></p><div class="days" id="dates" role="group" aria-label="Choose a date"></div></div>
-<div id="dailyHeading"><h1 id="whats"></h1><nav aria-label="Full listings"><a href="#cinema">All showtimes →</a><a href="#museums">All exhibitions →</a></nav></div>
+<div id="dailyHeading"><h1 id="whats"></h1><nav aria-label="Full listings"><a href="#cinema">Cinema →</a><a href="#museums">Museums →</a><a href="#galleries">Galleries →</a></nav></div>
 <div id="daily" aria-live="polite" aria-labelledby="whats"></div>
 <p class="deskNotice" id="deskNotice" hidden></p>
 <div id="frontGuides" role="region" aria-label="Special sections"></div>
 </main>
+<div id="galleryGuide" hidden>
+<nav class="between" aria-label="Galleries"><h1><em>Galleries</em></h1><a href="#home">All sections</a></nav>
+<nav class="tabset primary" id="galleryTabs" aria-label="Gallery calendar"><button data-mode="current" aria-pressed="true">On view</button><button data-mode="closing" aria-pressed="false">Closing soon</button><button data-mode="upcoming" aria-pressed="false">Coming up</button><button data-mode="receptions" aria-pressed="false">Receptions</button></nav>
+<div class="tools">
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input id="gallerySearch" type="search" placeholder="Artist, exhibition, gallery or street" aria-label="Search gallery listings"></label>
+<select id="gArea" aria-label="Neighborhood"></select><select id="gName" aria-label="Gallery"></select><button id="galleryReset">Reset</button>
+</div>
+<div class="layout"><aside id="galleryRail" aria-label="Filter by neighborhood and gallery"></aside>
+<main><div class="between head"><h2 id="galleryHeading" aria-live="polite">Exhibitions</h2><small id="galleryCount"></small></div><p class="galleryNote" id="galleryNote" hidden></p><div id="galleryList">Loading exhibitions…</div></main></div>
+<footer class="foot"><span id="galleryCredit"></span><span>Check gallery hours before visiting.</span></footer>
+</div>
 <div id="museumGuide" hidden>
 <nav class="between" aria-label="Museums"><h1><em>Museums</em></h1><a href="#home">All sections</a></nav>
 <nav class="tabset primary" id="museumTabs" aria-label="Exhibition calendar"><button data-period="current" aria-pressed="true">On view</button><button data-period="closing" aria-pressed="false">Closing soon</button><button data-period="future" aria-pressed="false">Coming up</button><button data-period="visit" aria-pressed="false">Visit</button></nav>
@@ -357,7 +401,7 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 <div class="layout" id="layout"><aside id="rail" aria-label="Cinemas"></aside>
 <main><div class="between head"><h2 id="heading" aria-live="polite"></h2><button id="expand" type="button">Expand all</button></div><div id="list"></div></main></div>
 </div>
-<footer id="edition"><span id="range"></span><nav><a href="#home">Home</a><a href="#cinema">Cinema</a><a href="#museums">Museums</a></nav></footer>
+<footer id="edition"><span id="range"></span><nav><a href="#home">Home</a><a href="#galleries">Galleries</a><a href="#cinema">Cinema</a><a href="#museums">Museums</a></nav></footer>
 </div>
 <script>
 'use strict';
@@ -670,7 +714,7 @@ async function home(){
   $('when').textContent=long(localDay());
   $('whats').textContent='Side Streets';
  }
- if(!museums)await ensureMuseums();
+ await Promise.all([ensureGalleries(),ensureMuseums()]);
  if(serial!==homeSerial||$('front').hidden)return;
  const base=localDay(),now=localTime();
  displayDay=base;
@@ -1028,6 +1072,9 @@ const announcedEnds=new Map([
 const freeLibraryFilm=r=>r.adapter==='bpl'&&r.film_url?.startsWith('https://www.bklynlibrary.org/calendar/')&&r.free!==false&&!r.admission;
 function guideEntries(key,start,stop,now){
  const items=[],runs=new Map(),future=(date,t)=>date>start||t>=now;
+ if(key==='last-chance'&&galleryData)for(const r of galleryData.shows){
+  if(gallerySeason(r,start)&&r.end<=stop&&!(r.start>start))items.push({date:r.end,kind:'gallery',venue:{name:r.gallery,area:r.neighborhood,borough:'Manhattan',url:r.url},title:galleryTitle(r),href:r.url,show:r});
+ }
  if(museums&&key==='last-chance'){
   for(const r of museums.shows){
    if(!r.end||r.end<start||r.end>stop||!onView(r,start)||!onView(r,r.end))continue;
@@ -1072,6 +1119,7 @@ function filmTimes(rows){
  return dates.map(d=>'<div class="slot"><strong>'+weekday(d)+' '+short(d)+'</strong><div class="times">'+rows.filter(r=>r.date===d).map(r=>url(r.ticket||r.box||r.film_url||V[r.adapter].url,clock(r.time))).join('')+'</div></div>').join('');
 }
 function guideMore(item){
+ if(item.kind==='gallery')return '<p>'+url(galleryMap(item.show),item.show.address+' ↗')+'</p><div class="visitBottom">'+url(item.href,'Exhibition ↗')+'<a href="#galleries">All galleries →</a></div>';
  const {r,v,venue,shows,date}=item;
  if(r){
   const facts=[r.country,r.minutes&&r.minutes+' min',!shows&&r.format,!shows&&r.event].filter(Boolean);
@@ -1175,7 +1223,8 @@ async function openGuide(key){
  $('guideBorough').innerHTML='<option value="">All boroughs</option>'+boroughs.map(b=>'<option>'+b+'</option>').join('');
  $('guideDay').innerHTML='<option value="">All dates</option>';
  $('guideKind').value='';$('guideSearch').value='';
- await ensureMuseums();
+ $('guideKind').innerHTML='<option value="">All listings</option><option value="museum">Museums</option><option value="film">Cinema</option>'+(key==='last-chance'?'<option value="gallery">Galleries</option>':'');
+ await Promise.all([ensureMuseums(),key==='last-chance'?ensureGalleries():null]);
  if(version===guideVersion&&!$('special').hidden)updateGuide();
 }
 $('guideSearch').oninput=drawGuide;
@@ -1194,17 +1243,112 @@ function refreshGuide(){
 document.addEventListener('visibilitychange',refreshGuide);
 setInterval(refreshGuide,60000);
 
+let galleryData, galleryRequest, galleryMode='current', galleryTick='';
+const galleryHosts={'Pace':'www.pacegallery.com','Gagosian':'gagosian.com','Matthew Marks':'matthewmarks.com','Paula Cooper':'www.paulacoopergallery.com'};
+const galleryFilters=[['gArea','neighborhood','Neighborhoods','All areas'],['gName','gallery','Galleries','All galleries']];
+const galleryMap=r=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.gallery+', '+r.address+', New York, NY');
+const galleryTitle=r=>({'WADE GUYTON Sculpture':'Wade Guyton: Sculpture','101 DRAWINGS':'101 Drawings','JASPER JOHNS Recent Drawings':'Jasper Johns: Recent Drawings'}[r.title]||r.title);
+function gallerySeason(r,d){
+ if(r.end<d)return false;
+ if(r.gallery==='Pace'&&r.end<'2027-01-05'&&d>='2026-12-23')return false;
+ return true;
+}
+async function ensureGalleries(){
+ if(galleryData)return;
+ try{
+  if(!galleryRequest)galleryRequest=fetch('./galleries.json',{cache:'no-cache'}).then(async res=>{
+   if(!res.ok)throw Error();
+   const j=await res.json();
+   if(!Array.isArray(j.shows)||!j.shows.every(r=>Object.hasOwn(galleryHosts,r.gallery)&&r.url.startsWith('https://'+galleryHosts[r.gallery]+'/exhibitions/')&&r.title&&r.address&&r.end))throw Error();
+   return j;
+  });
+  galleryData=await galleryRequest;
+ }catch{galleryRequest=null}
+}
+function galleryOptions(){
+ let html='';
+ for(const [id,field,label,all] of galleryFilters){
+  const options=['',...new Set(galleryData.shows.filter(r=>gallerySeason(r,localDay())).map(r=>r[field]).sort())];
+  const last=$(id).value;
+  $(id).innerHTML=options.map(x=>'<option value="'+esc(x)+'">'+esc(x||all)+'</option>').join('');
+  if(options.includes(last))$(id).value=last;
+  html+='<div class="kicker">'+label+'</div>'+options.map(x=>'<button data-select="'+id+'" data-filter="'+esc(x)+'" aria-pressed="'+(x===$(id).value)+'">'+esc(x||all)+'</button>').join('');
+ }
+ $('galleryRail').innerHTML=html;
+}
+function reception(r,d){
+ const m=r.reception?.match(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d)–(\d\d:\d\d) America\/New_York$/);
+ return m&&(m[1]>d||m[1]===d&&m[3]>localTime())?{date:m[1],hours:interval(m[2],m[3])}:null;
+}
+function galleryRow(r,d,soon){
+ const event=reception(r,d);
+ const when=galleryMode==='receptions'?event.hours:galleryMode==='closing'?'Closes '+short(r.end):r.end===d?'Last day':'Through '+fullDate(r.end);
+ const rx=event&&galleryMode!=='receptions'?'<span class="galTime">Reception · '+short(event.date)+', '+event.hours+'</span>':'';
+ const older=r.verified<plusDays(d,-10)?' · Last checked '+fullDate(r.verified):'';
+ return '<article class="exhibit"><div><h4 class="title">'+url(r.url,galleryTitle(r))+'</h4><small>'+esc(r.gallery)+' · '+url(galleryMap(r),r.address+' ↗')+esc(older)+'</small></div><div class="run'+(r.end<=soon||galleryMode==='receptions'?' ending':'')+'">'+esc(when)+rx+'</div></article>';
+}
+function drawGalleries(){
+ if(!galleryData)return;
+ const d=localDay(),soon=plusDays(d,13),mode=galleryMode,words=norm($('gallerySearch').value.trim()).split(/\s+/);
+ galleryTick=d+localTime();
+ const filtered=galleryData.shows.filter(r=>{
+  if(!gallerySeason(r,d)||galleryFilters.some(([id,f])=>$(id).value&&r[f]!==$(id).value))return false;
+  const hay=norm([galleryTitle(r),r.address,r.gallery,r.neighborhood].join(' '));
+  return words.every(w=>hay.includes(w));
+ });
+ const rows=filtered.filter(r=>mode==='receptions'?reception(r,d):mode==='upcoming'?r.start>d:!(r.start>d)&&(mode!=='closing'||r.end<=soon));
+ const groupKey=r=>mode==='current'?r.neighborhood:mode==='upcoming'?r.start:mode==='closing'?r.end:reception(r,d).date;
+ const street=r=>+(r.address.match(/West (\d+)/)?.[1]||0);
+ rows.sort((a,b)=>groupKey(a).localeCompare(groupKey(b))||street(a)-street(b)||parseInt(a.address)-parseInt(b.address)||a.title.localeCompare(b.title));
+ document.querySelectorAll('#galleryTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ document.querySelectorAll('#galleryRail button').forEach(b=>b.setAttribute('aria-pressed',$(b.dataset.select).value===b.dataset.filter));
+ $('galleryHeading').textContent=({current:'On view',closing:'Closing by '+short(soon),upcoming:'Upcoming exhibitions',receptions:'Opening receptions'})[mode];
+ $('galleryCount').textContent=rows.length+' '+(mode==='receptions'?'reception':'exhibition')+(rows.length===1?'':'s');
+ const note=$('galleryNote');
+ note.hidden=!(mode==='current'&&d>='2026-12-24'&&d<'2027-01-05'&&rows.length);
+ note.textContent='Holiday break · '+(rows.length===1?'This gallery reopens':'These galleries reopen')+' Tuesday, January 5.';
+ let html='';
+ for(const key of new Set(rows.map(groupKey))){
+  const label=mode==='current'?key:long(key);
+  html+='<section class="group"><div class="vhead"><h3>'+esc(label)+'</h3></div>'+rows.filter(r=>groupKey(r)===key).map(r=>galleryRow(r,d,soon)).join('')+'</section>';
+ }
+ const empty=mode==='receptions'?'No confirmed receptions':mode==='closing'?'No exhibitions closing in the next two weeks':'No exhibitions';
+ $('galleryList').innerHTML=html||'<div class="plain"><p>'+empty+($('gArea').value||$('gName').value||words[0]?' match these filters.':'.')+'</p><button id="galleryClear">Show all current exhibitions</button></div>';
+ $('galleryCredit').textContent='Selected exhibitions · '+(galleryData.date<plusDays(d,-10)?'Archive':'Edition')+' '+fullDate(galleryData.date);
+}
+function clearGallery(){galleryMode='current';for(const id of ['gallerySearch','gName','gArea'])$(id).value='';drawGalleries()}
+async function openGalleries(){
+ $('galleryList').textContent='Loading exhibitions…';
+ await ensureGalleries();
+ if(!galleryData){$('galleryList').innerHTML='<p class="notice">Gallery listings unavailable. <button id="retryGallery">Try again</button></p>';return}
+ galleryOptions();drawGalleries();
+}
+$('galleryGuide').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='retryGallery')return openGalleries();
+ if(b.id==='galleryClear'||b.id==='galleryReset')return clearGallery();
+ if(b.dataset.mode)galleryMode=b.dataset.mode;
+ if(b.dataset.select)$(b.dataset.select).value=b.dataset.filter;
+ drawGalleries();
+});
+$('gallerySearch').oninput=drawGalleries;
+$('gName').onchange=$('gArea').onchange=drawGalleries;
+function refreshGalleries(){if(!$('galleryGuide').hidden&&!document.hidden&&galleryData&&galleryTick!==localDay()+localTime())drawGalleries()}
+setInterval(refreshGalleries,60000);document.addEventListener('visibilitychange',refreshGalleries);
+
 function route(){
- const k=location.hash.slice(1),isCinema=k==='cinema'||k==='search',isMuseum=k==='museums',isGuide=guideKeys.includes(k),soon=!isGuide&&!isMuseum&&!isCinema&&Object.hasOwn(sections,k);
+ const k=location.hash.slice(1),isCinema=k==='cinema'||k==='search',isMuseum=k==='museums',isGuide=guideKeys.includes(k),isGallery=k==="galleries",soon=!isGallery&&!isGuide&&!isMuseum&&!isCinema&&Object.hasOwn(sections,k);
  document.querySelectorAll('#sections a').forEach(a=>{if(a.hash==='#'+(isCinema?'cinema':k))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- $('front').hidden=isMuseum||isCinema||isGuide||soon;
+ $('galleryGuide').hidden=!isGallery;
+ $('front').hidden=isGallery||isMuseum||isCinema||isGuide||soon;
  $('special').hidden=!isGuide;
  $('museumGuide').hidden=!isMuseum;
- $('range').textContent=isCinema?'Updated '+stamp(D.built)+' ET':isMuseum?'Museums · New York':editionRange;
- $('find').setAttribute('aria-label',isGuide?'Search '+sections[k]:isMuseum?'Search exhibitions':'Search cinema listings');
+ $('range').textContent=isGallery?'Galleries · New York':isCinema?'Updated '+stamp(D.built)+' ET':isMuseum?'Museums · New York':editionRange;
+ $('find').setAttribute('aria-label',isGallery?'Search galleries':isGuide?'Search '+sections[k]:isMuseum?'Search exhibitions':'Search cinema listings');
  $('cinema').hidden=!isCinema;$('soon').hidden=!soon;
- document.title='Side Streets · '+(isCinema?'Cinema':isMuseum?'Museums':(soon||isGuide)?sections[k]:'New York');
- if(isGuide)openGuide(k);
+ document.title='Side Streets · '+(isGallery?'Galleries':isCinema?'Cinema':isMuseum?'Museums':(soon||isGuide)?sections[k]:'New York');
+ if(isGallery)openGalleries();
+ else if(isGuide)openGuide(k);
  else if(isMuseum)openMuseums();
  else if(isCinema){
   resetGeography();day=days.includes(homeDay)?homeDay:days[0];venue='';$('search').value='';$('fmt').value='';
@@ -1216,7 +1360,7 @@ function route(){
  window.scrollTo(0,0);
  if(k==='search')$('search').focus();
 }
-$('find').onclick=()=>{if(!$('special').hidden){$('guideSearch').focus();$('guideSearch').scrollIntoView({block:'center'});return}if(location.hash==='#museums'){$('museumSearch').focus();$('museumSearch').scrollIntoView({block:'center'});return}if(location.hash==='#search')route();else location.hash='search'};
+$('find').onclick=()=>{if(location.hash==='#galleries'){$('gallerySearch').focus();$('gallerySearch').scrollIntoView({block:'center'});return}if(!$('special').hidden){$('guideSearch').focus();$('guideSearch').scrollIntoView({block:'center'});return}if(location.hash==='#museums'){$('museumSearch').focus();$('museumSearch').scrollIntoView({block:'center'});return}if(location.hash==='#search')route();else location.hash='search'};
 window.addEventListener('hashchange',route);
 const editionRange=(today>days[6]?'Archive · ':'')+short(days[0])+', '+days[0].slice(0,4)+' – '+short(days[6])+', '+days[6].slice(0,4);
 route();

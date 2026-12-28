@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-28",
+  "shows": [
+    {
+      "gallery": "Gagosian",
+      "title": "Friends and Legends: The Collection of Michael Chow",
+      "address": "980 Madison at 76th Street",
+      "neighborhood": "Upper East Side",
+      "start": "2026-11-14",
+      "end": "2027-01-30",
+      "url": "https://gagosian.com/exhibitions/2026/friends-and-legends-the-collection-of-michael-chow-new-york/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Gagosian",
+      "title": "Georg Baselitz: Meine Schule",
+      "address": "555 West 24th Street",
+      "neighborhood": "Chelsea",
+      "start": "2026-11-12",
+      "end": "2027-01-23",
+      "url": "https://gagosian.com/exhibitions/2026/georg-baselitz-meine-schule/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Gagosian",
+      "title": "Katharina Grosse",
+      "address": "541 West 24th Street",
+      "neighborhood": "Chelsea",
+      "start": "2027-01-21",
+      "end": "2027-02-27",
+      "url": "https://gagosian.com/exhibitions/2027/katharina-grosse/",
+      "verified": "2026-12-28",
+      "reception": "2027-01-21 18:00–20:00 America/New_York"
+    },
+    {
+      "gallery": "Matthew Marks",
+      "title": "101 DRAWINGS",
+      "address": "523 West 24th Street",
+      "neighborhood": "Chelsea",
+      "start": null,
+      "end": "2027-01-23",
+      "url": "https://matthewmarks.com/exhibitions/101-drawings-11-2026",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Matthew Marks",
+      "title": "JASPER JOHNS Recent Drawings",
+      "address": "526 West 22nd Street",
+      "neighborhood": "Chelsea",
+      "start": null,
+      "end": "2027-01-23",
+      "url": "https://matthewmarks.com/exhibitions/jasper-johns-recent-drawings-11-2026",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Matthew Marks",
+      "title": "WADE GUYTON Sculpture",
+      "address": "522 West 22nd Street",
+      "neighborhood": "Chelsea",
+      "start": null,
+      "end": "2027-01-23",
+      "url": "https://matthewmarks.com/exhibitions/wade-guyton-sculpture-10-26",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Pace",
+      "title": "David Byrne",
+      "address": "540 West 25th Street",
+      "neighborhood": "Chelsea",
+      "start": "2025-04-10",
+      "end": "2026-12-31",
+      "url": "https://www.pacegallery.com/exhibitions/david-byrne-stairwell-drawings/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Pace",
+      "title": "Elmgreen & Dragset: TRANSITION",
+      "address": "508 & 510 West 25th Street",
+      "neighborhood": "Chelsea",
+      "start": "2026-11-06",
+      "end": "2027-01-16",
+      "url": "https://www.pacegallery.com/exhibitions/elmgreen-dragset-transition/",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Paula Cooper",
+      "title": "Bernd & Hilla Becher and Hans Haacke",
+      "address": "521 West 21st Street",
+      "neighborhood": "Chelsea",
+      "start": "2027-01-07",
+      "end": "2027-02-26",
+      "url": "https://www.paulacoopergallery.com/exhibitions/bernd-hilla-becher-hans-haacke",
+      "verified": "2026-12-28"
+    },
+    {
+      "gallery": "Paula Cooper",
+      "title": "Terry Adkins: Harmonic Proportion",
+      "address": "534 West 21st Street",
+      "neighborhood": "Chelsea",
+      "start": "2027-01-12",
+      "end": "2027-02-20",
+      "url": "https://www.paulacoopergallery.com/exhibitions/terry-adkins-harmonic-proportion",
+      "verified": "2026-12-28"
+    }
+  ]
+}
