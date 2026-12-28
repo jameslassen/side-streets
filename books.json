@@ -1,0 +1,89 @@
+{
+  "monday": "2026-12-28",
+  "books": [
+    {
+      "source": "kgb",
+      "date": "2026-12-28",
+      "time": "19:00",
+      "title": "Easy Paradise Open Mic @ Private Curtain",
+      "venue": "Red Room",
+      "address": "85 East 4th Street",
+      "area": "East Village",
+      "borough": "Manhattan",
+      "subject": "Open mic",
+      "admission": "Check admission",
+      "url": "https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-38/",
+      "note": "An open stage for poets, writers, musicians and comedians."
+    },
+    {
+      "source": "rh",
+      "date": "2026-12-29",
+      "time": "18:45",
+      "title": "Reading Rhythms Harlem: December 29th",
+      "venue": "Fumo Caffe e Vino",
+      "address": "1608 Amsterdam Ave",
+      "area": "Harlem",
+      "borough": "Manhattan",
+      "subject": "Reading parties",
+      "admission": "Ticketed",
+      "url": "https://readingrhythms.co/events/harlem/reading-rhythms-harlem-december-29th-dec-29-d0fba200/",
+      "note": "Bring a book of your choice for quiet reading, paired conversations and a group discussion."
+    },
+    {
+      "source": "an",
+      "date": "2026-12-29",
+      "time": "19:00",
+      "title": "Rainer Maria Rilke, 100 Years after his death",
+      "venue": "Anthroposophy NYC",
+      "address": "138 West 15th Street",
+      "area": "Chelsea",
+      "borough": "Manhattan",
+      "subject": "Poetry",
+      "admission": "Free",
+      "url": "https://www.anthroposophynyc.org/events/rainer-maria-rilke-100-years-after-his-death",
+      "note": "Poems and recollections from Rilke’s friends mark a century since his death. Donations welcome."
+    },
+    {
+      "source": "poetry",
+      "date": "2027-01-01",
+      "time": "13:00",
+      "title": "The 53rd Annual New Year's Day Marathon · Part One",
+      "venue": "The Poetry Project at St. Mark’s Church",
+      "address": "131 East 10th Street",
+      "area": "East Village",
+      "borough": "Manhattan",
+      "subject": "Poetry",
+      "admission": "Ticketed",
+      "url": "https://www.poetryproject.org/events/the-53rd-annual-new-year-s-day-marathon",
+      "note": "The afternoon program runs until 6 pm. Each session is $30 in advance or $35 at the door."
+    },
+    {
+      "source": "poetry",
+      "date": "2027-01-01",
+      "time": "19:00",
+      "title": "The 53rd Annual New Year's Day Marathon · Part Two",
+      "venue": "The Poetry Project at St. Mark’s Church",
+      "address": "131 East 10th Street",
+      "area": "East Village",
+      "borough": "Manhattan",
+      "subject": "Poetry",
+      "admission": "Ticketed",
+      "url": "https://www.poetryproject.org/events/the-53rd-annual-new-year-s-day-marathon",
+      "note": "The evening program runs until midnight. A separate ticket is required for each session."
+    },
+    {
+      "source": "an",
+      "date": "2027-01-03",
+      "time": "19:00",
+      "title": "Poetry Evenings: Holy Nights Edition",
+      "venue": "Anthroposophy NYC",
+      "address": "138 West 15th Street",
+      "area": "Chelsea",
+      "borough": "Manhattan",
+      "subject": "Poetry",
+      "admission": "Check admission",
+      "url": "https://www.anthroposophynyc.org/events/poetry-evenings-84fbt-9hfbm-3b5gn",
+      "note": "Local poets read their own work at the Rudolf Steiner Bookstore."
+    }
+  ]
+}
