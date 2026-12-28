@@ -55,7 +55,7 @@ aside button span{display:block}aside button[aria-pressed=true]{color:var(--red)
 #dates{flex:1;border:0;padding:0;grid-template-columns:repeat(7,1fr)}
 .days button{font:700 1rem/1 var(--serif);text-transform:uppercase;border-color:var(--ink);padding:7px 0;gap:2px}
 .days button b{font:bold 1.6rem/1 var(--serif)}.days button:hover{background:#f4e3d8}.days button[aria-pressed=true]{background:var(--red)}
-#home h1,#soon h1,#picks h2{font:bold italic clamp(2.6rem,5.9vw,4.65rem)/1 var(--serif);color:var(--red);letter-spacing:-.06em;margin:12px 0 14px}
+#front h1,#soon h1,#picks h2{font:bold italic clamp(2.6rem,5.9vw,4.65rem)/1 var(--serif);color:var(--red);letter-spacing:-.06em;margin:12px 0 14px}
 .features{display:flex;justify-content:center;gap:clamp(12px,2.5vw,30px);border-top:2px solid var(--ink);border-bottom:5px double var(--ink);color:var(--red);padding:8px 0 10px;margin-top:8px;font:bold italic clamp(1.26rem,2.78vw,2rem)/1.1 var(--serif);letter-spacing:-.04em}
 #picks h2{font-size:clamp(1.45rem,3vw,2rem);margin:0;letter-spacing:-.035em}
 #selection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 24px}
@@ -84,10 +84,10 @@ aside button span{display:block}aside button[aria-pressed=true]{color:var(--red)
 #sections a{padding:8px 0}#sections a:nth-child(-n+3){border-bottom:1px solid var(--line)}
 #selection{display:block}#selection a:nth-child(n){border-inline:none;padding:14px 0}
 #selection h3{margin:3px 0 7px}
-#soon{padding:16px 0}.days button{font-size:.88rem}.days button b{font-size:1.28rem}#home h1{margin:14px 0}
+#soon{padding:16px 0}.days button{font-size:.88rem}.days button b{font-size:1.28rem}#front h1{margin:14px 0}
 #edition{display:block}#edition nav{margin-top:8px}
 #cinema .vhead h3{font-size:1.24rem}}
-@media(max-width:370px){.brand{font-size:.78rem}.days button{font-size:.81rem}#home h1{font-size:2.2rem}.features{font-size:1.1rem}}
+@media(max-width:370px){.brand{font-size:.78rem}.days button{font-size:.81rem}#front h1{font-size:2.2rem}.features{font-size:1.1rem}}
 .slot{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.slot+.slot{margin-top:8px;border-top:1px dotted var(--line);padding-top:8px}.slot strong{font:600 .9rem var(--sans);color:var(--red);white-space:nowrap}.times{flex:1;gap:6px 14px}
 .times a{text-decoration:none}.times a:hover{text-decoration:underline}.group .film{grid-template-columns:2fr 3fr}
 @media(max-width:920px){.group .film{grid-template-columns:1fr}.slot strong{min-width:60px}}
@@ -104,16 +104,27 @@ html{scroll-padding-top:90px}
 #picks .between>a{font-size:.95rem}
 #about ul{columns:2;padding-left:1.3rem}#about li{margin-bottom:6px}
 @media(max-width:620px){#about ul{columns:1}.group .slot{flex-wrap:wrap}.times{min-width:0}.times time{display:inline-block;white-space:normal}.region{margin-top:0}}
+.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:.7rem;list-style:none;user-select:none;cursor:pointer;scroll-margin-top:6rem}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";flex:none;display:block;width:.44rem;height:.44rem;margin:0 9px 3px 0;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.fold:not([open])>summary::after{transform:rotate(-45deg);margin-bottom:0}
+.fold>summary:hover{color:var(--red)}
+#rail .fold>.district{padding:11px 0 10px}
+#rail .fold:not([open])>.district{border-bottom:1px solid var(--line)}
+#list .fold>.region{padding:10px 0 12px;margin:0}
+#list .fold:not([open])>.region{border-top:1px solid var(--line)}
+#list .fold>.boroughName{padding:12px 0}
+#list .fold>.boroughName+.fold>.region{padding-top:6px}
 </style>
 </head><body>
 <div class="wrap"><noscript>Enable JavaScript to see the current listings.</noscript>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 -1.3 0 1.12 0"/></filter></defs></svg>
 <header class="mast">
-<a href="#home" aria-label="Side Streets home" class="brand"><span class="sky" role="img" aria-label="Side Streets"></span><span>An independent guide to New York culture</span></a>
+<a href="#home" aria-label="Side Streets home" id="mastlink" class="brand"><span class="sky" role="img" aria-label="Side Streets"></span><span>An independent guide to New York culture</span></a>
 <button id="find" aria-label="Search cinema listings"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><path d="m17 17 9 9"/></svg></button>
 </header>
 <nav id="sections" aria-label="Sections"></nav>
-<main id="home">
+<main id="front">
 <div class="dateline"><p id="when"></p><div class="days" id="dates" role="group" aria-label="Choose a date"></div></div>
 <h1 id="whats"></h1>
 <section id="picks"><div class="between"><h2>On screen</h2><a href="#cinema">All showtimes →</a></div><div id="selection"></div></section>
@@ -200,8 +211,29 @@ function group(v,rows){
  return '<section class="group"><div class="vhead"><h3>'+url(V[v].url,V[v].name)+'</h3><small>'+esc(V[v].area)+'</small></div>'+content+'</section>'
 }
 const option=v=>'<button data-venue="'+esc(v)+'" aria-pressed="false"><span>'+(v?esc(V[v].name)+'<small>'+esc(V[v].area)+'</small>':'All cinemas')+'</span></button>';
-$('rail').innerHTML='<div class="kicker">By cinema</div>'+option('')+zones.map(({b,d,keys},i)=>
- (zones[i-1]?.b===b?'':'<div class="borough">'+esc(b)+'</div>')+(d?'<div class="district">'+esc(d)+'</div>':'')+keys.map(option).join('')).join('');
+// Separate state for the directory and the schedule. A day change keeps both.
+const folded={rail:new Set(),list:new Set()};
+function fold(where,key,label,kind,inside){
+ return '<details class="fold" data-key="'+esc(key)+'"'+(folded[where].has(key)?'':' open')+'><summary class="'+kind+'">'+esc(label)+'</summary>'+inside+'</details>';
+}
+function geography(where,draw){
+ const parts=new Map();
+ for(const {b,d,keys} of zones){
+  const content=keys.map(draw).join('');
+  if(!content)continue;
+  const district=d?fold(where,b+'/'+d,d,where==='rail'?'district':'region',content):content;
+  parts.set(b,(parts.get(b)||'')+district);
+ }
+ return [...parts].map(([b,body])=>fold(where,b,b,where==='rail'?'borough':'boroughName',body)).join('');
+}
+function showVenue(v){
+ venue=v;
+ if(v){
+  const {borough:b,district:d}=V[v];
+  folded.list.delete(b);folded.list.delete(b+'/'+d);
+ }
+}
+$('rail').innerHTML='<div class="kicker">By cinema</div>'+option('')+geography('rail',option);
 $('mobile').innerHTML='<option value="">All cinemas</option>'+zones.map(({b,d,keys})=>'<optgroup label="'+esc(d?b+' · '+d:b)+'">'+keys.map(v=>'<option value="'+esc(v)+'">'+esc(V[v].name)+' · '+esc(V[v].area)+'</option>').join('')+'</optgroup>').join('');
 $('sources').innerHTML=order.map(v=>'<li>'+url(V[v].url,V[v].name)+'</li>').join('');
 function filters(){
@@ -210,15 +242,10 @@ function filters(){
  document.querySelectorAll('[data-venue]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.venue===venue));
  $('mobile').value=venue;
  $('heading').textContent=day?long(day):week;
- let prev='',out='';
- for(const {b,d,keys} of zones){
-   const content=keys.map(v=>{const rows=selected.filter(r=>r.adapter===v);return rows.length?group(v,rows):''}).join('');
-   if(!content)continue;
-   if(prev!==b)out+='<h3 class="boroughName">'+esc(b)+'</h3>';
-   prev=b;
-   if(d)out+='<h4 class="region">'+esc(d)+'</h4>';
-   out+=content;
- }
+ const out=geography('list',v=>{
+   const rows=selected.filter(r=>r.adapter===v);
+   return rows.length?group(v,rows):'';
+ });
  $('list').innerHTML=out||'<div class="plain"><p>No matching screenings.'+(venue?' '+url(V[venue].url,V[venue].name+' calendar'):'')+'</p><button class="more" data-reset>Show the full week</button></div>';
 }
 function render(){
@@ -226,18 +253,28 @@ function render(){
  document.querySelectorAll('[data-day]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.day===day));
  filters()
 }
-function reset(){venue='';$('fmt').value='';$('search').value='';day='';render()}
+function reset(){folded.list.clear();venue='';$('fmt').value='';$('search').value='';day='';render()}
 document.addEventListener('click',e=>{
+ if(e.target.closest('a[href="#home"]')&&!$('front').hidden&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+  e.preventDefault();return;
+ }
+ const summary=e.target.closest('details.fold>summary');
+ if(summary){
+  const el=summary.parentElement,set=folded[el.closest('#rail')?'rail':'list'];
+  if(el.open)set.add(el.dataset.key);else set.delete(el.dataset.key);
+  return;
+ }
  let b=e.target.closest('button');if(!b)return;
  let a=b.dataset;
  if('date' in a){homeDay=a.date;home();document.querySelector('[data-date="'+homeDay+'"]').focus({preventScroll:true});return}
  else if('day' in a){day=a.day;if(day)homeDay=day}
- else if('venue' in a){venue=a.venue;if($('heading').getBoundingClientRect().top<80)$('tools').scrollIntoView()}
+ else if('venue' in a){showVenue(a.venue);if($('heading').getBoundingClientRect().top<80)$('tools').scrollIntoView()}
  else if(b.id==='reset'||'reset' in a)return reset();
  else return;
  render();
 });
-$('search').oninput=filters;$('fmt').onchange=filters;$('mobile').onchange=e=>{venue=e.target.value;filters()};
+$('search').oninput=()=>{folded.list.clear();filters()};
+$('fmt').onchange=filters;$('mobile').onchange=e=>{showVenue(e.target.value);filters()};
 const sections={'galleries':'Galleries','cinema':'Cinema','museums':'Museums','books-talks':'Books & Talks','music':'Music','performance':'Performance','free':'Free','last-chance':'Last Chance','off-hours':'Off Hours'};
 let homeDay=day;
 const links=Object.entries(sections);
@@ -262,7 +299,7 @@ function home(){
 function route(){
  const k=location.hash.slice(1),isCinema=k==='cinema'||k==='search',soon=!isCinema&&Object.hasOwn(sections,k);
  document.querySelectorAll('#sections a').forEach(a=>{if(a.hash==='#'+(isCinema?'cinema':k))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- $('home').hidden=isCinema||soon;$('cinema').hidden=!isCinema;$('soon').hidden=!soon;
+ $('front').hidden=isCinema||soon;$('cinema').hidden=!isCinema;$('soon').hidden=!soon;
  document.title='Side Streets · '+(isCinema?'Cinema':soon?sections[k]:'New York');
  if(isCinema){
   day=homeDay;venue='';$('search').value='';$('fmt').value='';
@@ -280,5 +317,5 @@ $('aboutBtn').onclick=()=>{$('about').hidden=!$('about').hidden;$('aboutBtn').se
 $('range').textContent=(today>days[6]?'Archive · ':'')+short(days[0])+', '+days[0].slice(0,4)+' – '+short(days[6])+', '+days[6].slice(0,4);
 route();
 }
-loadGuide().catch(()=>{document.querySelector('#home').innerHTML='<h2>Listings unavailable</h2><p>We couldn’t load the schedule. <a href="./">Try again</a>.</p>';document.querySelector('#home').hidden=false;document.querySelector('#cinema').hidden=true});
+loadGuide().catch(()=>{document.querySelector('#front').innerHTML='<h2>Listings unavailable</h2><p>We couldn’t load the schedule. <a href="./">Try again</a>.</p>';document.querySelector('#front').hidden=false;document.querySelector('#cinema').hidden=true});
 </script></body></html>
