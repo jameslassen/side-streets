@@ -388,6 +388,23 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
  #bookDays button{font-size:.75rem}
  #bookDays b{font-size:1.1rem}
 }
+#bookGuide.musicMode .musicTag{margin:0 0 4px;font-size:.72rem;letter-spacing:.105em;color:var(--red)}
+#bookGuide.musicMode .run{display:flex;flex-flow:column;align-items:end;gap:3px}
+#bookGuide.musicMode .run small{white-space:normal;max-width:18em}
+#bookGuide.musicMode .run a{display:inline-block;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#bookGuide.musicMode details.players{margin-top:9px;font:1rem/1.48 var(--serif)}
+#bookGuide.musicMode .players summary{cursor:pointer;font:600 .86rem/1.4 var(--sans)}
+#bookGuide.musicMode .players div{margin-top:5px}
+#bookGuide.musicMode .bookInfo{overflow-wrap:anywhere}
+#bookGuide.musicMode .exhibit{grid-template-columns:minmax(0,1fr) minmax(115px,auto);gap:8px 22px}
+#bookGuide.musicMode .setTimes{display:flex;gap:.8rem;flex-wrap:wrap;align-items:baseline}
+#bookGuide.musicMode .setTimes time{font-variant-numeric:tabular-nums}
+@media(max-width:800px){
+ #bookGuide.musicMode .exhibit{grid-template-columns:minmax(0,1fr)}
+ #bookGuide.musicMode .run{grid-row:1;flex-flow:row wrap;align-items:baseline;justify-content:space-between;gap:0 10px}
+ #bookGuide.musicMode .run small{max-width:none;margin:0}
+ #bookGuide.musicMode .musicTag{margin-bottom:2px}
+}
 </style>
 </head><body>
 <div class="wrap"><noscript>Enable JavaScript to see the current listings.</noscript>
@@ -400,7 +417,7 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 <nav id="weekNav" class="tabset" aria-label="Edition" hidden><button type="button" aria-pressed="true">This week<small></small></button><button type="button" aria-pressed="false">Next week<small></small></button></nav>
 <main id="front">
 <div class="dateline"><p id="when"></p><div class="days" id="dates" role="group" aria-label="Choose a date"></div></div>
-<div id="dailyHeading"><h1 id="whats"></h1><nav aria-label="Full listings"><a href="#cinema">Cinema →</a><a href="#museums">Museums →</a><a href="#galleries">Galleries →</a><a href="#books-talks">Books &amp; Talks →</a></nav></div>
+<div id="dailyHeading"><h1 id="whats"></h1><nav aria-label="Full listings"><a href="#cinema">Cinema →</a><a href="#museums">Museums →</a><a href="#galleries">Galleries →</a><a href="#books-talks">Books &amp; Talks →</a><a href="#music">Music →</a></nav></div>
 <div id="daily" aria-live="polite" aria-labelledby="whats"></div>
 <p class="deskNotice" id="deskNotice" hidden></p>
 <div id="frontGuides" role="region" aria-label="Special sections"></div>
@@ -502,7 +519,7 @@ function editionWeeks(feed,review,today){
  function approved(m,record=review){
   const review=record;
   if(!review||review.monday!==m||review.status!=='reviewed'||review.unresolved!==0||
-     !Array.isArray(review.books)||!['cinema','museums','galleries','books'].every(k=>review.checked?.[k]===true)||
+     !Array.isArray(review.music)||!Array.isArray(review.books)||!['cinema','museums','galleries','books','music'].every(k=>review.checked?.[k]===true)||
      ![1,2,3,4].some(n=>review.reviewed===shift(m,-n))||review.reviewed>today||
      !Array.isArray(review.rows)||!review.rows.length)return false;
   const span=dates(m);
@@ -521,7 +538,7 @@ function editionWeeks(feed,review,today){
    rows.set(key(r),r);
   }
   const result=[...rows.values()].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-  return {...feed,days:span,rows:result,books:record?.books};
+  return {...feed,days:span,rows:result,books:record?.books,music:record?.music};
  }
  return [select(monday),approved(next)?select(next):null];
 }
@@ -1487,29 +1504,43 @@ function refreshGalleries(){if(!$('galleryGuide').hidden&&!document.hidden&&gall
 setInterval(refreshGalleries,60000);document.addEventListener('visibilitychange',refreshGalleries);
 
 const bookSites={"poetry": "www.poetryproject.org", "ph": "poetshouse.org", "an": "www.anthroposophynyc.org", "rh": "readingrhythms.co", "kgb": "kgbbar.com", "sym": "www.symphonyspace.org", "bw": "booksofwonder.com", "rizz": "www.rizzolibookstore.com", "corner": "cornerbookstorenyc.com", "al": "www.albertine.com", "mc": "mcnallyjackson.com", "green": "greenlightbookstore.com", "bc": "bookculture.com", "word": "wordbookstores.com", "fiction": "centerforfiction.org"};
-const bookFilters={bArea:['area','All areas'],bVenue:['venue','All venues'],bSubject:['subject','All subjects'],bPrice:['admission','All prices']};
+const musicSites={"bow": "mercuryeastpresents.com", "ml": "mercuryeastpresents.com", "v": "villagevanguard.com", "mer": "www.kaufmanmusiccenter.org", "rou": "roulette.org", "amor": "amor-artis.squarespace.com"};
+const literatureFilters={bArea:['area','All areas'],bVenue:['venue','All venues'],bSubject:['subject','All subjects'],bPrice:['admission','All prices']};
+let musicMode=false,bookFilters=literatureFilters;
 let bookDate='',bookRows=[],bookSerial=0,bookStatus='';
-async function openBooks(){
+async function openCalendar(music){
+ musicMode=music;
+ bookFilters=music?{bSubject:['genre','All genres'],bArea:literatureFilters.bArea,bVenue:literatureFilters.bVenue,bPrice:literatureFilters.bPrice}:literatureFilters;
+ const root=$('bookGuide');
+ root.classList.toggle('musicMode',music);
+ root.querySelector('h1 em').textContent=music?'Music':'Books & Talks';
+ root.querySelector('nav').setAttribute('aria-label',music?'Music':'Books and talks');
+ root.querySelector('.foot span').textContent=music?'Selected concerts and sets':'Selected readings, discussions and talks';
+ $('bSubject').setAttribute('aria-label',music?'Genre':'Subject');
+ $('bookSearch').placeholder=music?'Artist, composer, work or venue':'Author, title, venue or street';
+ $('bookSearch').setAttribute('aria-label',music?'Search music':'Search books and talks');
+ const key=music?'music':'books';
  const ticket=++bookSerial, start=days[0];
- let rows=D.books;
+ let rows=D[key];
  bookRows=[];bookDate='';bookStatus='';$('bookSearch').value='';
  $('bookList').textContent='Loading events…';$('bookCount').textContent='';
  if(!Array.isArray(rows)&&!ahead){
   try{
-   const seed=await fetch('./books.json',{cache:'no-cache'}).then(r=>r.json());
+   const seed=await fetch('./'+key+'.json',{cache:'no-cache'}).then(r=>r.json());
    if(ticket!==bookSerial||$('bookGuide').hidden)return;
-   if(seed.monday===start)rows=seed.books;
+   if(seed.monday===start)rows=seed[key];
   }catch{if(ticket!==bookSerial)return}
  }
  if(!Array.isArray(rows))bookStatus='The reviewed calendar for this week is unavailable.';
  else {
   bookRows=rows.filter(r=>{
    try{
-    const u=new URL(r.url);
+    const u=new URL(r.url), sites=music?musicSites:bookSites;
     return days.includes(r.date)&&r.date>=periodStart()&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(r.time)&&
-     u.protocol==='https:'&&!u.username&&!u.password&&Object.hasOwn(bookSites,r.source)&&
-     (u.host===bookSites[r.source]||(r.source==='kgb'&&u.host==='redroomnyc.com'))&&
-     [r.title,r.address,r.area,r.venue,r.subject,r.admission].every(v=>typeof v==='string'&&v.trim());
+     u.protocol==='https:'&&!u.username&&!u.password&&Object.hasOwn(sites,r.source)&&
+     (u.host===sites[r.source]||(!music&&r.source==='kgb'&&u.host==='redroomnyc.com'))&&
+     (!music||['Set','Show','Doors'].includes(r.kind))&&
+     [r.title,r.address,r.area,r.venue,music?r.genre:r.subject,r.admission].every(v=>typeof v==='string'&&v.trim());
    }catch{return false}
   }).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
  }
@@ -1532,7 +1563,7 @@ async function openBooks(){
     $(id).innerHTML+='<optgroup label="'+esc(b)+'">'+options(areas)+'</optgroup>';
    }
   }else if(key==='venue')rail+=group(id,'Venues',choices);
-  else rail+='<div class="kicker">'+(key==='subject'?'Subject':'Admission')+'</div>'+choices;
+  else rail+='<div class="kicker">'+(key==='genre'?'Genre':key==='subject'?'Subject':'Admission')+'</div>'+choices;
  }
  $('bookRail').innerHTML=rail;
  $('bookDays').innerHTML=days.map(d=>'<button data-bday="'+d+'" aria-label="'+long(d)+'"'+(!bookRows.some(r=>r.date===d)?' disabled':'')+'>'+weekday(d)+'<b>'+Number(d.slice(8))+'</b></button>').join('')+'<button data-bday="" aria-label="Full week">Full<b>Wk</b></button>';
@@ -1543,19 +1574,45 @@ function bookItem(r){
  return '<article class="exhibit"><div><h4 class="title">'+url(r.url,r.title)+'</h4><small>'+esc(r.venue)+' · '+url(map,r.address+' ↗')+'</small>'+
  (r.note?'<p class="bookInfo">'+esc(r.note)+'</p>':'')+'</div><div class="run"><time datetime="'+r.date+'T'+r.time+'">'+time(r.time).toLowerCase()+'</time><small>'+esc(r.admission)+'</small></div></article>';
 }
+function groupSets(items){
+ const grouped=new Map(),result=[];
+ for(const r of items){
+  const k=JSON.stringify([r.date,r.venue,r.title,r.url,r.genre,r.lineup,r.program,r.admission,r.terms]);
+  if(r.kind==='Set'&&grouped.has(k)){grouped.get(k).sessions.push(r);continue}
+  const event={...r,sessions:[r]};
+  result.push(event);
+  if(r.kind==='Set')grouped.set(k,event);
+ }
+ return result;
+}
+function concertItem(r){
+ const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([r.venue,r.address,r.borough,'NY'].join(', '));
+ const show=s=>{
+  const link=/^https:\/\/(?:vv\.squadup\.com\/artists\/|www\.ticketmaster\.com\/)/.test(s.ticket||'')?s.ticket:s.url;
+  return '<a target="_blank" rel="noopener noreferrer" href="'+esc(link)+'" aria-label="'+esc([s.title,s.kind,time(s.time)].join(' · '))+'"><time datetime="'+s.date+'T'+s.time+'">'+time(s.time).toLowerCase()+'</time></a>';
+ };
+ const label=r.kind==='Doors'?'Doors':r.kind==='Set'?(r.sessions.length===1?'Set':'Sets'):'';
+ const extra=r.doors?'<small>Doors '+time(r.doors).toLowerCase()+'</small>':'';
+ const lineup=r.lineup?esc(r.lineup):'';
+ const credits=lineup.length>155?'<details class="players"><summary>Lineup</summary><div>'+lineup+'</div></details>':lineup?'<p class="bookInfo">'+lineup+'</p>':'';
+ const program=r.program?'<p class="bookInfo">'+r.program.split(' · ').map(esc).join('<br>')+'</p>':'';
+ return '<article class="exhibit"><div><div class="kicker musicTag">'+esc(r.genre)+'</div><h4 class="title">'+url(r.url,r.title)+'</h4><small>'+esc(r.venue)+' · '+url(map,r.address+' ↗')+'</small>'+credits+program+(r.terms?'<small>'+esc(r.terms)+'</small>':'')+'</div><div class="run"><div class="setTimes">'+label+r.sessions.map(show).join('')+'</div>'+extra+'<small>'+esc(r.admission)+'</small></div></article>';
+}
+
 function drawBooks(){
  const words=norm($('bookSearch').value).trim().split(/\s+/);
- const items=bookRows.filter(r=>(!bookDate||bookDate===r.date)&&Object.entries(bookFilters).every(([id,[key]])=>!$(id).value||r[key]===$(id).value)&&words.every(w=>norm([r.title,r.venue,r.area,r.address,r.borough,r.subject,r.note].join(' ')).includes(w)));
+ const items=bookRows.filter(r=>(!bookDate||bookDate===r.date)&&Object.entries(bookFilters).every(([id,[key]])=>!$(id).value||r[key]===$(id).value)&&words.every(w=>norm([r.title,r.venue,r.area,r.address,r.borough,r.subject,r.note,r.genre,r.program,r.lineup].join(' ')).includes(w)));
  for(const button of $('bookDays').querySelectorAll('button'))button.setAttribute('aria-pressed',bookDate===button.dataset.bday);
  for(const button of $('bookRail').querySelectorAll('button'))button.setAttribute('aria-pressed',$(button.dataset.id).value===button.dataset.choice);
  for(const el of $('bookRail').querySelectorAll('details'))el.querySelector('small').textContent=el.querySelector('[aria-pressed=true]')?.dataset.choice||'';
  $('bookHeading').textContent=bookDate?long(bookDate):ahead?'Next week':'This week';
- $('bookCount').textContent=items.length+' '+(items.length===1?'event':'events');
+ const display=musicMode?groupSets(items):items;
+ $('bookCount').textContent=display.length+' '+(display.length===1?'event':'events');
  const html=days.map(d=>{
-  const list=items.filter(r=>r.date===d);
+  const list=display.filter(r=>r.date===d);
   if(!list.length)return '';
   const label=bookDate?'':('<div class="vhead"><h3>'+long(d)+'</h3></div>');
-  return '<section class="group">'+label+list.map(bookItem).join('')+'</section>';
+  return '<section class="group">'+label+list.map(musicMode?concertItem:bookItem).join('')+'</section>';
  }).join('');
  $('bookList').innerHTML=html||'<div class="plain">'+(bookStatus||(!bookRows.length?'No more listed events this week.':'No events match these filters. <button id="bookClear">Show all events</button>'))+'</div>';
 }
@@ -1567,7 +1624,7 @@ $('bookReset').onclick=()=>{for(const id of Object.keys(bookFilters))$(id).value
 $('bookList').onclick=e=>{if(e.target.id==='bookClear')$('bookReset').click()};
 
 function route(){
- const k=location.hash.slice(1),isCinema=k==='cinema'||k==='search',isMuseum=k==='museums',isGuide=guideKeys.includes(k),isGallery=k==="galleries",isBooks=k==="books-talks",soon=!isBooks&&!isGallery&&!isGuide&&!isMuseum&&!isCinema&&Object.hasOwn(sections,k);
+ const k=location.hash.slice(1),isCinema=k==='cinema'||k==='search',isMuseum=k==='museums',isGuide=guideKeys.includes(k),isGallery=k==="galleries",isMusic=k==="music",isBooks=k==="books-talks"||isMusic,soon=!isBooks&&!isGallery&&!isGuide&&!isMuseum&&!isCinema&&Object.hasOwn(sections,k);
  document.querySelectorAll('#sections a').forEach(a=>{if(a.hash==='#'+(isCinema?'cinema':k))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('bookGuide').hidden=!isBooks;
  $('galleryGuide').hidden=!isGallery;
@@ -1576,10 +1633,10 @@ function route(){
  $('special').hidden=!isGuide;
  $('museumGuide').hidden=!isMuseum;
  $('range').textContent=isBooks?week:isGallery?'Galleries · New York':isCinema?(ahead?'Reviewed '+short(reviewed.reviewed):'Updated '+stamp(D.built)+' ET'):isMuseum?'Museums · New York':week;
- $('find').setAttribute('aria-label',isBooks?'Search books and talks':isGallery?'Search galleries':isGuide?'Search '+sections[k]:isMuseum?'Search exhibitions':'Search cinema listings');
+ $('find').setAttribute('aria-label',isMusic?'Search music':isBooks?'Search books and talks':isGallery?'Search galleries':isGuide?'Search '+sections[k]:isMuseum?'Search exhibitions':'Search cinema listings');
  $('cinema').hidden=!isCinema;$('soon').hidden=!soon;
  document.title='Side Streets · '+(isBooks?sections[k]:isGallery?'Galleries':isCinema?'Cinema':isMuseum?'Museums':(soon||isGuide)?sections[k]:'New York');
- if(isBooks)openBooks();
+ if(isBooks)openCalendar(isMusic);
  else if(isGallery)openGalleries();
  else if(isGuide)openGuide(k);
  else if(isMuseum)openMuseums();
