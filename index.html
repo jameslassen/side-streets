@@ -44,38 +44,32 @@ aside button span{display:block}aside button[aria-pressed=true]{color:var(--red)
 .sky{width:clamp(225px,33vw,380px);aspect-ratio:422/145;background:url('rooftops.png') 32.04% .65%/364% auto no-repeat;mix-blend-mode:multiply;margin-bottom:4px}
 .mast button{display:grid;width:44px;height:44px;place-items:center;grid-row:1}
 .mast button svg{width:26px;height:26px}
-#find{justify-self:end;grid-column:3}#menu{grid-column:1;justify-self:start}
-#sections{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 24px;border-top:1px solid;border-bottom:0;padding:12px 0;font:bold 1.15rem var(--serif)}
-#sections a,.features a,#categories a,#selection a{text-decoration:none}
-#sections a:hover,.features a:hover,#categories a:hover,#selection a:hover h3{text-decoration:underline}
-.dateline{display:flex;align-items:center;padding:8px 0;border-block:5px double}
+#find{justify-self:end;grid-column:3} 
+#sections{position:sticky;top:0;z-index:10;display:flex;justify-content:space-evenly;gap:12px;border-top:1px solid;border-bottom:4px double;background:var(--paper);font:bold clamp(1rem,1.85vw,1.4rem)/1.2 var(--serif);letter-spacing:-.035em}
+#sections a,#selection a{text-decoration:none}
+#sections a{padding:11px 0}
+#sections a:hover,#selection a:hover h3{text-decoration:underline}
+#sections a[aria-current]{color:var(--red)}
+.dateline{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid}
 #when{font:bold italic clamp(1.15rem,2.25vw,1.8rem)/1.1 var(--serif);letter-spacing:-.04em;flex-basis:33%;color:var(--red);padding:0 10px 0 3px}
 #dates{flex:1;border:0;padding:0;grid-template-columns:repeat(7,1fr)}
 .days button{font:700 1rem/1 var(--serif);text-transform:uppercase;border-color:var(--ink);padding:7px 0;gap:2px}
 .days button b{font:bold 1.6rem/1 var(--serif)}.days button:hover{background:#f4e3d8}.days button[aria-pressed=true]{background:var(--red)}
 #home h1,#soon h1,#picks h2{font:bold italic clamp(2.6rem,5.9vw,4.65rem)/1 var(--serif);color:var(--red);letter-spacing:-.06em;margin:12px 0 14px}
-#categories{display:grid;grid-template-columns:repeat(3,1fr);border:0}
-#categories a{display:flex;align-items:baseline;justify-content:space-between;gap:4px;padding:11px 15px 13px;letter-spacing:-.055em;font:bold clamp(1.6rem,3.48vw,2.7rem)/1.1 var(--serif);border-right:1px solid var(--ink)}
-#categories a:nth-child(3n){border-right:0;padding-right:4px}
-#categories a:nth-child(3n+1){padding-left:4px}
-#categories a:nth-child(-n+3){border-bottom:1px solid var(--ink)}
-#categories small{font:italic 1.03rem var(--serif);letter-spacing:-.02em;color:var(--muted)}
-#categories b{font:700 italic .75em var(--serif);color:var(--red)}
 .features{display:flex;justify-content:center;gap:clamp(12px,2.5vw,30px);border-top:2px solid var(--ink);border-bottom:5px double var(--ink);color:var(--red);padding:8px 0 10px;margin-top:8px;font:bold italic clamp(1.26rem,2.78vw,2rem)/1.1 var(--serif);letter-spacing:-.04em}
-#picks h2{font-size:clamp(2rem,4vw,2.85rem);margin:12px 0}
-#selection{display:grid;grid-template-columns:1.15fr 1fr;gap:0 22px}
-#selection>a{display:block}
-#selection>a:first-child{grid-row:span 2;border-right:1px solid var(--ink);padding-right:22px}
-#selection>a:last-child{border-top:1px solid;padding-top:14px;margin-top:12px}
-#selection h3{font:bold clamp(1.65rem,3.1vw,2.45rem)/1.03 var(--serif);letter-spacing:-.055em;text-wrap:balance}
-#selection a:first-child h3{font-size:clamp(2rem,3.8vw,3rem);font-style:italic;margin-top:8px}
-#selection .blurb{font:normal 1.15rem/1.33 var(--serif);margin-top:7px}
-#selection .info{font:bold .9rem/1.35 var(--sans);color:var(--red);margin-top:6px}
-.art{display:block;aspect-ratio:1.92;background:url('city.png') 98.6% 67.6%/233% auto no-repeat;mix-blend-mode:multiply}
-#soon{border-top:5px double;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding:35px 0}
+#picks h2{font-size:clamp(1.45rem,3vw,2rem);margin:0;letter-spacing:-.035em}
+#selection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 24px}
+#selection a{padding:18px 20px 20px 0;display:block;border-top:1px solid}
+#selection a:nth-child(3n+2){border-inline:1px solid;padding-left:20px}
+#selection a:nth-child(3n){padding:18px 0 20px 20px}
+#selection h3{font:bold clamp(1.6rem,2.9vw,2.25rem)/1.06 var(--serif);letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere;margin:7px 0 12px}
+#selection .info{font:600 .94rem/1.4 var(--sans)}
+#selection small{display:block;font-size:.91rem;margin-top:2px}
+#selection time{font:bold 1rem var(--sans);color:var(--red)}
+#soon{padding:35px 0}
 #soon h2{font:italic 1.65rem var(--serif)}#soon p{margin:12px 0}#soon .home-link{font-weight:600}
-#cinema>nav{border-top:5px double}.primary button{font:bold italic 2.2rem var(--serif)}
-#allCount{font:normal .875rem var(--sans)}
+.primary button{font:bold italic 2.2rem var(--serif)}
+
 #cinema .days{padding:7px 0}.vhead{background:#f1e7dc}.vhead h3{font-size:1.44rem}
 .head h2{color:var(--red);font-weight:bold}.title{font-weight:600}.title a{text-decoration:none}.title a:hover{text-decoration:underline}
 #edition{border-top:5px double;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0 0;padding:14px 0 18px}
@@ -83,50 +77,53 @@ aside button span{display:block}aside button[aria-pressed=true]{color:var(--red)
 #about{border-top:1px solid;padding:15px 0 20px}#about p{max-width:70ch;margin:7px 0}
 #about h2{font:bold italic 1.75rem var(--serif)}
 #cinema footer{border:0;margin:10px 0 0;padding:10px 0}
-@media(max-width:960px){#categories a{padding-inline:9px}#categories small{font-size:.9rem}#selection{gap:0 14px}#selection>a:first-child{padding-right:14px}}
 @media(max-width:740px){
-.mast{padding:8px 0 12px}.sky{width: min(57vw,270px)}.brand{font-size:clamp(.83rem,3.7vw,1.04rem)}.mast button svg{width:22px;height:22px}.mast button{width:36px}
-.dateline{display:block;padding:6px 0}#when{font-size:1.32rem;margin-bottom:7px}#categories{display:block}
-#categories a:nth-child(n){border:0;border-bottom:1px solid var(--ink);padding:6px 2px 7px;font-size:clamp(1.8rem,8vw,2.3rem)}
-#categories a:last-child{border:0}#categories small{font-size:1rem}.features{margin-top:2px;padding:9px 0}
-#selection,#soon{display:block}#selection>a:first-child{border:0;padding:0}#selection>a:nth-child(n+2){border-top:1px solid;padding:12px 0 0;margin:12px 0 0}
-#soon{padding:16px 0}.days button{font-size:.88rem}.days button b{font-size:1.28rem}#home h1{margin:10px 0 5px}
-#cinema .primary button{font-size:1.75rem}#cinema .aux button{font-size:.94rem}#edition{display:block}#edition nav{margin-top:8px}
-#selection .blurb{font-size:1.08rem}#sections{gap:10px 18px}#cinema .vhead h3{font-size:1.24rem}}
+.mast{padding:8px 0 12px}.sky{width:min(57vw,270px)}.brand{font-size:clamp(.83rem,3.7vw,1.04rem)}.mast button svg{display:block;width:22px;height:22px}.mast button{width:36px}
+.dateline{display:block;padding:6px 0}#when{font-size:1.32rem;margin-bottom:7px}
+#sections{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center;font-size:clamp(.93rem,4.3vw,1.2rem)}
+#sections a{padding:8px 0}#sections a:nth-child(-n+3){border-bottom:1px solid var(--line)}
+#selection{display:block}#selection a:nth-child(n){border-inline:none;padding:14px 0}
+#selection h3{margin:3px 0 7px}
+#soon{padding:16px 0}.days button{font-size:.88rem}.days button b{font-size:1.28rem}#home h1{margin:14px 0}
+#edition{display:block}#edition nav{margin-top:8px}
+#cinema .vhead h3{font-size:1.24rem}}
 @media(max-width:370px){.brand{font-size:.78rem}.days button{font-size:.81rem}#home h1{font-size:2.2rem}.features{font-size:1.1rem}}
 .slot{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.slot+.slot{margin-top:8px;border-top:1px dotted var(--line);padding-top:8px}.slot strong{font:600 .9rem var(--sans);color:var(--red);white-space:nowrap}.times{flex:1;gap:6px 14px}
 .times a{text-decoration:none}.times a:hover{text-decoration:underline}.group .film{grid-template-columns:2fr 3fr}
 @media(max-width:920px){.group .film{grid-template-columns:1fr}.slot strong{min-width:60px}}
 
-.sky{background-blend-mode:normal;filter:contrast(1.08)}
-#categories small{white-space:nowrap;padding-left:3px}
-@media(min-width:741px){
- #categories a:nth-child(n){font-size:clamp(1.36rem,2.9vw,2.25rem);padding-block:16px}
- #when{font-size:clamp(1rem,1.95vw,1.53rem)}
-}
-@media(max-width:390px){#when{font-size:1.2rem}#categories a:nth-child(n){font-size:1.79rem}}
+.sky{mix-blend-mode:normal;filter:url(#ink)}
+@media(min-width:741px){#when{font-size:clamp(1rem,1.95vw,1.53rem)}}
+html{scroll-padding-top:90px}
+#rail .borough{font:bold 1.2rem var(--serif);padding:18px 0 5px;border-bottom:1px solid}
+#rail .district,.region{font:650 .81rem var(--sans);text-transform:uppercase;color:var(--red);letter-spacing:.11em}
+#rail .district{padding:16px 0 1px}
+.boroughName{font:bold clamp(1.65rem,3vw,2.1rem)/1.1 var(--serif);letter-spacing:-.04em;padding:10px 0 12px;border-top:1px solid}
+.region{margin:2px 0 10px}
+#picks .between{align-items:baseline;margin-bottom:12px}
+#picks .between>a{font-size:.95rem}
+#about ul{columns:2;padding-left:1.3rem}#about li{margin-bottom:6px}
+@media(max-width:620px){#about ul{columns:1}.group .slot{flex-wrap:wrap}.times{min-width:0}.times time{display:inline-block;white-space:normal}.region{margin-top:0}}
 </style>
 </head><body>
 <div class="wrap"><noscript>Enable JavaScript to see the current listings.</noscript>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 -1.3 0 1.12 0"/></filter></defs></svg>
 <header class="mast">
 <a href="#home" aria-label="Side Streets home" class="brand"><span class="sky" role="img" aria-label="Side Streets"></span><span>An independent guide to New York culture</span></a>
-<button id="menu" aria-label="Sections" aria-expanded="false" aria-controls="sections"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6H26M2 14H26M2 22H26"/></svg></button>
 <button id="find" aria-label="Search cinema listings"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><path d="m17 17 9 9"/></svg></button>
 </header>
-<nav id="sections" hidden aria-label="Sections"></nav>
+<nav id="sections" aria-label="Sections"></nav>
 <main id="home">
 <div class="dateline"><p id="when"></p><div class="days" id="dates" role="group" aria-label="Choose a date"></div></div>
 <h1 id="whats"></h1>
-<nav id="categories" aria-label="Cultural listings"></nav>
+<section id="picks"><div class="between"><h2>On screen</h2><a href="#cinema">All showtimes →</a></div><div id="selection"></div></section>
 <nav class="features" aria-label="Special sections"><a href="#free">Free</a><span>·</span><a href="#last-chance">Last Chance</a><span>·</span><a href="#off-hours">Off Hours</a></nav>
-<section id="picks"><h2>Editor’s Picks</h2><div id="selection"></div></section>
 </main>
 <main id="soon" hidden>
-<div class="art" id="scene" aria-hidden="true"></div>
-<div><h1 id="section"></h1><h2>Under construction</h2><p>In the meantime, browse this week’s <a href="#cinema">cinema listings</a>.</p><a class="home-link" href="#home">All sections</a></div>
+<div><h1 id="section"></h1><h2>Coming soon</h2><p><a href="#cinema">Cinema listings →</a></p><a class="home-link" href="#home">All sections</a></div>
 </main>
 <div id="cinema" hidden>
-<nav class="between" aria-label="Cinema"><div class="tabset primary"><h1 style="font-size:2.2rem;color:var(--red);padding:.45rem 0;letter-spacing:-.04em"><em>Cinema</em></h1><span id="allCount"></span></div><a href="#home">All sections</a></nav>
+<nav class="between" aria-label="Cinema"><div class="tabset primary"><h1 style="font-size:2.2rem;color:var(--red);padding:.45rem 0;letter-spacing:-.04em"><em>Cinema</em></h1></div><a href="#home">All sections</a></nav>
 <div class="days" id="days" role="group" aria-label="Screening day"></div>
 <div class="tools" id="tools">
 <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input id="search" type="search" placeholder="Search films, cinemas or neighborhoods" aria-label="Search listings"></label>
@@ -135,10 +132,10 @@ aside button span{display:block}aside button[aria-pressed=true]{color:var(--red)
 </div>
 <div id="alert" class="notice" hidden></div>
 <div class="layout" id="layout"><aside id="rail" aria-label="Cinemas"></aside>
-<main><div class="between head"><h2 id="heading"></h2><p role="status" class="sub" id="total"></p></div><div id="list"></div></main></div>
-<footer><div class="foot"><span id="period"></span><span id="collected"></span></div><p>All times are local to New York. OC means open captions. Check the theater’s website for tickets and schedule changes.</p></footer></div>
-<footer id="edition"><span id="range"></span><nav><a href="#home">Home</a><a href="#cinema">Cinema</a><button id="aboutBtn" aria-controls="about" aria-expanded="false">About</button></nav></footer>
-<section id="about" hidden><h2>About Side Streets</h2><p>Side Streets is an independent guide to New York culture. This edition brings together first runs and repertory screenings at independent theaters, film societies and museums.</p><p id="updated"></p><p>Times are local to New York. A blank calendar means we couldn’t confirm a screening. Check the theater’s own listing before heading out.</p></section>
+<main><div class="between head"><h2 id="heading" aria-live="polite"></h2></div><div id="list"></div></main></div>
+<footer><div class="foot"><span id="period"></span><span id="collected"></span></div><p>New York time · OC = open captions · Tickets and changes at venue links</p></footer></div>
+<footer id="edition"><span id="range"></span><nav><a href="#home">Home</a><a href="#cinema">Cinema</a><button id="aboutBtn" aria-controls="about" aria-expanded="false">Sources</button></nav></footer>
+<section id="about" hidden><h2>Cinema sources</h2><p id="updated"></p><ul id="sources"></ul></section>
 </div>
 <script>
 'use strict';
@@ -155,23 +152,27 @@ const time=s=>{let h=+s.slice(0,2);return (h%12||12)+s.slice(2)+(h>=12?' PM':' A
 const url=(s,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(s)+'">'+esc(t)+'</a>';
 const uniq=(a,key)=>[...new Map(a.map(x=>[key(x),x])).values()];
 const id=r=>JSON.stringify([r.adapter,r.title,r.year]);
-const order=Object.keys(V).sort((a,b)=>V[a].name.localeCompare(V[b].name));
-const rep=r=>r.repertory;
-const format=r=>r.format.split(/\s+/).filter(Boolean);
+const boroughs=['Manhattan','Brooklyn','Queens','The Bronx','Staten Island'];
+const districts=['Downtown','Midtown','Uptown'];
+const zones=boroughs.flatMap(b=> (b==='Manhattan'?districts:['']).map(d=>({
+ b,d,keys:Object.keys(V).filter(v=>V[v].borough===b && V[v].district===d).sort((a,b)=>V[a].name.localeCompare(V[b].name))
+}))).filter(z=>z.keys.length);
+const order=zones.flatMap(z=>z.keys);
+const format=r=>r.format.startsWith('Event ')?[]:r.format.split(/\s+/).filter(Boolean);
 let day=D.days[0],venue='';
 const days=D.days,week=short(days[0])+' – '+short(days[6]);
 const weekday=d=>dt(d,{weekday:'short'});
 const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'});
 if(days.includes(today))day=today;
 $('updated').textContent='Cinema listings collected '+stamp(D.built)+' ET';
-$('period').textContent=week+' · '+D.rows.length+' showtimes';
+$('period').textContent=week;
 $('collected').textContent='Updated '+stamp(D.built)+' ET';
 $('days').innerHTML=days.map((d,i)=>'<button data-day="'+d+'" aria-label="'+long(d)+'">'+weekday(d)+'<b>'+Number(d.slice(-2))+'</b></button>').join('')+'<button data-day="" aria-label="Full week">Full<b>Wk</b></button>';
 $('fmt').innerHTML+=[...new Set(D.rows.flatMap(format))].sort().map(t=>'<option>'+esc(t)+'</option>').join('');
 if(today>days[6]){ $('alert').hidden=false;$('alert').textContent='Archived edition · '+week+'. Check theater calendars for current screenings.'}
 function film(r){
  let title=r.film_url?url(r.film_url,r.title):esc(r.title);
- let meta=[esc(r.year),rep(r)?'<span class="tag">Repertory</span>':'',r.film_url?'':url(V[r.adapter].url,'Check calendar')].filter(Boolean);
+ let meta=[esc(r.year),r.film_url?'':url(V[r.adapter].url,'Check calendar')].filter(Boolean);
  return '<div><div class="title">'+title+'</div>'+(meta.length?'<div class="meta">'+meta.join('')+'</div>':'')+'</div>'
 }
 function group(v,rows){
@@ -196,23 +197,32 @@ function group(v,rows){
    }).join('');
    content+='<div class="film">'+film(first)+'<div>'+schedule+'</div></div>';
  }
- return '<section class="group"><div class="vhead"><h3>'+url(V[v].url,V[v].name)+'</h3><small>'+esc(V[v].area)+' · '+rows.length+' '+(rows.length===1?'show':'shows')+'</small></div>'+content+'</section>'
+ return '<section class="group"><div class="vhead"><h3>'+url(V[v].url,V[v].name)+'</h3><small>'+esc(V[v].area)+'</small></div>'+content+'</section>'
 }
+const option=v=>'<button data-venue="'+esc(v)+'" aria-pressed="false"><span>'+(v?esc(V[v].name)+'<small>'+esc(V[v].area)+'</small>':'All cinemas')+'</span></button>';
+$('rail').innerHTML='<div class="kicker">By cinema</div>'+option('')+zones.map(({b,d,keys},i)=>
+ (zones[i-1]?.b===b?'':'<div class="borough">'+esc(b)+'</div>')+(d?'<div class="district">'+esc(d)+'</div>':'')+keys.map(option).join('')).join('');
+$('mobile').innerHTML='<option value="">All cinemas</option>'+zones.map(({b,d,keys})=>'<optgroup label="'+esc(d?b+' · '+d:b)+'">'+keys.map(v=>'<option value="'+esc(v)+'">'+esc(V[v].name)+' · '+esc(V[v].area)+'</option>').join('')+'</optgroup>').join('');
+$('sources').innerHTML=order.map(v=>'<li>'+url(V[v].url,V[v].name)+'</li>').join('');
 function filters(){
- let q=norm($('search').value.trim()),f=$('fmt').value;
- let rows=D.rows.filter(r=>(!day||day===r.date)&&(!f||format(r).includes(f))&&norm([r.title,V[r.adapter].name,V[r.adapter].area,r.year].join(' ')).includes(q));
- const counts=Object.fromEntries(order.map(v=>[v,rows.filter(r=>r.adapter===v).length]));
- let choices=['',...order].map(v=>[v,v?V[v].name:'All cinemas',v?counts[v]:rows.length]);
- $('rail').innerHTML='<div class="kicker">By cinema</div>'+choices.map(([v,n,c])=>'<button data-venue="'+v+'" aria-pressed="'+(venue===v)+'"><span>'+esc(n)+(v?'<small>'+esc(V[v].area)+'</small>':'')+'</span><span class="num">'+c+'</span></button>').join('');
- $('mobile').innerHTML=choices.map(([v,n,c])=>'<option value="'+v+'">'+esc(n)+' ('+c+')</option>').join('');$('mobile').value=venue;
- let selected=rows.filter(r=>!venue||venue===r.adapter);
+ const q=norm($('search').value.trim()),f=$('fmt').value;
+ const selected=D.rows.filter(r=>(!day||day===r.date)&&(!venue||venue===r.adapter)&&(!f||format(r).includes(f))&&norm([r.title,V[r.adapter].name,V[r.adapter].area,V[r.adapter].borough,V[r.adapter].district,r.year].join(' ')).includes(q));
+ document.querySelectorAll('[data-venue]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.venue===venue));
+ $('mobile').value=venue;
  $('heading').textContent=day?long(day):week;
- $('total').textContent=uniq(selected,id).length+(uniq(selected,id).length===1?' film listing · ':' film listings · ')+selected.length+(selected.length===1?' showtime':' showtimes');
- $('list').innerHTML=order.filter(v=>counts[v]&&(!venue||venue===v)).map(v=>group(v,selected.filter(r=>r.adapter===v))).join('')||
- '<div class="plain"><p>No matching screenings captured.'+(venue?' '+url(V[venue].url,'Check '+V[venue].name)+'.':'')+'</p><button class="more" data-reset>Show the full week</button></div>';
+ let prev='',out='';
+ for(const {b,d,keys} of zones){
+   const content=keys.map(v=>{const rows=selected.filter(r=>r.adapter===v);return rows.length?group(v,rows):''}).join('');
+   if(!content)continue;
+   if(prev!==b)out+='<h3 class="boroughName">'+esc(b)+'</h3>';
+   prev=b;
+   if(d)out+='<h4 class="region">'+esc(d)+'</h4>';
+   out+=content;
+ }
+ $('list').innerHTML=out||'<div class="plain"><p>No matching screenings.'+(venue?' '+url(V[venue].url,V[venue].name+' calendar'):'')+'</p><button class="more" data-reset>Show the full week</button></div>';
 }
 function render(){
- $('allCount').textContent=D.rows.length+' this week';
+
  document.querySelectorAll('[data-day]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.day===day));
  filters()
 }
@@ -222,76 +232,36 @@ document.addEventListener('click',e=>{
  let a=b.dataset;
  if('date' in a){homeDay=a.date;home();document.querySelector('[data-date="'+homeDay+'"]').focus({preventScroll:true});return}
  else if('day' in a){day=a.day;if(day)homeDay=day}
- else if('venue' in a)venue=a.venue;
+ else if('venue' in a){venue=a.venue;if($('heading').getBoundingClientRect().top<80)$('tools').scrollIntoView()}
  else if(b.id==='reset'||'reset' in a)return reset();
  else return;
  render();
 });
 $('search').oninput=filters;$('fmt').onchange=filters;$('mobile').onchange=e=>{venue=e.target.value;filters()};
 const sections={'galleries':'Galleries','cinema':'Cinema','museums':'Museums','books-talks':'Books & Talks','music':'Music','performance':'Performance','free':'Free','last-chance':'Last Chance','off-hours':'Off Hours'};
-const picks={
- '2026-12-27':[
- ['Phantom Thread','Listen for the scrape of a knife across toast. In this London dress house, breakfast can turn into a declaration of war.'],
- ['Accident','A car crash outside an Oxford don’s house opens a story of envy, desire and exquisite bad manners.'],
- ['Sorcerer','Four men, two trucks and a load of unstable explosives. The sound of the engines alone could carry this one.']],
- '2026-12-28':[
- ['Metropolitan','A rented tuxedo buys an outsider admission to the Upper East Side’s holiday party circuit. A particularly good choice for the week between Christmas and New Year’s.'],
- ['Pather Panchali','Watch how the camera follows Apu and Durga through the tall grass on their way to see a train.'],
- ['Trouble in Paradise','Two thieves flirt by returning the things they’ve just stolen from each other. Lubitsch makes it look effortless.']],
- '2026-12-29':[
- ['Ikiru','An aging bureaucrat tries to get one small playground built. Kurosawa saves some of his most revealing scenes for the people left to tell the story.'],
- ['The Godfather Part II','Spend an afternoon tracing two generations of the Corleone family across Sicily, New York, Nevada and Havana.'],
- ['The Devils','Ken Russell turns a spectacle of religious persecution into a fever dream set against stark white walls.']],
- '2026-12-30':[
- ['Stalker','Three men head into the Zone in search of a room that grants wishes. Listen to the rhythm of the rail cart on the way in.'],
- ['Carol','A department store encounter, a pair of gloves and a New York Christmas seen through fogged glass.'],
- ['Eyes Wide Shut','Follow a doctor on a long walk through a dream of Manhattan lit by Christmas lights.']],
- '2026-12-31':[
- ['Millennium Mambo','See out the year in the neon glow of Taipei. A woman looks back on her youth from ten years in the future.'],
- ['The Sacrifice','A birthday gathering on a Swedish island takes a turn when news of a catastrophe reaches the house.'],
- ['The Gold Rush','A snowy prospecting expedition with an unforgettable dinner for two. Keep an eye on the bread rolls.']],
- '2027-01-01':[
- ['Raise the Red Lantern','In a courtyard divided among four wives, the nightly lighting of lanterns reveals who holds power and who must wait.'],
- ['The Tree of Life','A childhood in Texas and the birth of the universe share the screen in Terrence Malick’s family chronicle.'],
- ['Un Flic','A bleak seaside bank job opens Jean-Pierre Melville’s final film. Look for the extraordinary range of blues.']],
- '2027-01-02':[
- ['The Apartment','A borrowed key, a cracked mirror and a New Year’s resolution. Billy Wilder finds a love story in the office politics of midtown Manhattan.'],
- ['The Red Shoes','A young dancer is asked to choose between love and her art. The central ballet deserves the biggest screen you can find.'],
- ['Blade Runner: The Final Cut','A late show for a city that seems to live entirely after dark.']]
-};
 let homeDay=day;
 const links=Object.entries(sections);
-$('sections').innerHTML='<a href="#home">Home</a>'+links.map(([k,n])=>'<a href="#'+k+'">'+n+'</a>').join('');
+$('sections').innerHTML=links.slice(0,6).map(([k,n])=>'<a href="#'+k+'">'+n+'</a>').join('');
 function home(){
  const list=D.rows.filter(r=>r.date===homeDay);
  $('when').textContent=long(homeDay)+', '+homeDay.slice(0,4);
  $('whats').textContent=homeDay===today?'What’s on today':'What’s on '+dt(homeDay,{weekday:'long'});
  $('dates').innerHTML=days.map(d=>'<button data-date="'+d+'" aria-pressed="'+(d===homeDay)+'" aria-label="'+long(d)+'">'+weekday(d)+'<b>'+Number(d.slice(-2))+'</b></button>').join('');
- $('categories').innerHTML=links.slice(0,6).map(([k,n])=>'<a href="#'+k+'">'+n+(k==='cinema'?'<b aria-label="'+list.length+' screenings">'+list.length+'</b>':'<small>Soon</small>')+'</a>').join('');
- const chosen=(picks[homeDay]||[]).map(([title,blurb])=>[list.filter(r=>r.title===title),blurb]).filter(([rs])=>rs.length);
- if(chosen.length<3){
-  const used=new Set();chosen.length=0;
-  for(const r of list.filter(r=>r.film_url).sort((a,b)=>Number(b.format.includes('35mm'))-Number(a.format.includes('35mm')))){
-   if(used.has(r.adapter))continue;
-   used.add(r.adapter);
-   chosen.push([list.filter(x=>x.title===r.title&&x.adapter===r.adapter),'']);
-   if(chosen.length===3)break;
-  }
-  document.querySelector('#picks h2').textContent='On screen';
- }else document.querySelector('#picks h2').textContent='Editor’s Picks';
- $('picks').hidden=chosen.length!==3;
- $('selection').innerHTML=chosen.map(([rs,blurb],i)=>{
- const r=rs[0],detail=V[r.adapter].name+' · '+rs.filter(x=>x.adapter===r.adapter).map(x=>time(x.time)).join(', ')+(r.format&&rs.length===1?' · '+r.format:'');
- return '<a target="_blank" rel="noopener noreferrer" href="'+esc(r.film_url||V[r.adapter].url)+'">'+(i?'':'<span class="art" aria-hidden="true"></span>')+'<h3>'+esc(r.title)+'</h3><p class="info">'+esc(detail)+'</p><p class="blurb">'+esc(blurb)+'</p></a>'
- }).join('');
+ const now=new Date().toLocaleTimeString('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit'});
+ const upcoming=list.filter(r=>homeDay!==today||r.time>=now);
+ const pool=upcoming.length?upcoming:list;
+ const chosen=[],titles=new Set(),used=new Set();
+ for(const r of pool){
+  if(titles.has(norm(r.title))||used.has(r.adapter))continue;
+  chosen.push(r);titles.add(norm(r.title));used.add(r.adapter);
+  if(chosen.length===6)break;
+ }
+ $('picks').hidden=!chosen.length;
+ $('selection').innerHTML=chosen.map(r=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.film_url||V[r.adapter].url)+'"><time datetime="'+r.date+'T'+r.time+'">'+time(r.time)+'</time><h3>'+esc(r.title)+'</h3><p class="info">'+esc(V[r.adapter].name)+'</p><small>'+esc(V[r.adapter].area)+'</small></a>').join('');
 }
-function closeMenu(){$('sections').hidden=true;$('menu').setAttribute('aria-expanded','false')}
-$('menu').onclick=()=>{if(!$('sections').hidden)return closeMenu();$('sections').hidden=false;$('menu').setAttribute('aria-expanded','true')};
-$('sections').onclick=closeMenu;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sections').hidden){closeMenu();$('menu').focus()}});
 function route(){
- closeMenu();
  const k=location.hash.slice(1),isCinema=k==='cinema'||k==='search',soon=!isCinema&&Object.hasOwn(sections,k);
+ document.querySelectorAll('#sections a').forEach(a=>{if(a.hash==='#'+(isCinema?'cinema':k))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('home').hidden=isCinema||soon;$('cinema').hidden=!isCinema;$('soon').hidden=!soon;
  document.title='Side Streets · '+(isCinema?'Cinema':soon?sections[k]:'New York');
  if(isCinema){
@@ -299,7 +269,7 @@ function route(){
   if(k==='search')day='';
   render();
  }else if(soon){
-  $('section').textContent=sections[k];$('scene').style.backgroundPositionY=({'music':'99.5%','performance':'99.5%','books-talks':'35%','off-hours':'67.6%'})[k]||'0.65%';
+  $('section').textContent=sections[k];
  }else home();
  window.scrollTo(0,0);
  if(k==='search')$('search').focus();
