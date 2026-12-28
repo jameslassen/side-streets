@@ -135,14 +135,22 @@ html{scroll-padding-top:90px}
 .facts a{color:var(--red);font-weight:500;text-decoration:none}.facts a:hover{text-decoration:underline}
 blockquote{margin:10px 0 2px;max-width:63ch;font:1.11rem/1.42 var(--serif)}
 cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
-.times a{padding:3px 0;line-height:1.35}.times .direct{color:var(--red);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#c49590}
+.times a{padding:3px 0;line-height:1.35}.times .direct{color:var(--red);text-decoration:none}
+.times .direct time{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#af6c69}
+.times .direct:hover time{text-decoration-color:currentColor}
+.times .direct time span{display:inline-block;text-decoration:none}
+#cinema{scroll-margin-block-start:280px}
+#list .filmName{min-height:28px}
+#list .showings .times time span{white-space:normal}
+#cinema .head{flex-wrap:wrap;row-gap:4px}
+@media(max-width:360px){.tools{grid-template-columns:43% minmax(0,1fr)}.tools select,#mobile{font-size:.84rem}#sections{font-size:.875rem}.days button{font-size:.76rem}.days button b{font-size:1.14rem}.search input::placeholder{font-size:.8rem}}
 .times .direct:hover{text-decoration-color:currentColor}
 .times time span{font-weight:500;color:var(--red)}
 .showings{min-width:0}.group .slot strong{padding-top:3px}
 @media(max-width:920px){
  #list .film{grid-template-columns:minmax(0,1fr);padding:12px 4px}
  .showings{padding-left:23px}.print{text-align:left}
- .times{gap:6px 16px}.times a{padding:5px 0}
+ .times{gap:5px 17px}.times a{padding:6px 0}
  .byline{font-size:1rem}
 }
 @media(max-width:740px){#selection .byline{margin:-1px 0 8px}.search input{font-size:1rem}.search input::placeholder{font-size:.88rem}}
@@ -177,7 +185,7 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 <main><div class="between head"><h2 id="heading" aria-live="polite"></h2><button id="expand" type="button">Expand all</button></div><div id="list"></div></main></div>
 <footer><div class="foot"><span id="period"></span><span id="collected"></span></div><p>New York time · OC = open captions · CC = closed captions · Program = event start · Underlined times open ticketing</p></footer></div>
 <footer id="edition"><span id="range"></span><nav><a href="#home">Home</a><a href="#cinema">Cinema</a><button id="aboutBtn" aria-controls="about" aria-expanded="false">Sources</button></nav></footer>
-<section id="about" hidden><h2>Cinema sources</h2><p id="updated"></p><p>Brooklyn Central calendar checks via <a href="https://allcalendars.nyc/v/brooklyn-public-library" target="_blank" rel="noopener noreferrer">allcalendars.nyc</a>. Film excerpts link to their sources.</p><ul id="sources"></ul></section>
+<section id="about" hidden><h2>Cinema sources</h2><p id="updated"></p><p>Brooklyn Central calendar checks via <a href="https://allcalendars.nyc/v/brooklyn-public-library" target="_blank" rel="noopener noreferrer">allcalendars.nyc</a>. Quotations are attributed to the presenting venues.</p><ul id="sources"></ul></section>
 </div>
 <script>
 'use strict';
@@ -193,7 +201,7 @@ const long=s=>dt(s,{weekday:'long',month:'long',day:'numeric'}),short=s=>dt(s,{m
 const time=s=>{let h=+s.slice(0,2);return (h%12||12)+s.slice(2)+(h>=12?' PM':' AM')};
 const url=(s,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(s)+'">'+esc(t)+'</a>';
 const uniq=(a,key)=>[...new Map(a.map(x=>[key(x),x])).values()];
-const id=r=>JSON.stringify([r.adapter,r.title,r.year]);
+const id=r=>JSON.stringify([r.adapter,r.title,r.year,r.director]);
 const boroughs=['Manhattan','Brooklyn','Queens','The Bronx','Staten Island'];
 const districts=['Downtown','Midtown','Uptown'];
 const zones=boroughs.flatMap(b=> (b==='Manhattan'?districts:['']).map(d=>({
@@ -201,29 +209,29 @@ const zones=boroughs.flatMap(b=> (b==='Manhattan'?districts:['']).map(d=>({
 }))).filter(z=>z.keys.length);
 const order=zones.flatMap(z=>z.keys);
 const format=r=>[...new Set((r.format||'').match(/(?:16|35|70)mm|[248]K|DCP|OC\b|CC\b|Digital\b/gi)||[])];
-const credits=r=>[r.director,r.year].filter(Boolean).map(esc).join(' · ');
+const credits=r=>[r.adapter==='afa'?'':r.director,r.year].filter(Boolean).map(esc).join(' · ');
 let rowNumber=0;
 let day=D.days[0],venue='';
 const days=D.days,week=short(days[0])+' – '+short(days[6]);
 const weekday=d=>dt(d,{weekday:'short'});
 const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'});
 if(days.includes(today))day=today;
-$('updated').textContent='Cinema listings collected '+stamp(D.built)+' ET';
+$('updated').textContent='Cinema listings updated '+stamp(D.built)+' ET';
 $('period').textContent=week;
 $('collected').textContent='Updated '+stamp(D.built)+' ET';
 $('days').innerHTML=days.map((d,i)=>'<button data-day="'+d+'" aria-label="'+long(d)+'">'+weekday(d)+'<b>'+Number(d.slice(-2))+'</b></button>').join('')+'<button data-day="" aria-label="Full week">Full<b>Wk</b></button>';
 $('fmt').innerHTML+=[...new Set(D.rows.flatMap(format))].sort().map(t=>'<option>'+esc(t)+'</option>').join('');
 if(today>days[6]){ $('alert').hidden=false;$('alert').textContent='Archived edition · '+week+'. Check theater calendars for current screenings.'}
 function film(r,shows,schedule){
+ const title=r.adapter==='afa'?r.title.replace(/^EC: GEORGES MÉLIÈS, PROGRAM #/,'Georges Méliès · Program '):r.title;
  const meta=credits(r),panel='program-'+(++rowNumber),v=V[r.adapter];
  const source=shows.find(x=>x.quote&&x.film_url);
- const combined=shows.length>1&&shows.every(x=>x.format===r.format);
  const notes=[...new Set(shows.filter(x=>x.event).map(x=>(shows.every(s=>s.event===x.event)?'':short(x.date)+' · '+time(x.time)+' · ')+x.event))];
- const facts=[r.country,r.minutes&&r.minutes+' min',combined&&r.format].filter(Boolean);
+ const facts=[r.adapter==='afa'&&r.director,r.country,r.minutes&&(r.adapter==='afa'?'c. ':'')+r.minutes+' min'].filter(Boolean);
  const more=source?'<blockquote>“'+esc(source.quote)+'” <cite>— '+url(source.film_url,v.name)+'</cite></blockquote>':'';
  const box=shows.find(x=>x.box);
  const link=url(r.film_url||v.url,r.film_url?'Program ↗':'Calendar ↗')+(box?' &nbsp; '+url(box.box,'Tickets ↗'):'');
- return '<div class="film"><button type="button" class="filmName" aria-expanded="false" aria-controls="'+panel+'"><span class="title">'+esc(r.title)+'</span>'+(meta?'<span class="byline">'+meta+'</span>':'')+'</button><div class="showings">'+schedule+'</div><div class="program" id="'+panel+'" hidden><div class="facts">'+(facts.length?'<span>'+facts.map(esc).join(' · ')+'</span>':'')+'<span>'+link+'</span></div>'+more+'</div>'+notes.map(note=>'<p class="occasion">'+esc(note)+'</p>').join('')+'</div>';
+ return '<div class="film"><button type="button" class="filmName" aria-expanded="false" aria-controls="'+panel+'"><span class="title">'+esc(title)+'</span>'+(meta?'<span class="byline">'+meta+'</span>':'')+'</button><div class="showings">'+schedule+'</div><div class="program" id="'+panel+'" hidden><div class="facts">'+(facts.length?'<span>'+facts.map(esc).join(' · ')+'</span>':'')+'<span>'+link+'</span></div>'+more+'</div>'+notes.map(note=>'<p class="occasion">'+esc(note)+'</p>').join('')+'</div>';
 }
 function group(v,rows){
  const grouped=new Map();
@@ -320,6 +328,9 @@ function render(){
 }
 function reset(){collapse();venue='';$('fmt').value='';$('search').value='';day='';render()}
 document.addEventListener('click',e=>{
+ if(e.target.closest('a[href="#cinema"]')&&location.hash==='#cinema'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+  e.preventDefault();window.scrollTo(0,0);return;
+ }
  if(e.target.closest('a[href="#home"]')&&!$('front').hidden&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
   e.preventDefault();return;
  }
