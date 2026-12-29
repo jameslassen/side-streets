@@ -1460,7 +1460,8 @@ function calendarRows(key,rows,spanDays=days){
    const u=new URL(r.url);
    return spanDays.includes(r.date)&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(r.time)&&
     u.protocol==='https:'&&!u.username&&!u.password&&Object.hasOwn(sites,r.source)&&
-    (u.host===sites[r.source]||(key==='books'&&r.source==='kgb'&&u.host==='redroomnyc.com'))&&
+    (u.host===sites[r.source]||(key==='books'&&r.source==='kgb'&&u.host==='redroomnyc.com')||
+     (key==='books'&&r.source==='word'&&/^https:\/\/withfriends\.co\/event\/[0-9]+\/[a-zA-Z0-9_-]+$/.test(r.url)))&&
     (!music||['Set','Show','Doors'].includes(r.kind))&&
     [r.title,r.address,r.area,r.venue,music||stage?r.genre:r.subject,r.admission].every(v=>typeof v==='string'&&v.trim());
   }catch{return false}
