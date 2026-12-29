@@ -404,7 +404,7 @@ cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
  .days .weekRow{grid-template-columns:repeat(7,minmax(0,1fr))}
  .days .weekRow.withFull{grid-template-columns:repeat(8,minmax(0,1fr))}
 }
-body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#bookGuide:not([hidden]),#galleryGuide:not([hidden]) #galleryDates:not([hidden]),#museumGuide:not([hidden]) #museumDates:not([hidden])) #weekNav{display:none}
+body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#bookGuide:not([hidden])) #weekNav{display:none}
 /* Shared nameplate and section links */
 .mast,#sections,#browse{width:min(100%,850px);margin-inline:auto}
 .mast{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:16px 0 19px}
@@ -597,7 +597,7 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 @media(max-width:540px){
  :is(#galleryTabs,#museumTabs).tabset{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
  :is(#galleryTabs,#museumTabs).tabset button:nth-child(n){grid-column:span 2;grid-row:auto;border:1px solid var(--line);padding:6px 1px;font-size:clamp(.8rem,3.6vw,.92rem)}
- :is(#galleryTabs,#museumTabs).tabset button:nth-child(n+4){grid-column:span 3}
+ #galleryTabs.tabset button:nth-child(n+4),#museumTabs.tabset button:nth-child(n){grid-column:span 3}
  .areaChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
  .areaChoices select{width:100%;font-size:clamp(14px,3.85vw,16px);padding-right:17px;text-overflow:ellipsis}
  .areaChoices label:after{right:3px}
@@ -711,11 +711,84 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 
 #sections a:focus-visible{outline-offset:-3px}
 
+.onCover #mapLink{display:none}
+#mapLink{grid-area:1/1;justify-self:start;display:flex;align-items:center;gap:7px;text-decoration:none;font:italic 1.08rem var(--serif);min-height:42px}
+#mapLink svg{width:22px;height:22px}
+#mapLink:hover,.branchHead a:hover,#mapResults a:hover{color:var(--red)}
+.branchHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0 9px;border-bottom:1px solid var(--line);font-size:.89rem;color:var(--muted)}
+.branchHead h4{font:600 1.02rem/1.35 var(--sans);margin:0 0 2px;color:var(--ink)}
+.branchHead a,#mapResults a{text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--line)}
+.branchHead h4 a{text-decoration:none}
+.branchHead .visitToggle{white-space:nowrap;min-height:36px}
+#mapPage{max-width:1050px;margin:auto}
+.mapTitle{display:flex;gap:15px;align-items:baseline;margin:21px 0 14px}
+.mapTitle h1{font:italic 2.45rem/1 var(--serif);letter-spacing:-.05em}
+#mapReset,.mapBack{font-size:.91rem;text-decoration:underline;text-underline-offset:4px;color:var(--red)}
+#mapReset{margin-left:auto}
+#mapKinds{display:flex;flex-wrap:wrap;gap:6px}
+#mapKinds button{display:flex;gap:7px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:24px;padding:7px 13px;min-height:36px;font-size:.9rem}
+#mapKinds button:hover{border-color:var(--ink)}
+#mapKinds button[aria-pressed=true]{background:var(--tone,var(--ink));border-color:transparent;color:white}
+.mapDot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--tone);flex-shrink:0}
+#mapKinds [aria-pressed=true] .mapDot{background:white}
+.mapFilters{display:grid;grid-template-columns:1fr .78fr 1fr 1.2fr;gap:8px;margin:12px 0}
+.mapFilters>*{border:1px solid var(--line);background:#fffefa;min-width:0;width:100%;font-size:.94rem;padding:9px 10px;height:42px;border-radius:3px}
+.mapLayout{display:grid;grid-template-columns:1fr minmax(295px,33%);height:clamp(465px,66vh,740px);border-block:1px solid var(--ink)}
+#mapStage{position:relative;isolation:isolate;background:#e3e6e0;min-width:0}
+#cityMap{height:100%;width:100%;position:absolute;inset:0;z-index:0}
+#cityMap .leaflet-tile-pane{filter:saturate(.35) contrast(.89) brightness(1.06)}
+#cityMap .leaflet-control-attribution{background:#fffffff0;color:#333;font:11px/1.45 var(--sans)}
+#cityMap .leaflet-control-attribution a{color:#164664}
+#mapFit{position:absolute;top:12px;right:12px;background:var(--paper);padding:7px 12px;box-shadow:0 1px 5px #0003;border-radius:3px;font-size:.9rem}
+#cityMap .mapPin{display:grid;place-items:center;background:transparent;border:0}
+.mapPin b{display:grid;place-items:center;background:var(--tone);height:19px;width:19px;border-radius:50%;border:2px solid white;box-shadow:0 1px 4px #0006;color:white;font:600 13px var(--sans)}
+.mapPin b:not(:empty){width:30px;height:30px}
+.mapPin:is(:hover,:focus) b,.mapPin.picked b{outline:2px solid var(--ink);outline-offset:2px;transform:scale(1.12)}
+#mapPanel{display:flex;flex-direction:column;min-height:0;min-width:0;border-left:1px solid var(--line)}
+#mapBar,.mapFoot{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;color:var(--muted);font-size:.83rem}
+#mapBar{padding:11px 15px;border-bottom:1px solid var(--line)}
+#mapCount{color:var(--ink);font-weight:600}
+#mapBar input{accent-color:var(--ink);vertical-align:middle}
+.mapFoot{margin-top:10px}
+#mapNote{margin:8px 0;color:var(--red);font-size:.9rem}
+#mapResults{overflow-y:auto;overflow-wrap:anywhere;flex:1;scrollbar-width:thin}
+.mapRow{display:flex;align-items:baseline;gap:10px;text-align:left;width:100%;border-bottom:1px solid var(--line);padding:13px 15px}
+.mapRow:hover,.mapRow:focus-visible{background:var(--wash)}
+.mapRow strong,#mapResults h3{font:normal 1.18rem/1.22 var(--serif);letter-spacing:-.02em}
+.mapRow small,#mapResults small{display:block;margin-top:3px;font-size:.83rem}
+.mapRow:after{content:'›';margin-left:auto;color:var(--muted)}
+.mapDetail,#mapResults>p{padding:14px 16px}
+.mapDetail h2{font:normal 1.65rem/1.1 var(--serif);letter-spacing:-.035em;margin:17px 0 6px}
+.mapDetail .kicker{margin-top:18px;color:var(--tone);font-size:.72rem}
+.mapDetail article{padding:9px 0;border-bottom:1px solid var(--line)}
+.mapSlots{display:flex;flex-wrap:wrap;gap:6px 13px;margin-top:6px;color:var(--red);font-size:.93rem}
+.mapLayout.noMap{display:block;height:auto}
+.noMap #mapStage{display:none}
+.noMap #mapResults{max-height:68vh}
+@media(max-width:740px){
+ .mapLayout{display:flex;flex-direction:column;height:auto}
+ #mapStage{height:clamp(280px,42svh,450px)}
+ #mapPanel{border-left:0}
+ #mapBar,.mapRow,.mapDetail{padding-inline:4px}
+ #mapResults{max-height:56svh}
+ .mapFilters{grid-template-columns:1fr 1fr;gap:6px}
+ .mapFilters>*{font-size:16px;padding:7px 5px}
+ #mapKinds button{font-size:.85rem;padding:7px 10px;gap:5px}
+ .mapTitle{margin:15px 0 12px}
+ .mapTitle h1{font-size:2rem}
+ .mapDetail{animation:mapEnter .17s ease-out}
+ #mapStage,#mapPanel{scroll-margin-top:102px}
+}
+@keyframes mapEnter{from{transform:translateY(15px);opacity:.5}}
+@media(prefers-reduced-motion:reduce){.mapDetail{animation:none}}
+@media(max-width:540px){#mapLink span{display:none}}
+@media(max-width:460px){#browse>a:last-child{grid-column:1/-1}#mapKinds{gap:5px}#mapKinds button{padding-inline:8px;font-size:.81rem}}
 </style>
 </head><body class="onCover">
 <div class="wrap"><noscript>Enable JavaScript to see the current listings.</noscript>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 -1.3 0 1.12 0"/></filter></defs></svg>
 <header class="mast">
+<a href="#map" id="mapLink" aria-label="Map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span>Map</span></a>
 <a href="#home" aria-label="Side Streets home" id="mastlink" class="brand"><span class="sky" role="img" aria-label="Side Streets"></span><span>An independent guide to New York</span></a>
 <button hidden id="find" aria-label="Search cinema listings"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><path d="m17 17 9 9"/></svg></button>
 </header>
@@ -724,7 +797,7 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 </nav>
 <main id="cover">
 <nav id="browse" aria-label="Browse listings">
-<a href="#calendar">Daily calendar</a><a href="#areas">By area</a>
+<a href="#calendar">Daily calendar</a><a href="#areas">By area</a><a href="#map">Map</a>
 <details id="guides"><summary>Guides</summary><div><a href="#closing-soon">Closing soon</a><a href="#last-chance">Last Chance</a><a href="#off-hours">Off Hours</a></div></details>
 <a href="#about">About</a>
 </nav>
@@ -735,6 +808,25 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 <h1>About</h1>
 <p>Side Streets is an independent guide to New York.</p>
 <p>We collect listings from cinemas, galleries, museums, bookstores and performance venues across the city. All times are local. Follow a listing to the venue for tickets and updates.</p>
+</main>
+<main id="mapPage" hidden>
+ <div class="mapTitle"><h1>Map</h1><span class="kicker">New York City</span><button id="mapReset">Reset filters</button></div>
+ <div id="mapKinds" role="group" aria-label="Sections on the map"></div>
+ <div class="mapFilters">
+  <select id="mapDate" aria-label="Day or week"></select>
+  <select id="mapTime" aria-label="Time of day"><option value="">Any time</option><option value="00:00/12:00">Before noon</option><option value="12:00/17:00">Noon – 5 pm</option><option value="17:00/21:00">5 – 9 pm</option><option value="21:00/24:00">After 9 pm</option></select>
+  <select id="mapArea" aria-label="Borough or neighborhood"><option value="">All areas</option></select>
+  <input id="mapSearch" type="search" aria-label="Search venues and listings" placeholder="Venue or title">
+ </div>
+ <div id="mapNote" role="status" hidden></div>
+ <div class="mapLayout">
+  <div id="mapStage"><div id="cityMap" aria-label="Map of venues" role="region"></div><button id="mapFit" hidden>Fit all</button></div>
+  <section id="mapPanel" aria-label="Venues">
+   <div id="mapBar"><span id="mapCount" aria-live="polite">Loading…</span><label><input type="checkbox" id="mapClosed"> Include closed</label></div>
+   <div id="mapResults"></div>
+  </section>
+ </div>
+ <div class="mapFoot">New York time · Timed events by start time · Exhibitions by visiting hours <span>Addresses · <a href="https://geosearch.planninglabs.nyc/">NYC Planning GeoSearch</a></span></div>
 </main>
 <main id="front" hidden>
 <div class="areaHead">
@@ -778,8 +870,7 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 </div>
 </nav>
 <label class="search quickSearch" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input id="gallerySearch" type="search" placeholder="Artist, exhibition, gallery or street" aria-label="Search gallery listings"></label>
-<nav class="tabset primary" id="galleryTabs" aria-label="Gallery calendar"><button data-mode="dates" aria-pressed="false">Calendar</button><button data-mode="current" aria-pressed="true">On view</button><button data-mode="closing" aria-pressed="false">Closing soon</button><button data-mode="upcoming" aria-pressed="false">Coming up</button><button data-mode="receptions" aria-pressed="false">Receptions</button></nav>
-<nav id="galleryDates" class="days seven" aria-label="Visit date" hidden></nav>
+<nav class="tabset primary" id="galleryTabs" aria-label="Galleries"><button data-mode="current" aria-pressed="true">On view</button><button data-mode="closing" aria-pressed="false">Closing soon</button><button data-mode="upcoming" aria-pressed="false">Coming up</button><button data-mode="receptions" aria-pressed="false">Receptions</button><button data-mode="visit" aria-pressed="false">Visit</button></nav>
 
 <div class="layout"><aside id="galleryRail" aria-label="Filter by neighborhood and gallery"></aside>
 <main><div class="between head"><h2 id="galleryHeading" aria-live="polite">Exhibitions</h2><small id="galleryCount"></small></div><p class="galleryNote" id="galleryNote" hidden></p><div id="galleryList">Loading exhibitions…</div></main></div>
@@ -794,8 +885,7 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 </div>
 </nav>
 <label class="search quickSearch" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input id="museumSearch" type="search" placeholder="Exhibition, artist, museum or neighborhood" aria-label="Search exhibitions"></label>
-<nav class="tabset primary" id="museumTabs" aria-label="Exhibition calendar"><button data-period="dates" aria-pressed="false">Calendar</button><button data-period="current" aria-pressed="true">On view</button><button data-period="closing" aria-pressed="false">Closing soon</button><button data-period="future" aria-pressed="false">Coming up</button><button data-period="visit" aria-pressed="false">Visit</button></nav>
-<nav id="museumDates" class="days seven" aria-label="Visit date" hidden></nav>
+<nav class="tabset primary" id="museumTabs" aria-label="Museum exhibitions"><button data-period="current" aria-pressed="true">On view</button><button data-period="closing" aria-pressed="false">Closing soon</button><button data-period="future" aria-pressed="false">Coming up</button><button data-period="visit" aria-pressed="false">Visit</button></nav>
 
 <div class="layout"><aside id="museumRail" aria-label="Museum directory"></aside>
 <main><div class="between head"><h2 id="museumHeading" aria-live="polite">Selected exhibitions</h2><button id="museumExpand" hidden>Collapse all</button></div><div id="museumList">Loading exhibitions…</div></main></div>
@@ -832,7 +922,7 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 <div class="layout" id="layout"><aside id="rail" aria-label="Cinemas"></aside>
 <main><div class="between head"><h2 id="heading" aria-live="polite"></h2><button id="expand" type="button">Expand all</button></div><div id="list"></div></main></div>
 </div>
-<footer id="edition"><span id="range"></span><nav aria-label="More"><a href="#home">Home</a><a href="#calendar">Calendar</a><a href="#areas">By area</a><a href="#last-chance">Last Chance</a><a href="#off-hours">Off Hours</a><a href="#about">About</a></nav></footer>
+<footer id="edition"><span id="range"></span><nav aria-label="More"><a href="#home">Home</a><a href="#calendar">Calendar</a><a href="#areas">By area</a><a href="#map">Map</a><a href="#last-chance">Last Chance</a><a href="#off-hours">Off Hours</a><a href="#about">About</a></nav></footer>
 </div>
 <script>
 'use strict';
@@ -860,6 +950,29 @@ async function loadGuide(){
   requestFile('reviewed-week.json').catch(()=>null)
  ]);
  const V=feed.venues,$=id=>document.getElementById(id);
+const cinemaAddresses={
+ "ff": "209 West Houston Street",
+ "mg": "7 Ludlow Street",
+ "ifc": "323 Sixth Avenue",
+ "flc": "144 West 65th Street",
+ "mom": "36-01 35th Avenue",
+ "sp": "124 South 3rd Street",
+ "li": "361 Stagg Street",
+ "lo": "70-11 60th Street",
+ "ud": "352 Onderdonk Avenue",
+ "sg": "35 Hyatt Street",
+ "modern": "11 West 53rd Street",
+ "bam": "30 Lafayette Avenue",
+ "nhp": "188 Prospect Park West",
+ "nhw": "136 Metropolitan Avenue",
+ "paris": "4 West 58th Street",
+ "afa": "32 Second Avenue",
+ "roxy": "2 Avenue of the Americas",
+ "bpl": "10 Grand Army Plaza",
+ "neg": "785 Hart Street",
+ "shorts": "236 Troutman Street"
+};
+for(const [key,v] of Object.entries(V))if(!v.address)v.address=cinemaAddresses[key];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f’'.]/g,'');
 const stamp=t=>new Date(t).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
@@ -1101,7 +1214,7 @@ document.addEventListener('click',e=>{
   b.setAttribute('aria-expanded',String(!panel.hidden));return;
  }
  let a=b.dataset;
- if('day' in a){day=a.day;if(day&&day>=today){homeDay=visitDay=day;explicitDay=true}}
+ if('day' in a){day=a.day;if(day&&day>=today){homeDay=day;explicitDay=true}}
  else if(b.id==='reset'){resetGeography();venue='';$('fmt').value=$('search').value='';return render()}
  else if('reset' in a)return reset();
  else return;
@@ -1149,7 +1262,7 @@ const areas=[...districts,...boroughs.slice(1)];
 const areaHash=v=>'#neighborhood/'+slug(v.borough)+(v.borough==='Manhattan'?'/'+slug(areaName(v)):'');
 const areaView=()=>location.hash.startsWith('#neighborhood/')||['#areas','#calendar','#closing-soon'].includes(location.hash);
 const closingView=()=>location.hash==='#closing-soon';
-let selectedArea='',query='',visitDay='';
+let selectedArea='',query='';
 const byZone=(a,b)=>areas.indexOf(areaName(a.venue))-areas.indexOf(areaName(b.venue))||
  a.venue.area.localeCompare(b.venue.area)||a.venue.name.localeCompare(b.venue.name)||a.venue.address.localeCompare(b.venue.address,undefined,{numeric:true});
 // Each strip lists published editions only. Keep data and filters scoped to one edition.
@@ -1179,7 +1292,7 @@ document.addEventListener('click',async e=>{
  selectWeek(index);
  updateRange();
  explicitDay=true;
- homeDay=visitDay=target||periodStart();
+ homeDay=target||periodStart();
  if(strip==='areaDays'){
   areaDate=target;
   await loadAgenda();
@@ -1192,10 +1305,6 @@ document.addEventListener('click',async e=>{
   if(D!==data||musicMode!==m||stageMode!==p||$('bookGuide').hidden)return;
   for(const [k,v] of Object.entries(previous))if([...$(k).options].some(o=>o.value===v))$(k).value=v;
   $('bookSearch').value=words;bookDate=target;drawBooks();
- }else if(strip==='galleryDates'){
-  drawGalleries();
- }else if(strip==='museumDates'){
-  setMuseumDate(periodStart());drawMuseums();
  }
  $(strip).querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
 },true);
@@ -1230,36 +1339,6 @@ function roomList(list,d,scope){
  const html=part('scheduled','Exhibitions · Scheduled hours')+part('check','Check before visiting')+part('closed','Closed');
  return {count,html:(!count&&scope!=='mixed'?'<p class="visitNote">No matching venues with confirmed hours'+(d===today?' remaining today':' on this date')+'.</p>':'')+html};
 }
-function artCalendar(key,rows){
- const d=visitDay;
- const {count,html}=roomList(rows.map(showEntry),d,'single');
- const gallery=key==='gallery';
- $(key+'Heading').textContent=long(d);
- if(gallery)$('galleryCount').textContent=count+' location'+(count===1?'':'s')+' with scheduled hours';
- const receptions=gallery?uniq(rows.filter(r=>reception(r,d)?.date===d),r=>r.address+'|'+r.gallery+'|'+r.reception):[];
- const events=receptions.map(r=>'<article class="exhibit"><div>'+url(r.url,r.gallery)+'<small>'+esc(r.address)+'</small></div><span class="run">'+esc(reception(r,d).hours)+'</span></article>').join('');
- const list=$(key+'List');
- const footnote='<p class="visitNote">'+(gallery?'Published walk-in hours':'Published museum hours · Last admission may be earlier')+' · New York time</p>';
- const content=html+(events?'<h3 class="dayBand">Opening receptions</h3>'+events:'')+footnote;
- if(list._rendered!==content||list.dataset.visit!==d){
-  list.innerHTML=content;list._rendered=content;list.dataset.visit=d;
- }
-}
-function artStrip(key,visible){
- const el=$(key+'Dates');
- el.hidden=!visible;
- if(!visible){delete $(key+'List').dataset.visit;return}
- if(!days.includes(visitDay))visitDay=days.includes(homeDay)?homeDay:periodStart();
- if(el.dataset.value===days[0]+visitDay)return;
- el.dataset.value=days[0]+visitDay;
- el.innerHTML=dateStrip(visitDay,'visit');
-}
-for(const key of ['museum','gallery'])$(key+'Dates').onclick=e=>{
- const b=e.target.closest('button[data-visit]');if(!b)return;
- visitDay=homeDay=b.dataset.visit;explicitDay=true;
- if(key==='museum')drawMuseums();else drawGalleries();
- $(key+'Dates').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
-};
 function closingRows(){
  const first=periodStart(),last=plusDays(first,6);
  return city.art.filter(x=>x.show.end&&x.show.end>=first&&x.show.end<=last&&
@@ -1288,15 +1367,15 @@ const sectionOf=x=>sections[x.section];
 const titleKey=r=>[r.date,r.section,itemKey(r),r.r?.year,r.r?.program,r.r?.kind,r.href].join('|');
 const validLink=u=>typeof u==='string'&&/^https:\/\/[^/\s]+[/?]/i.test(u);
 const scheduled=(a,b)=>(a.date+a.time).localeCompare(b.date+b.time)||a.title.localeCompare(b.title);
-function assemble(now){
- const base=periodStart(),dates=days.filter(d=>d>=base),timed=[],art=[];
+function assemble(now,edition=D){
+ const base=edition.days[0]>today?edition.days[0]:today,dates=edition.days.filter(d=>d>=base),timed=[],art=[];
  function add(section,r,venue,href,label,end=''){
   if(!venue||!r.title||!validLink(href)||!dates.includes(r.date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time)||
     (r.date===today&&(end||r.time)<=now)||r.cancelled)return;
   timed.push({section,r,venue,href,label,date:r.date,time:r.time,end,title:r.title});
  }
- for(const r of D.rows)add('cinema',r,V[r.adapter],r.film_url||V[r.adapter]?.url,r.event||r.format||'Cinema');
- for(const key of calendars)for(const r of calendarRows(key,D[key]||[])){
+ for(const r of edition.rows)add('cinema',r,V[r.adapter],r.film_url||V[r.adapter]?.url,r.event||r.format||'Cinema');
+ for(const key of calendars)for(const r of calendarRows(key,edition[key]||[],edition.days)){
   add(key==='books'?'books-talks':key,r,{name:r.venue,area:r.area,borough:r.borough,address:r.address},r.url,r.genre||r.subject);
  }
  for(const r of museums?.shows||[]){
@@ -1322,13 +1401,13 @@ function groupedEvents(list){
  }
  return [...groups.values()];
 }
-function eventTime(x){
+function eventTime(x,edition=D){
  const r=x.r,concert=x.section==='music',film=x.section==='cinema';
  const candidate=film?(r.ticket||r.box):concert?musicTicket(r):x.section==='performance'?performanceTicket(r):null;
  const href=validLink(candidate)?candidate:x.href;
  const label=x.end?interval(x.time,x.end):(concert&&r.kind==='Doors'?'Doors ':'')+clock(x.time);
  const status=r.sold_out?'Sold out':r.availability;
- const notes=[r.access,status?status+(x.section==='performance'&&D.stageChecked?' as of '+short(D.stageChecked):''):''].filter(Boolean);
+ const notes=[r.access,status?status+(x.section==='performance'&&edition.stageChecked?' as of '+short(edition.stageChecked):''):''].filter(Boolean);
  return '<span class="turn"><a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(x.title+' · '+label)+'"><time datetime="'+x.date+'T'+x.time+'">'+esc(label)+'</time></a>'+(notes.length?'<small>'+esc(notes.join(' · '))+'</small>':'')+'</span>';
 }
 let city={art:[],timed:[]},areaDate='',areaRoute='';
@@ -1392,7 +1471,7 @@ function lineItem(x){
   const artDate=(word,d)=>word+' <span>'+esc(short(d))+(d.slice(0,4)!==today.slice(0,4)?', '+esc(d.slice(0,4)):'')+'</span>';
   const dates=[s.start>=periodStart()?artDate('Opens',s.start):'',s.end?artDate('Through',s.end):s.season?'Through '+esc(s.season):'',s.pause&&s.pause[0]<=days[6]&&s.pause[1]>=periodStart()?'Closed '+short(s.pause[0])+'–'+short(s.pause[1]):''].filter(Boolean);
   timing=dates.join('<br>')||'On view';
- }else timing=(x.slots||[x]).map(eventTime).join('');
+ }else timing=(x.slots||[x]).map(x=>eventTime(x)).join('');
  return '<article data-section="'+x.section+'" class="agendaRow'+(s?' artLine':'')+'"><div class="agendaTime">'+timing+'</div><div><h3>'+url(x.href,x.title)+'</h3><span class="listingNote">'+tag+'</span></div><div class="where">'+esc(v.name)+(location?'<small>'+location+'</small>':'')+'</div></article>';
 }
 function areaPage(keepOpen=false){
@@ -1448,7 +1527,7 @@ $('areaKinds').onclick=e=>{
 };
 function pickAreaDate(value){
  areaDate=value;
- if(value){explicitDay=true;visitDay=homeDay=value}else explicitDay=false;
+ if(value){explicitDay=true;homeDay=value}else explicitDay=false;
  areaPage();
 }
 $('areaDays').onclick=e=>{
@@ -1458,7 +1537,7 @@ $('areaDays').onclick=e=>{
  $('areaDays').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
 };
 $('areaWeek').onchange=e=>{
- selectWeek(+e.target.value);areaDate='';homeDay=visitDay=periodStart();explicitDay=false;
+ selectWeek(+e.target.value);areaDate='';homeDay=periodStart();explicitDay=false;
  updateRange();loadAgenda();
 };
 $('agendaDay').onchange=e=>pickAreaDate(e.target.value);
@@ -1634,9 +1713,8 @@ function museumSelection(){
  const words=norm($('museumSearch').value.trim()).split(/\s+/);
  return museums.shows.filter(r=>{
   if(!atVenue(museum,r.v,museums.venues))return false;
-  if(period!=='dates'&&r.end&&r.end<asOf)return false;
-  if(period==='dates'){if(!onView(r,visitDay))return false}
-  else if(ahead&&period!=='future'){
+  if(r.end&&r.end<asOf)return false;
+  if(ahead&&period!=='future'){
    if(!days.some(d=>onView(r,d)))return false;
    if(period==='closing'&&(!r.end||r.end>cutoff))return false;
   }else{
@@ -1693,14 +1771,7 @@ function drawMuseums(){
  $('museumSearch').setAttribute('aria-label',planning?'Search museums and admission':'Search exhibitions');
  $('museumCredit').textContent=planning?'Visitor information · Checked Dec 27, 2026':'Selected exhibitions · Updated '+fullDate(museums.updated||museums.verified);
  $('museumNotice').textContent=planning?'General admission · Special exhibitions may require separate tickets':'Exhibition dates only · Check museum hours before visiting';
- artStrip('museum',period==='dates');
  const rows=planning?[]:museumSelection();
- if(period==='dates'){
-  $('museumExpand').hidden=true;
-  $('museumNotice').textContent='Check ticket availability with the museum.';
-  artCalendar('museum',rows);
-  return;
- }
  visitSerial=0;
  $('museumHeading').textContent=planning?'Hours & admission':period==='current'?'On view · '+(ahead?week:fullDate(asOf)):period==='closing'?'Closing · '+short(asOf)+' – '+short(cutoff):'Upcoming openings';
  let body='';
@@ -1737,16 +1808,15 @@ async function ensureMuseums(){
  }
 }
 async function openMuseums(){
- delete $('museumList').dataset.visit;
  setMuseumDate(periodStart());if(ahead)cutoff=days[6];
  await ensureMuseums();
- if(museums){if(period==='dates')drawMuseums();else resetMuseums()}
+ if(museums)resetMuseums()
 }
 $('museumGuide').onclick=e=>{
  const b=e.target.closest('button');
  if(!b){if(e.target.closest('#museumList summary'))requestAnimationFrame(museumExpandState);return}
  if(b.id==='retryMuseums')return openMuseums();
- if(!museums||'visit' in b.dataset)return;
+ if(!museums)return;
  if(b.classList.contains('visitToggle')){
   const panel=$(b.getAttribute('aria-controls'));
   panel.hidden=!panel.hidden;b.setAttribute('aria-expanded',String(!panel.hidden));return;
@@ -2443,7 +2513,7 @@ async function ensureGalleries(){
  }catch{galleryRequest=null}
 }
 function galleryOptions(){
- const rows=galleryData.shows.filter(r=>gallerySeason(r,editions[0].days[0]));
+ const rows=galleryDirectory();
  const distinct=values=>[...new Set(values)].sort((a,b)=>a.localeCompare(b));
  const groups=boroughs.map(b=>[b,distinct(rows.filter(r=>galleryBorough(r)===b).map(r=>r.neighborhood))]).filter(([,areas])=>areas.length);
  const names=distinct(rows.map(r=>r.gallery));
@@ -2461,26 +2531,59 @@ function reception(r,d){
  const m=r.reception?.match(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d)–(\d\d:\d\d) America\/New_York$/);
  return m&&(m[1]>d||m[1]===d&&(d>localDay()||m[3]>localTime()))?{date:m[1],hours:interval(m[2],m[3])}:null;
 }
+const expandedBranches=new Set();
+const branchKey=r=>r.gallery+'|'+r.address;
+function galleryDirectory(){
+ return uniq(galleryData.shows,branchKey);
+}
+function branchList(rows,d,soon,group,planning){
+ return uniq(rows,branchKey).map((r,i)=>{
+  const key=branchKey(r),value=galleryMode+'|'+group+'|'+key;
+  const id='branch-'+slug(group)+'-'+i,open=planning||expandedBranches.has(value);
+  const loc=galleryHours[r.gallery],branch=loc?.branches[r.address],source=branch?.source||r.url;
+  const hours=h=>{
+   const slot=windowFor(h,source);
+   return slot.state==='scheduled'?interval(slot.start,slot.end):slot.note;
+  };
+  const weekly=!branch?.weekday?['Confirm hours with the gallery',...({'Matthew Marks':['(212) 243-0200'],'Andrew Kreps Gallery':['(212) 741-8849']}[r.gallery]||[])]: [
+   ...(branch.weekday===branch.sat?['Tue–Sat · '+hours(branch.weekday)]:['Tue–Fri · '+hours(branch.weekday),'Sat · '+hours(branch.sat)]),
+   'Sun & Mon · Closed'];
+  const slot=visitFor({gallery:r.gallery,address:r.address,url:r.url},d);
+  const status=slot.state==='scheduled'?interval(slot.start,slot.end):slot.note;
+  const statusLines=slot.note==='Holiday closure'?[]:[status];
+  const notes=[];
+  if(loc?.closedThrough>=d)notes.push('Holiday closure through '+short(loc.closedThrough));
+  else if(loc?.checkThrough>=d)notes.push('Check holiday hours through '+short(loc.checkThrough));
+  for(const [date,events] of Object.entries(galleryExceptions)){
+   if(date>=d&&Object.hasOwn(events[r.gallery]||{},r.address))notes.push(short(date)+' · '+hours(events[r.gallery][r.address]));
+  }
+  const col=(title,lines)=>'<div><dt>'+esc(title)+'</dt>'+lines.map(x=>'<dd>'+esc(x)+'</dd>').join('')+'</div>';
+  const toggle=planning?'':'<button class="visitToggle" aria-label="Visit '+esc(r.gallery+' · '+r.address)+'" data-branch="'+esc(value)+'" aria-expanded="'+open+'" aria-controls="'+id+'">Visit</button>';
+  const head='<div class="branchHead"><div><h4>'+url(source,r.gallery)+'</h4>'+url(galleryMap(r),r.address+' ↗')+'</div>'+toggle+'</div>';
+  const panel='<div class="visitPanel" id="'+id+'"'+(open?'':' hidden')+'><dl class="visitInfo">'+col('Regular hours',weekly)+col(d===today?'Today · '+short(d):long(d),[...statusLines,...notes])+col('Location',[r.address,r.neighborhood+' · '+galleryBorough(r)])+'</dl><div class="visitBottom">'+url(source,'Visitor information ↗')+(loc?.notice&&notes.length?url(loc.notice,'Holiday notice ↗'):'')+url(galleryMap(r),'Directions ↗')+'</div></div>';
+  return head+panel+(planning?'':rows.filter(x=>branchKey(x)===key).map(x=>galleryRow(x,d,soon)).join(''));
+ }).join('');
+}
 function galleryRow(r,d,soon){
  const event=reception(r,d);
  const when=galleryMode==='receptions'?event.hours:ahead&&galleryMode==='current'&&r.start>d?'Opens '+short(r.start)+' · Through '+short(r.end):galleryMode==='closing'?'Closes '+short(r.end):r.end===d?'Last day':'Through '+fullDate(r.end);
  const rx=event&&galleryMode!=='receptions'?'<span class="galTime">Reception · '+short(event.date)+', '+event.hours+'</span>':'';
- const older=r.verified<plusDays(today,-10)?' · Last checked '+fullDate(r.verified):'';
- return '<article class="exhibit"><div><h4 class="title">'+url(r.url,galleryTitle(r))+'</h4><small>'+esc(r.gallery)+' · '+url(galleryMap(r),r.address+' ↗')+esc(older)+'</small></div><div class="run'+(r.end<=soon||galleryMode==='receptions'?' ending':'')+'">'+esc(when)+rx+'</div></article>';
+ const older=r.verified<plusDays(today,-10)?'Last checked '+fullDate(r.verified):'';
+ return '<article class="exhibit"><div><h4 class="title">'+url(r.url,galleryTitle(r))+'</h4>'+(older?'<small>'+esc(older)+'</small>':'')+'</div><div class="run'+(r.end<=soon||galleryMode==='receptions'?' ending':'')+'">'+esc(when)+rx+'</div></article>';
 }
 function drawGalleries(){
  reflectFilters($('galleryGuide'));
  if(!galleryData)return;
- artStrip('gallery',galleryMode==='dates');
  const d=periodStart(),soon=ahead?days[6]:plusDays(d,6),mode=galleryMode,words=norm($('gallerySearch').value.trim()).split(/\s+/);
  galleryTick=localDay()+localTime();
- const filtered=galleryData.shows.filter(r=>{
-  if(!gallerySeason(r,mode==='dates'?visitDay:d)||galleryFilters.some(([id,f])=>$(id).value&&r[f]!==$(id).value))return false;
-  const hay=norm([galleryTitle(r),r.address,r.gallery,r.neighborhood,galleryBorough(r)].join(' '));
+ const planning=mode==='visit';
+ const filtered=(planning?galleryDirectory():galleryData.shows).filter(r=>{
+  if((!planning&&!gallerySeason(r,d))||galleryFilters.some(([id,f])=>$(id).value&&r[f]!==$(id).value))return false;
+  const hay=norm([planning?'':galleryTitle(r),r.address,r.gallery,r.neighborhood,galleryBorough(r)].join(' '));
   return words.every(w=>hay.includes(w));
  });
- const rows=mode==='dates'?[]:filtered.filter(r=>mode==='receptions'?reception(r,d)&&(!ahead||reception(r,d).date<=days[6]):mode==='upcoming'?r.start>d:!(r.start>(ahead?days[6]:d))&&(mode!=='closing'||r.end<=soon));
- const groupKey=r=>mode==='current'?r.neighborhood:mode==='upcoming'?r.start:mode==='closing'?r.end:reception(r,d).date;
+ const rows=planning?filtered:filtered.filter(r=>mode==='receptions'?reception(r,d)&&(!ahead||reception(r,d).date<=days[6]):mode==='upcoming'?r.start>d:!(r.start>(ahead?days[6]:d))&&(mode!=='closing'||r.end<=soon));
+ const groupKey=r=>planning||mode==='current'?r.neighborhood:mode==='upcoming'?r.start:mode==='closing'?r.end:reception(r,d).date;
  const street=r=>+(r.address.match(/West (\d+)/)?.[1]||0);
  rows.sort((a,b)=>groupKey(a).localeCompare(groupKey(b))||street(a)-street(b)||a.address.localeCompare(b.address,undefined,{numeric:true})||a.title.localeCompare(b.title));
  document.querySelectorAll('#galleryTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
@@ -2490,30 +2593,23 @@ function drawGalleries(){
   el.querySelector('summary').classList.toggle('gActive',!!picked);
   el.querySelector('summary small').textContent=picked;
  });
- $('galleryHeading').textContent=({current:ahead?'On view · '+week:'On view',closing:'Closing by '+short(soon),upcoming:'Upcoming exhibitions',receptions:'Opening receptions'})[mode];
- $('galleryCount').textContent=rows.length+' '+(mode==='receptions'?'reception':'exhibition')+(rows.length===1?'':'s');
+ $('galleryHeading').textContent=({current:ahead?'On view · '+week:'On view',closing:'Closing by '+short(soon),upcoming:'Upcoming exhibitions',receptions:'Opening receptions',visit:'Gallery hours'})[mode];
+ $('galleryCount').textContent=rows.length+' '+(planning?'location':mode==='receptions'?'reception':'exhibition')+(rows.length===1?'':'s');
  const note=$('galleryNote');
- if(mode==='dates'){
-  note.hidden=true;
-  $('galleryCredit').textContent='Selected exhibitions · Edition '+fullDate(galleryData.date);
-  artCalendar('gallery',filtered);
-  return;
- }
  note.hidden=!(mode==='current'&&d>='2026-12-24'&&d<'2027-01-06'&&rows.length);
  const originalBreak=rows.every(r=>['Pace','Gagosian','Matthew Marks','Paula Cooper','Marian Goodman','Gladstone Gallery','David Zwirner','Hauser & Wirth'].includes(r.gallery));
  note.textContent=originalBreak&&d<'2027-01-05'?'Holiday break · '+(new Set(rows.map(r=>r.gallery)).size===1?'This gallery reopens':'These galleries reopen')+' Tuesday, January 5.':rows.every(r=>r.gallery==='Karma')?'Holiday break · Closed through January 5.':'Holiday hours vary. Check the gallery’s website before visiting.';
  let html='';
  for(const key of new Set(rows.map(groupKey))){
-  const label=mode==='current'?key:long(key);
-  html+='<section class="group"><div class="vhead"><h3>'+esc(label)+'</h3></div>'+rows.filter(r=>groupKey(r)===key).map(r=>galleryRow(r,d,soon)).join('')+'</section>';
+  const label=planning||mode==='current'?key:long(key);
+  html+='<section class="group"><div class="vhead"><h3>'+esc(label)+'</h3></div>'+branchList(rows.filter(r=>groupKey(r)===key),d,soon,key,planning)+'</section>';
  }
- const empty=mode==='receptions'?'No confirmed receptions':mode==='closing'?(ahead?'No exhibitions closing next week':'No exhibitions closing in the next seven days'):'No exhibitions';
+ const empty=planning?'No galleries':mode==='receptions'?'No confirmed receptions':mode==='closing'?(ahead?'No exhibitions closing next week':'No exhibitions closing in the next seven days'):'No exhibitions';
  $('galleryList').innerHTML=html||'<div class="plain"><p>'+empty+($('gArea').value||$('gName').value||words[0]?' match these filters.':'.')+'</p><button id="galleryClear">Show all current exhibitions</button></div>';
  $('galleryCredit').textContent='Selected exhibitions · '+(galleryData.date<plusDays(today,-10)?'Archive':'Edition')+' '+fullDate(galleryData.date);
 }
 function clearGallery(){galleryMode='current';for(const id of ['gallerySearch','gName','gArea'])$(id).value='';drawGalleries()}
 async function openGalleries(){
- delete $('galleryList').dataset.visit;
  $('galleryList').textContent='Loading exhibitions…';
  await ensureGalleries();
  if(!galleryData){$('galleryList').innerHTML='<p class="notice">Gallery listings unavailable. <button id="retryGallery">Try again</button></p>';return}
@@ -2521,7 +2617,13 @@ async function openGalleries(){
 }
 $('galleryGuide').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- if('visit' in b.dataset)return;
+ if(b.classList.contains('visitToggle')){
+  const panel=$(b.getAttribute('aria-controls'));
+  panel.hidden=!panel.hidden;
+  b.setAttribute('aria-expanded',String(!panel.hidden));
+  if(panel.hidden)expandedBranches.delete(b.dataset.branch);else expandedBranches.add(b.dataset.branch);
+  return;
+ }
  if(b.id==='retryGallery')return openGalleries();
  if(b.id==='galleryClear')return clearGallery();
  if(b.id==='galleryReset'){
@@ -2535,8 +2637,7 @@ $('galleryGuide').addEventListener('click',e=>{
 $('gallerySearch').oninput=drawGalleries;
 $('gName').onchange=$('gArea').onchange=drawGalleries;
 function refreshGalleries(){
- if(!document.hidden&&!$('museumGuide').hidden&&period==='dates'&&visitDay===today&&museums)drawMuseums();
- if(!$('galleryGuide').hidden&&!document.hidden&&galleryData&&galleryTick!==localDay()+localTime()&&(galleryMode!=='dates'||visitDay===today))drawGalleries()}
+ if(!$('galleryGuide').hidden&&!document.hidden&&galleryData&&galleryTick!==localDay()+localTime())drawGalleries()}
 setInterval(refreshGalleries,60000);document.addEventListener('visibilitychange',refreshGalleries);
 
 const bookSites={"poetry": "www.poetryproject.org", "ph": "poetshouse.org", "an": "www.anthroposophynyc.org", "rh": "readingrhythms.co", "kgb": "kgbbar.com", "sym": "www.symphonyspace.org", "bw": "booksofwonder.com", "rizz": "www.rizzolibookstore.com", "corner": "cornerbookstorenyc.com", "al": "www.albertine.com", "mc": "mcnallyjackson.com", "green": "greenlightbookstore.com", "bc": "bookculture.com", "word": "wordbookstores.com", "fiction": "centerforfiction.org", "ud": "uniondocs.org"};
@@ -2660,7 +2761,7 @@ function drawBooks(){
  }).join('');
  $('bookList').innerHTML=html||'<div class="plain">'+(bookStatus||(!bookRows.some(r=>!bookDate||r.date===bookDate)?'No events listed for '+(bookDate?long(bookDate):week)+'.': 'No events match these filters. <button id="bookClear">Show all events</button>'))+'</div>';
 }
-$('bookDays').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled&&'bday' in b.dataset){bookDate=b.dataset.bday;if(bookDate){homeDay=visitDay=bookDate;explicitDay=true}drawBooks()}};
+$('bookDays').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled&&'bday' in b.dataset){bookDate=b.dataset.bday;if(bookDate){homeDay=bookDate;explicitDay=true}drawBooks()}};
 $('bookRail').onclick=e=>{const b=e.target.closest('button');if(b){const input=$(b.dataset.id);input.value=input.value===b.dataset.choice?'':b.dataset.choice;drawBooks()}};
 $('bookSearch').oninput=drawBooks;
 for(const id of Object.keys(bookFilters))$(id).onchange=drawBooks;
@@ -2669,7 +2770,7 @@ $('bookList').onclick=e=>{if(e.target.id==='bookClear'){bookDate='';$('bookReset
 
 function updateRange(){
  const k=location.hash;
- $('range').textContent=k==='#galleries'?'Galleries · New York':k==='#museums'?'Museums · New York':
+ $('range').textContent=k==='#map'?'Map · New York':k==='#galleries'?'Galleries · New York':k==='#museums'?'Museums · New York':
   k==='#cinema'||k==='#search'?(D.built?'Updated '+stamp(D.built)+' ET':'Cinema schedule unavailable'):k==='#about'||!k||k==='#home'?'':week;
 }
 const sectionPages=[...document.querySelectorAll('.sectionPage')];
@@ -2707,6 +2808,335 @@ for(const root of sectionPages){
   }
  });
 }
+// NYC Planning GeoSearch, with manual entrance and campus corrections.
+const venuePoints={
+ "Manhattan|1 East 70th Street": [40.771205, -73.96673],
+ "Brooklyn|10 Grand Army Plaza": [40.6724, -73.96809],
+ "Manhattan|10 River Terrace": [40.715401, -74.016061],
+ "Queens|10-15 43rd Ave": [40.75213, -73.94806],
+ "Manhattan|1000 Fifth Avenue": [40.779393, -73.963409],
+ "Staten Island|1000 Richmond Terrace, Building A": [40.64452, -74.10275],
+ "Manhattan|1048 Fifth Avenue": [40.781227, -73.960228],
+ "Manhattan|1071 Fifth Avenue": [40.783008, -73.958886],
+ "Manhattan|11 West 53rd Street": [40.761194, -73.977013],
+ "Manhattan|1109 Fifth Avenue": [40.785413, -73.957187],
+ "Brooklyn|124 South 3rd Street": [40.712477, -73.962848],
+ "Brooklyn|126 Franklin Street": [40.729084, -73.95721],
+ "Manhattan|131 East 10th Street": [40.730362, -73.98709],
+ "Manhattan|134 Prince Street": [40.725363, -74.000552],
+ "Manhattan|134 Wooster Street": [40.725603, -73.99961],
+ "Brooklyn|136 Metropolitan Avenue": [40.715985, -73.962586],
+ "Manhattan|138 West 15th Street": [40.738647, -73.998119],
+ "Manhattan|144 West 125th Street": [40.80823, -73.94768],
+ "Manhattan|144 West 65th Street": [40.773364, -73.983562],
+ "Manhattan|1608 Amsterdam Ave": [40.821769, -73.950531],
+ "Manhattan|175 Eighth Avenue": [40.742826, -74.000712],
+ "Manhattan|178 Seventh Avenue South": [40.736007, -74.001692],
+ "Brooklyn|188 Prospect Park West": [40.661628, -73.979854],
+ "Manhattan|2 Avenue of the Americas": [40.71939, -74.004787],
+ "Brooklyn|200 Eastern Parkway": [40.670907, -73.963321],
+ "Manhattan|209 West Houston Street": [40.728219, -74.004492],
+ "Manhattan|217 East Houston Street": [40.722069, -73.986801],
+ "Queens|22-25 Jackson Avenue": [40.745592, -73.946932],
+ "Manhattan|225 Madison Avenue": [40.749302, -73.981311],
+ "Manhattan|235 Bowery": [40.722354, -73.992831],
+ "Brooklyn|236 Troutman Street": [40.702407, -73.926616],
+ "Brooklyn|30 Lafayette Avenue": [40.686333, -73.97769],
+ "Manhattan|316 East 88th Street": [40.778425, -73.949755],
+ "Manhattan|32 Second Avenue": [40.724679, -73.990121],
+ "Manhattan|323 Sixth Avenue": [40.731233, -74.001667],
+ "Brooklyn|327 Grand St": [40.712793, -73.956284],
+ "Staten Island|35 Hyatt Street": [40.642059, -74.077327],
+ "Queens|352 Onderdonk Avenue": [40.708298, -73.914979],
+ "Queens|36-01 35th Avenue": [40.756305, -73.923916],
+ "Brooklyn|361 Stagg Street": [40.71075, -73.934165],
+ "Manhattan|38 Walker Street": [40.719459, -74.003826],
+ "Manhattan|38 White Street": [40.718947, -74.004332],
+ "Manhattan|384 Broadway": [40.718023, -74.00251],
+ "Manhattan|385 Broadway": [40.71839, -74.003062],
+ "Manhattan|39 Walker Street": [40.719064, -74.004007],
+ "Manhattan|39 Walker Street, Upstairs": [40.719064, -74.004007],
+ "Manhattan|390 Broadway, 2nd Floor": [40.718168, -74.002389],
+ "Manhattan|392 Broadway": [40.718233, -74.002334],
+ "Manhattan|394 Broadway & 22 Cortlandt Alley": [40.718299, -74.00228],
+ "Manhattan|4 Fulton Street": [40.706401, -74.003556],
+ "Manhattan|4 West 58th Street": [40.76375, -73.97432],
+ "Manhattan|41 East 57th Street, Suite 801": [40.762352, -73.971822],
+ "Manhattan|42 West 17th Street": [40.738616, -73.994403],
+ "Manhattan|443 West 18th Street": [40.744366, -74.005132],
+ "Brooklyn|445 Albee Square West": [40.69107, -73.982873],
+ "Manhattan|46 Walker Street": [40.719318, -74.003518],
+ "Manhattan|475 Tenth Avenue": [40.756251, -73.998506],
+ "Manhattan|48 Walker Street": [40.719263, -74.003404],
+ "Manhattan|5 White Street": [40.719144, -74.005874],
+ "Manhattan|508 & 510 West 25th Street": [40.749016, -74.00391],
+ "Manhattan|511 West 22nd Street": [40.747622, -74.005553],
+ "Manhattan|515 West 22nd Street": [40.747622, -74.005553],
+ "Manhattan|515 West 24th Street": [40.748974, -74.00458],
+ "Manhattan|52 Walker Street": [40.719194, -74.003236],
+ "Manhattan|52 Walker Street, 2nd Floor": [40.719194, -74.003236],
+ "Manhattan|520 West 21st Street": [40.746595, -74.006105],
+ "Manhattan|520 West 25th Street": [40.749267, -74.004503],
+ "Manhattan|521 West 21st Street": [40.747118, -74.006188],
+ "Manhattan|522 West 22nd Street": [40.747306, -74.005898],
+ "Manhattan|523 West 24th Street": [40.748974, -74.00458],
+ "Manhattan|525 West 22nd Street": [40.747622, -74.005553],
+ "Manhattan|526 West 22nd Street": [40.747356, -74.006018],
+ "Manhattan|530 West 21st Street": [40.746862, -74.006741],
+ "Manhattan|531 West 24th Street": [40.749153, -74.004966],
+ "Manhattan|533 West 19th Street": [40.746066, -74.007363],
+ "Manhattan|534 West 21st Street": [40.746928, -74.006899],
+ "Manhattan|536 W. 112th St.": [40.804887, -73.964998],
+ "Manhattan|537 West 20th Street": [40.746765, -74.00722],
+ "Manhattan|540 West 25th Street": [40.749491, -74.005036],
+ "Manhattan|541 West 24th Street": [40.749346, -74.005422],
+ "Manhattan|542 West 22nd Street": [40.747654, -74.006729],
+ "Manhattan|549 West 26th Street": [40.750686, -74.004777],
+ "Manhattan|55 Walker Street": [40.718791, -74.003386],
+ "Manhattan|555 West 24th Street": [40.749541, -74.005886],
+ "Brooklyn|556 Vanderbilt Ave": [40.680025, -73.968286],
+ "Manhattan|6 Delancey Street": [40.720445, -73.993338],
+ "Brooklyn|686 Fulton Street": [40.68605, -73.974694],
+ "Manhattan|7 Ludlow Street": [40.715114, -73.991174],
+ "Queens|70-11 60th Street": [40.70119, -73.89855],
+ "Brooklyn|785 Hart Street": [40.701123, -73.923902],
+ "Manhattan|79 East 4th Street": [40.726684, -73.989999],
+ "Manhattan|84 Ludlow Street": [40.718163, -73.988907],
+ "Manhattan|85 East 4th Street": [40.726592, -73.989808],
+ "Manhattan|980 Madison at 76th Street": [40.774817, -73.963605],
+ "Manhattan|99 Gansevoort Street": [40.739636, -74.008938],
+ "Manhattan|991 Fifth Avenue": [40.777723, -73.962805],
+ "The Bronx|Grand Concourse near East 166th Street": [40.83106, -73.919785],
+ "Queens|New York City Building": [40.745803, -73.846719]
+};
+const tones={cinema:'#92263c',museums:'#264969',galleries:'#246344',music:'#703f77',performance:'#ac4724','books-talks':'#88630c'};
+const mapSections=Object.keys(tones),mapKinds=new Set();
+const dot=k=>'<i aria-hidden="true" class="mapDot" style="--tone:'+tones[k]+'"></i>';
+const mapDate=$('mapDate'),mapTime=$('mapTime'),mapArea=$('mapArea'),mapSearch=$('mapSearch'),mapResults=$('mapResults');
+let atlas,markers,library,places=[],selection=null,mapReady=false,mapMinute='',mapWarning='',tileWarning='';
+const mapDays=editions.flatMap(e=>e.days).filter(d=>d>=today);
+const dayLabel=d=>(d===today?'Today':d===plusDays(today,1)?'Tomorrow':weekday(d))+' · '+short(d);
+function mapNotice(){
+ const note=$('mapNote');
+ note.textContent=[mapWarning,tileWarning].filter(Boolean).join(' ');
+ note.hidden=!note.textContent;
+}
+function mapLibrary(){
+ if(library)return library;
+ const load=el=>new Promise((resolve,reject)=>{
+  el.onload=resolve;el.onerror=reject;document.head.append(el);
+ });
+ const css=document.createElement('link'),js=document.createElement('script');
+ css.rel='stylesheet';css.href='./leaflet.css';js.src='./leaflet.js';
+ return library=Promise.all([load(css),load(js)]);
+}
+async function openMap(){
+ document.title='Side Streets · Map';
+ const ready=mapLibrary().then(()=>true,()=>false);
+ await Promise.all([ensureGalleries(),ensureMuseums(),...editions.flatMap(ed=>calendars.map(k=>calendar(ed,k)))]);
+ if($('mapPage').hidden)return;
+ if(!mapReady){
+  mapDate.innerHTML=editions.map((ed,i)=>{
+   const label=i?'Next week':'This week';
+   return '<optgroup label="'+label+' · '+span(ed.days)+'"><option value="w'+i+'">'+label+'</option>'+
+    ed.days.filter(d=>d>=today).map(d=>'<option value="'+d+'">'+dayLabel(d)+'</option>').join('')+'</optgroup>';
+  }).join('');
+  mapDate.value=explicitDay&&mapDays.includes(homeDay)?homeDay:today;
+  $('mapKinds').innerHTML=['',...mapSections].map(k=>'<button data-layer="'+k+'"'+(k?' style="--tone:'+tones[k]+'"':'')+'>'+(k?dot(k)+esc(sections[k]):'All')+'</button>').join('');
+ }
+ const all=editions.flatMap(ed=>{const {timed,art}=assemble('',ed);return [...timed,...art].map(x=>x.venue)});
+ const previous=mapArea.value;
+ mapArea.innerHTML='<option value="">All areas</option>'+['borough','area'].map(field=>
+  '<optgroup label="'+(field==='area'?'Neighborhoods':'Boroughs')+'">'+[...new Set(all.map(v=>v[field]).filter(Boolean))].sort().map(v=>'<option value="'+field+'|'+esc(v)+'">'+esc(v)+'</option>').join('')+'</optgroup>').join('');
+ mapArea.value=previous;if(!mapArea.value)mapArea.value='';
+ mapReady=true;
+ drawMap();
+ const ok=await ready;
+ if($('mapPage').hidden)return;
+ if(!ok){
+  tileWarning='Map unavailable. Use the venue list for listings and directions.';
+  $('mapStage').parentNode.classList.add('noMap');mapNotice();return;
+ }
+ if(!atlas){
+  const L=window.L;
+  atlas=L.map('cityMap',{scrollWheelZoom:false,minZoom:9,maxZoom:19,zoomAnimation:false,markerZoomAnimation:false,attributionControl:false});
+  L.control.attribution({prefix:false}).addTo(atlas);
+  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,
+   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'});
+  tiles.on('load',()=>{
+   const missing=!$('cityMap').querySelector('.leaflet-tile-loaded');
+   tileWarning=missing?'Street tiles unavailable. Use the venue list for directions.':'';
+   mapNotice();
+  }).addTo(atlas);
+  markers=L.layerGroup().addTo(atlas);
+  atlas.whenReady(()=>atlas.on('zoomend',paintPins));
+  $('mapFit').hidden=false;
+ }
+ atlas.invalidateSize();fitMap();
+}
+function fitMap(){
+ if(!atlas)return;
+ const points=places.map(p=>p.point).filter(Boolean);
+ if(points.length)atlas.fitBounds(points,{padding:[32,32],maxZoom:15,animate:false});
+ else atlas.setView([40.743,-73.97],11);
+ paintPins();
+}
+function paintPins(){
+ if(!atlas||!markers||!atlas.getZoom())return;
+ const L=window.L,groups=[];
+ markers.clearLayers();
+ for(const p of places){
+  if(!p.point)continue;
+  const pt=atlas.project(p.point);
+  const match=groups.find(g=>g.pt.distanceTo(pt)<32);
+  if(match)match.rows.push(p);else groups.push({pt,rows:[p]});
+ }
+ for(const {rows} of groups){
+  const p=rows[0],many=rows.length>1,selected=rows.includes(selection);
+  const label=many?rows.length+' venues · '+rows.slice(0,3).map(x=>x.name).join(', '):p.name+' · '+p.address;
+  const colors=[...new Set(rows.flatMap(x=>[...x.kinds]))];
+  const tone=colors.length===1?tones[colors[0]]:'var(--ink)';
+  const icon=L.divIcon({className:'mapPin'+(selected?' picked':''),iconSize:[32,32],
+   html:'<b style="--tone:'+tone+'">'+(many?rows.length:'')+'</b>'});
+  const marker=L.marker(p.point,{icon,title:label,riseOnHover:true,zIndexOffset:selected?500:0}).addTo(markers);
+  marker.getElement().setAttribute('aria-label',label);
+  marker.bindTooltip(esc(label),{direction:'top',offset:[0,-12]});
+  marker.on('click',()=>{
+   if(!many)return mapDetail(p);
+   const bounds=L.latLngBounds(rows.map(r=>r.point));
+   if(atlas.getZoom()<19&&!bounds.getNorthEast().equals(bounds.getSouthWest())){
+    const zoom=Math.min(19,Math.max(atlas.getZoom()+1,atlas.getBoundsZoom(bounds,false,[68,68])));
+    atlas.setView(bounds.getCenter(),zoom,{animate:false});
+   }
+   selection=null;mapList(rows);paintPins();
+   if(atlas.getZoom()===19||bounds.getNorthEast().equals(bounds.getSouthWest()))showPanel();
+  });
+ }
+}
+function drawMap(refit=true){
+ if(!mapReady||$('mapPage').hidden)return;
+ const now=localTime(),date=mapDate.value,ed=editions.find((e,i)=>date==='w'+i||e.days.includes(date));
+ const dates=ed.days.filter(d=>d>=today&&(d===date||date.startsWith('w')));
+ const [from,to]=mapTime.value.split('/'),[field,area]=mapArea.value.split('|');
+ const query=norm(mapSearch.value.trim()).split(/\s+/),byVenue=new Map();
+ const {timed,art}=assemble(now,ed);
+ mapMinute=now;
+ const missing=[!ed.built&&'Cinema',!museums&&'Museums',!galleryData&&'Galleries',...calendars.map(k=>!ed[k]&&sections[k==='books'?'books-talks':k])].filter(Boolean);
+ mapWarning=missing.length?'Listings unavailable for '+missing.join(', ')+'.':'';
+ mapNotice();
+ for(const b of $('mapKinds').children)b.setAttribute('aria-pressed',String(b.dataset.layer?mapKinds.has(b.dataset.layer):!mapKinds.size));
+ $('mapClosed').disabled=!!from;
+ $('mapClosed').parentElement.hidden=!!from||mapKinds.size>0&&!['museums','galleries'].some(k=>mapKinds.has(k));
+ function add(x){
+  const v=x.venue,key=[v.borough,v.address,v.name].join('|');
+  if(!byVenue.has(key))byVenue.set(key,{...v,key,point:venuePoints[v.borough+'|'+v.address],kinds:new Set(),events:[],art:[],ed});
+  const p=byVenue.get(key);
+  p.kinds.add(x.section);p[x.show?'art':'events'].push(x);
+ }
+ for(const x of [...timed,...art]){
+  const v=x.venue;
+  if(mapKinds.size&&!mapKinds.has(x.section)||field&&v[field]!==area)continue;
+  const hay=norm([v.name,v.address,v.area,v.borough,v.alias,x.title,x.r?.director,x.label].join(' '));
+  if(!query.every(q=>hay.includes(q)))continue;
+  if(!x.show){
+   if(dates.includes(x.date)&&(!from||x.time>=from&&x.time<to))add(x);
+   continue;
+  }
+  const visits=[];
+  for(const d of dates){
+   if(!onView(x.show,d)||x.section==='galleries'&&!gallerySeason(x.show,d))continue;
+   const slot=visitFor(x.show,d);
+   if(from&&(slot.state!=='scheduled'||slot.end<=from||slot.start>=to||d===today&&now>=to))continue;
+   if(slot.state==='closed'&&!$('mapClosed').checked)continue;
+   visits.push({...slot,date:d});
+  }
+  if(visits.length)add({...x,visits});
+ }
+ const last=selection?.key;
+ places=[...byVenue.values()].sort((a,b)=>a.name.localeCompare(b.name)||a.address.localeCompare(b.address));
+ selection=refit?null:places.find(p=>p.key===last);
+ $('mapCount').textContent=places.length+' venue'+(places.length===1?'':'s');
+ if(selection)mapDetail(selection,true);else mapList();
+ if(refit)fitMap();else paintPins();
+}
+function showPanel(){
+ if(matchMedia('(max-width:740px)').matches)$('mapPanel').scrollIntoView({block:'nearest'});
+ mapResults.querySelector('.mapBack')?.focus({preventScroll:true});
+}
+const mapBack='<button class="mapBack">‹ All results</button>';
+const visitLabel=v=>v.state==='scheduled'?interval(v.start,v.end):v.note;
+function mapList(rows=places){
+ const offset=rows===places?mapResults.scrollTop:0;
+ mapResults.innerHTML=(rows!==places?'<div class="mapDetail">'+mapBack+'</div>':'')+rows.map(p=>{
+  const visits=p.art.flatMap(x=>x.visits),slot=visits.find(v=>v.state==='scheduled')||visits.find(v=>v.state==='check')||visits[0];
+  const first=p.events[0];
+  const line=first?(mapDate.value.startsWith('w')?weekday(first.date)+' ':'')+clock(first.time)+' · '+first.title:
+   (mapDate.value.startsWith('w')?weekday(slot.date)+' · ':'')+visitLabel(slot);
+  return '<button class="mapRow" data-index="'+places.indexOf(p)+'">'+dot([...p.kinds][0])+'<span><strong>'+esc(p.name)+'</strong><small>'+esc([p.area,p.address].filter(Boolean).join(' · '))+'</small><small>'+esc(line)+(p.point?'':' · Address only')+'</small></span></button>';
+ }).join('')||'<p>No matching venues. Try another date or clear the filters.</p>';
+ mapResults.scrollTop=offset;
+}
+function mapDetail(p,refresh=false){
+ const offset=mapResults.scrollTop;
+ selection=p;
+ const direction='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([p.name,p.address,p.borough,'NY'].filter(Boolean).join(', '));
+ const heading=(k,title)=>'<p class="kicker" style="--tone:'+tones[k]+'">'+esc(sections[k]+' · '+title)+'</p>';
+ let body=mapBack+'<h2>'+esc(p.name)+'</h2><small>'+esc([p.area,p.borough].filter(Boolean).join(' · '))+'</small><small>'+url(direction,(p.address||'Directions')+' ↗')+'</small>';
+ if(p.events.some(x=>x.r.adapter==='flc'))body+='<small>Check the screening link for the auditorium.</small>';
+ let previous='';
+ for(const x of groupedEvents(p.events)){
+  if(previous!==x.date+x.section)body+=heading(x.section,dayLabel(x.date));
+  previous=x.date+x.section;
+  body+='<article><h3>'+url(x.href,x.title)+'</h3>'+(x.label&&x.label!==sections[x.section]?'<small>'+esc(x.label)+'</small>':'')+
+   '<div class="mapSlots">'+x.slots.map(t=>eventTime(t,p.ed)).join('')+'</div></article>';
+ }
+ const groups=new Map();
+ for(const x of p.art){
+  const key=JSON.stringify(x.visits);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(x);
+ }
+ for(const list of groups.values()){
+  const x=list[0];
+  body+=heading(x.section,'On view')+x.visits.map(v=>'<small>'+url(v.source,dayLabel(v.date)+' · '+visitLabel(v))+(v.state==='scheduled'&&v.note?' · '+esc(v.note):'')+'</small>').join('');
+  body+=list.map(item=>'<article><h3>'+url(item.href,item.title)+'</h3>'+(item.show.end?'<small>Through '+short(item.show.end)+'</small>':'')+'</article>').join('');
+ }
+ mapResults.innerHTML='<div class="mapDetail">'+body+'</div>';
+ mapResults.scrollTop=refresh?offset:0;
+ if(!refresh){
+  if(p.point&&atlas)atlas.setView(p.point,Math.max(15,atlas.getZoom()),{animate:false});
+  showPanel();
+ }
+ paintPins();
+}
+mapResults.onclick=e=>{
+ const row=e.target.closest('.mapRow');
+ if(row)mapDetail(places[+row.dataset.index]);
+ if(e.target.closest('.mapBack')){
+  const n=places.indexOf(selection);
+  selection=null;mapList();fitMap();mapResults.scrollTop=0;
+  if(n>=0)mapResults.querySelector('[data-index="'+n+'"]')?.focus();
+ }
+};
+$('mapKinds').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const k=b.dataset.layer;
+ if(!k)mapKinds.clear();else if(mapKinds.has(k))mapKinds.delete(k);else mapKinds.add(k);
+ if(mapKinds.size===mapSections.length)mapKinds.clear();
+ mapResults.scrollTop=0;drawMap();
+};
+for(const el of [mapDate,mapArea,mapTime,$('mapClosed')])el.onchange=()=>{mapResults.scrollTop=0;drawMap()};
+let mapTyping;
+mapSearch.oninput=()=>{clearTimeout(mapTyping);mapTyping=setTimeout(()=>{mapResults.scrollTop=0;drawMap()},240)};
+$('mapFit').onclick=()=>{selection=null;mapList();fitMap()};
+$('mapReset').onclick=()=>{
+ mapDate.value=today;mapTime.value=mapArea.value=mapSearch.value='';mapKinds.clear();$('mapClosed').checked=false;mapResults.scrollTop=0;drawMap();
+};
+function refreshMap(){
+ if(mapReady&&!document.hidden&&!$('mapPage').hidden&&localTime()!==mapMinute)drawMap(false);
+}
+setInterval(refreshMap,60000);document.addEventListener('visibilitychange',refreshMap);
+
 function route(){
  const k=location.hash.slice(1),isCinema=k==='cinema'||k==='search',isMuseum=k==='museums',isGuide=guideKeys.includes(k),isGallery=k==="galleries",isMusic=k==="music",isStage=k==="performance",isBooks=k==="books-talks"||isMusic||isStage,soon=!isBooks&&!isGallery&&!isGuide&&!isMuseum&&!isCinema&&Object.hasOwn(sections,k);
  document.querySelectorAll('#sections a').forEach(a=>{if(a.hash==='#'+(isCinema?'cinema':k))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -2719,10 +3149,12 @@ function route(){
  }
  $('bookGuide').hidden=!isBooks;
  $('galleryGuide').hidden=!isGallery;
- const isAbout=k==='about',isHome=!isAbout&&!isBooks&&!isGallery&&!isMuseum&&!isCinema&&!isGuide&&!soon&&!areaView();
- if(ahead&&(isHome||isAbout||((isGuide||closingView())&&!editions[1].reviewed))){selectWeek(0);homeDay=visitDay=today;explicitDay=false;areaRoute=''}
+ const isMap=k==='map',isAbout=k==='about',isHome=!isMap&&!isAbout&&!isBooks&&!isGallery&&!isMuseum&&!isCinema&&!isGuide&&!soon&&!areaView();
+ if(ahead&&(isHome||isAbout||((isGuide||closingView())&&!editions[1].reviewed))){selectWeek(0);homeDay=today;explicitDay=false;areaRoute=''}
  $('about').hidden=!isAbout;
- $('find').hidden=isAbout||isHome;
+ $('mapPage').hidden=!isMap;
+ $('mapLink').hidden=isMap||isHome;
+ $('find').hidden=isMap||isAbout||isHome;
  $('edition').querySelector('[href="#about"]').hidden=isAbout;
  document.body.classList.toggle('onCover',isHome);
  $('weekNav').hidden=!editions[1].reviewed||!(isGuide||closingView());
@@ -2730,7 +3162,7 @@ function route(){
  $('areaSelect').hidden=districtPage(location.hash);
  $('areaLinks').hidden=!districtPage(location.hash);
  guides.open=false;
- if(isHome){homeDay=visitDay=today;explicitDay=false;areaRoute=''}
+ if(isHome){homeDay=today;explicitDay=false;areaRoute=''}
  $('special').hidden=!isGuide;
  $('museumGuide').hidden=!isMuseum;
  updateRange();
@@ -2738,6 +3170,7 @@ function route(){
  $('cinema').hidden=!isCinema;$('soon').hidden=!soon;
  document.title='Side Streets · '+(isBooks?sections[k]:isGallery?'Galleries':isCinema?'Cinema':isMuseum?'Museums':(soon||isGuide)?sections[k]:'New York');
  if(isAbout)document.title='Side Streets · About';
+ else if(isMap)openMap();
  else if(isBooks)openCalendar(isMusic,isStage);
  else if(isGallery)openGalleries();
  else if(isGuide)openGuide(k);
@@ -2771,7 +3204,7 @@ $('find').onclick=()=>{
 window.addEventListener('hashchange',route);
 buttons.forEach((el,i)=>el.onclick=()=>{
  if(!editions[i]||ahead===(i===1))return;
- selectWeek(i);homeDay=day;areaDate='';chosenKinds.clear();areaRoute='';explicitDay=false;visitDay='';if(galleryMode!=='dates')galleryMode='current';route();
+ selectWeek(i);homeDay=day;areaDate='';chosenKinds.clear();areaRoute='';explicitDay=false;galleryMode='current';route();
 });
 function rollover(){if(!document.hidden&&today!==localDay())location.reload()}
 document.addEventListener('visibilitychange',rollover);
