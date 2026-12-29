@@ -15,8 +15,8 @@ VENUES = {'ifc','flc','mg','cv','paris','modern','mom'}
 MAX_AGE = timedelta(days=5)
 NY = ZoneInfo('America/New_York')
 CACHE = Path('.current')
-FILES = ('books.json galleries.json leaflet.css leaflet.js listings.json museums.json '
-         'music.json performance.json reviewed-week.json rooftops.png walk.json').split()
+FILES = ('galleries.json leaflet.css leaflet.js listings.json museums.json '
+         'reviewed-week.json rooftops.png walk.json').split()
 
 
 def validate(data, now):

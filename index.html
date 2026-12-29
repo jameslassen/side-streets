@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore New York exhibitions, cinema, books, music and performance by day and neighborhood."><title>Side Streets · New York</title>
+<meta name="description" content="Explore New York cinema, museums and gallery exhibitions by day and neighborhood."><title>Side Streets · New York</title>
 <style>
 :root{--paper:#faf9f3;--ink:#202320;--muted:#5b605b;--red:#a72d21;--line:#c8c9bf;--wash:#eeeee6;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.45 var(--sans)}
@@ -950,7 +950,7 @@ body:has(#siteLookup[open]){overflow:hidden}
  <p id="siteCount" role="status"></p><div id="siteMatches"></div>
 </dialog>
 <nav id="sections" aria-label="Sections">
-<a href="#galleries">Galleries</a><a href="#cinema">Cinema</a><a href="#museums">Museums</a><a href="#books-talks">Books &amp; Talks</a><a href="#music">Music</a><a href="#performance">Performance</a>
+<a href="#galleries">Galleries</a><a href="#cinema">Cinema</a><a href="#museums">Museums</a>
 </nav>
 <main id="cover">
 <nav id="browse" aria-label="Browse listings">
@@ -964,7 +964,7 @@ body:has(#siteLookup[open]){overflow:hidden}
 <main id="about" hidden>
 <h1>About</h1>
 <p>Side Streets is an independent guide to New York.</p>
-<p>We collect listings from cinemas, galleries, museums, bookstores and performance venues across the city. Follow a listing to the venue for tickets and updates.</p>
+<p>We collect listings from cinemas, galleries and museums across the city. Follow a listing to the venue for tickets and updates.</p>
 </main>
 <main id="mapPage" hidden>
  <div class="mapTitle"><h1>Map</h1> <div id="walkBar">
@@ -1009,23 +1009,6 @@ body:has(#siteLookup[open]){overflow:hidden}
 <p id="agendaNote" hidden></p>
 <div id="areaAgenda"></div>
 </main>
-<div class="sectionPage" id="bookGuide" hidden>
-<nav class="between pageTop" aria-label="Books &amp; Talks"><h1><em>Books &amp; Talks</em></h1>
-<button type="button" class="refine" aria-expanded="false" aria-controls="bookGuideChoices">Filters</button>
-<div class="tools choicesRow" id="bookGuideChoices">
-
-<select id="bArea" aria-label="Neighborhood"></select><select id="bVenue" aria-label="Venue"></select>
-<select id="bSubject" aria-label="Subject"></select><select id="bPrice" aria-label="Admission"></select>
-<button id="bookReset">Reset</button>
-</div>
-</nav>
-<label class="search quickSearch" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input id="bookSearch" type="search" placeholder="Author, title, venue or street" aria-label="Search books and talks"></label>
-<nav class="days" id="bookDays" aria-label="Event dates"></nav>
-
-<div class="layout"><aside id="bookRail" aria-label="Filter events"></aside>
-<main><div class="between head"><h2 id="bookHeading">This week</h2><small id="bookCount" aria-live="polite"></small></div><div id="bookList"></div></main></div>
-<footer class="foot"><span>Selected readings, discussions and talks</span><span>Check availability with the venue.</span></footer>
-</div>
 <div class="sectionPage" id="galleryGuide" hidden>
 <nav class="between pageTop" aria-label="Galleries"><h1><em>Galleries</em></h1>
 <button type="button" class="refine" aria-expanded="false" aria-controls="galleryGuideChoices">Filters</button>
@@ -1180,7 +1163,7 @@ function editionWeeks(feed,review,today){
  function approved(m,record=review){
   const review=record;
   if(!review||review.monday!==m||review.status!=='reviewed'||review.unresolved!==0||
-     !Array.isArray(review.performance)||!Array.isArray(review.music)||!Array.isArray(review.books)||!['cinema','museums','galleries','books','music','performance'].every(k=>review.checked?.[k]===true)||
+     !['cinema','museums','galleries'].every(k=>review.checked?.[k]===true)||
      ![1,2,3,4,7].some(n=>review.reviewed===shift(m,-n))||review.reviewed>today||
      !Array.isArray(review.rows)||!review.rows.length)return false;
   const span=dates(m);
@@ -1433,38 +1416,9 @@ document.addEventListener('click',e=>{
 });
 $('search').oninput=reveal;
 $('fmt').onchange=reveal;$('mobile').onchange=e=>{showVenue(e.target.value);filters()};
-const sections={'galleries':'Galleries','cinema':'Cinema','museums':'Museums','books-talks':'Books & Talks','music':'Music','performance':'Performance','last-chance':'Last Chance','off-hours':'Off Hours'};
+const sections={'galleries':'Galleries','cinema':'Cinema','museums':'Museums','last-chance':'Last Chance','off-hours':'Off Hours'};
 let homeDay=day;
 const links=Object.entries(sections);
-const calendars=['books','music','performance'],calendarRequests=new Map();
-async function calendar(edition,key){
- if(Array.isArray(edition[key]))return edition[key];
- if(!calendarRequests.has(key)){
-  const request=requestFile(key+'.json').catch(()=>{calendarRequests.delete(key);return null});
-  calendarRequests.set(key,request);
- }
- const source=await calendarRequests.get(key);
- const seed=[source,source?.next].find(x=>x?.monday===edition.days[0]);
- const prior=edition.snapshot;
- if(prior&&(!Array.isArray(seed?.[key])||!seed.checked||seed.checked<prior.reviewed))return edition[key]=prior[key];
- if(!Array.isArray(seed?.[key]))return null;
- if(key==='performance')edition.stageChecked=seed.checked;
- return edition[key]=seed[key];
-}
-function calendarRows(key,rows,spanDays=days){
- const music=key==='music',stage=key==='performance',sites=music?musicSites:stage?stageSites:bookSites;
- return rows.filter(r=>{
-  try{
-   const u=new URL(r.url);
-   return spanDays.includes(r.date)&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(r.time)&&
-    u.protocol==='https:'&&!u.username&&!u.password&&Object.hasOwn(sites,r.source)&&
-    (u.host===sites[r.source]||(key==='books'&&r.source==='kgb'&&u.host==='redroomnyc.com')||
-     (key==='books'&&r.source==='word'&&/^https:\/\/withfriends\.co\/event\/[0-9]+\/[a-zA-Z0-9_-]+$/.test(r.url)))&&
-    (!music||['Set','Show','Doors'].includes(r.kind))&&
-    [r.title,r.address,r.area,r.venue,music||stage?r.genre:r.subject,r.admission].every(v=>typeof v==='string'&&v.trim());
-  }catch{return false}
- }).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-}
 const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const areaName=v=>v.borough!=='Manhattan'?v.borough:
  districts.includes(v.district)?v.district:
@@ -1510,13 +1464,6 @@ document.addEventListener('click',async e=>{
   await loadAgenda();
  }else if(strip==='days'){
   day=target;render();
- }else if(strip==='bookDays'){
-  const previous=Object.fromEntries(Object.keys(bookFilters).map(k=>[k,$(k).value]));
-  const words=$('bookSearch').value,data=D,m=musicMode,p=stageMode;
-  await openCalendar(m,p);
-  if(D!==data||musicMode!==m||stageMode!==p||$('bookGuide').hidden)return;
-  for(const [k,v] of Object.entries(previous))if([...$(k).options].some(o=>o.value===v))$(k).value=v;
-  $('bookSearch').value=words;bookDate=target;drawBooks();
  }
  $(strip).querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
 },true);
@@ -1587,9 +1534,6 @@ function assemble(now,edition=D){
   timed.push({section,r,venue,href,label,date:r.date,time:r.time,end,title:r.title});
  }
  for(const r of edition.rows)add('cinema',r,V[r.adapter],r.film_url||V[r.adapter]?.url,r.event||r.format||'Cinema');
- for(const key of calendars)for(const r of calendarRows(key,edition[key]||[],edition.days)){
-  add(key==='books'?'books-talks':key,r,{name:r.venue,area:r.area,borough:r.borough,address:r.address},r.url,r.genre||r.subject);
- }
  for(const r of museums?.shows||[]){
   const venue=museums.venues[r.v];
   if(venue&&validLink(r.url)&&dates.some(d=>onView(r,d)))
@@ -1614,12 +1558,12 @@ function groupedEvents(list){
  return [...groups.values()];
 }
 function eventTime(x,edition=D){
- const r=x.r,concert=x.section==='music',film=x.section==='cinema';
- const candidate=film?(r.ticket||r.box):concert?musicTicket(r):x.section==='performance'?performanceTicket(r):null;
+ const r=x.r;
+ const candidate=r.ticket||r.box;
  const href=validLink(candidate)?candidate:x.href;
- const label=x.end?interval(x.time,x.end):(concert&&r.kind==='Doors'?'Doors ':'')+clock(x.time);
+ const label=x.end?interval(x.time,x.end):clock(x.time);
  const status=r.sold_out?'Sold out':r.availability;
- const notes=[r.access,status?status+(x.section==='performance'&&edition.stageChecked?' as of '+short(edition.stageChecked):''):''].filter(Boolean);
+ const notes=[r.access,status].filter(Boolean);
  return '<span class="turn"><a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(x.title+' · '+label)+'"><time datetime="'+x.date+'T'+x.time+'">'+esc(label)+'</time></a>'+(notes.length?'<small>'+esc(notes.join(' · '))+'</small>':'')+'</span>';
 }
 let city={art:[],timed:[]},areaDate='',areaRoute='';
@@ -1635,7 +1579,7 @@ function areaChoices(){
  if(!closing)$('areaDays').innerHTML=dateStrip(areaDate,'local');
  const group=$('areaKinds');
  if(group.dataset.mode!==String(closing)){
-  const items=links.slice(0,6).filter(([k])=>!closing||['museums','galleries'].includes(k));
+  const items=links.filter(([k])=>Object.hasOwn(tones,k)&&(!closing||['museums','galleries'].includes(k)));
   group.innerHTML=[['','All'],...items].map(([key,name])=>'<button type="button" data-kind="'+key+'">'+esc(name)+'</button>').join('');
   group.dataset.mode=String(closing);
   group.classList.toggle('shortSet',closing);
@@ -1723,12 +1667,12 @@ let agendaSerial=0,explicitDay=false,displayDay='',refreshAt='';
 async function loadAgenda(){
  const serial=++agendaSerial;
  const data=D;
- await Promise.all([ensureGalleries(),ensureMuseums(),...calendars.map(key=>calendar(data,key))]);
+ await Promise.all([ensureGalleries(),ensureMuseums()]);
  if(serial!==agendaSerial||$('front').hidden||D!==data)return;
  const base=localDay(),now=localTime();
  displayDay=base;
  city=assemble(now);
- const missing=calendars.filter(k=>!Array.isArray(D[k])).map(k=>sections[k==='books'?'books-talks':k]);
+ const missing=[];
  if(!museums)missing.push('Museums');
  if(!galleryData)missing.push('Galleries');
  if(!D.rows.length)missing.push('Cinema');
@@ -2841,133 +2785,6 @@ function refreshGalleries(){
  if(!$('galleryGuide').hidden&&!document.hidden&&galleryData&&galleryTick!==localDay()+localTime())drawGalleries()}
 setInterval(refreshGalleries,60000);document.addEventListener('visibilitychange',refreshGalleries);
 
-const bookSites={"poetry": "www.poetryproject.org", "ph": "poetshouse.org", "an": "www.anthroposophynyc.org", "rh": "readingrhythms.co", "kgb": "kgbbar.com", "sym": "www.symphonyspace.org", "bw": "booksofwonder.com", "rizz": "www.rizzolibookstore.com", "corner": "cornerbookstorenyc.com", "al": "www.albertine.com", "mc": "mcnallyjackson.com", "green": "greenlightbookstore.com", "bc": "bookculture.com", "word": "wordbookstores.com", "fiction": "centerforfiction.org", "ud": "uniondocs.org"};
-const musicSites={"bow": "mercuryeastpresents.com", "ml": "mercuryeastpresents.com", "v": "villagevanguard.com", "mer": "www.kaufmanmusiccenter.org", "rou": "roulette.org", "amor": "amor-artis.squarespace.com"};
-const literatureFilters={bArea:['area','All areas'],bVenue:['venue','All venues'],bSubject:['subject','All subjects'],bPrice:['admission','All prices']};
-const stageSites={"nytw": "www.nytw.org", "irish": "irishrep.org", "joyce": "www.joyce.org", "danspace": "danspaceproject.org", "psny": "performancespacenewyork.org", "heartbeat": "www.heartbeatopera.org"};
-let stageMode=false,stageChecked=null,musicMode=false,bookFilters=literatureFilters;
-let bookDate='',bookRows=[],bookSerial=0,bookStatus='';
-async function openCalendar(music,stage){
- stageMode=stage;stageChecked=D.stageChecked;
- musicMode=music;
- bookFilters=music||stage?{bSubject:['genre','All genres'],bArea:literatureFilters.bArea,bVenue:literatureFilters.bVenue,bPrice:literatureFilters.bPrice}:literatureFilters;
- const root=$('bookGuide');
- root.classList.toggle('musicMode',music||stage);
- root.querySelector('h1 em').textContent=stage?'Performance':music?'Music':'Books & Talks';
- root.querySelector('nav').setAttribute('aria-label',stage?'Performance':music?'Music':'Books and talks');
- root.querySelector('.foot span').textContent=stage?'Selected stage performances':music?'Selected concerts and sets':'Selected readings, discussions and talks';
- $('bSubject').setAttribute('aria-label',music||stage?'Genre':'Subject');
- $('bookSearch').placeholder=stage?'Show, artist or venue':music?'Artist, composer, work or venue':'Author, title, venue or street';
- $('bookSearch').setAttribute('aria-label',stage?'Search performances':music?'Search music':'Search books and talks');
- const key=stage?'performance':music?'music':'books';
- const ticket=++bookSerial;
- bookRows=[];bookDate='';bookStatus='';$('bookSearch').value='';
- $('bookList').textContent='Loading events…';$('bookCount').textContent='';
- $('bookDays').innerHTML=dateStrip(bookDate,'bday',true);
- const source=D;const schedules=await Promise.all(editions.map(ed=>calendar(ed,key)));const rows=schedules[editions.indexOf(source)];
- if(ticket!==bookSerial||$('bookGuide').hidden||D!==source)return;
- if(stage)stageChecked=D.stageChecked;
- if(!Array.isArray(rows))bookStatus='Listings for '+week+' haven’t been published yet.';
- else bookRows=calendarRows(key,rows);
- const availableRows=schedules.flatMap((v,i)=>calendarRows(key,v||[],editions[i].days));
- const names=(key,rows=availableRows)=>[...new Set(rows.map(r=>r[key]))].sort((a,b)=>a.localeCompare(b));
- const options=items=>items.map(v=>'<option>'+esc(v)+'</option>').join('');
- const filter=(id,v,label=v)=>'<button data-id="'+id+'" data-choice="'+esc(v)+'">'+esc(label)+'</button>';
- const group=(id,name,items,open=false)=>'<details class="fold '+(open?'':'bookVenues')+'"'+(open?' open':'')+'><summary><span>'+esc(name)+'<small></small></span></summary>'+items+'</details>';
- let rail='';
- for(const [id,[key,all]] of Object.entries(bookFilters)){
-  const items=names(key);
-  let choices=filter(id,'',all)+items.map(v=>filter(id,v)).join('');
-  $(id).innerHTML='<option value="">'+all+'</option>'+options(items);
-  if(key==='area'){
-   rail+='<div class="kicker">Neighborhoods</div>'+filter(id,'',all);
-   $(id).innerHTML='<option value="">All areas</option>';
-   for(const b of boroughs){
-    const areas=names(key,availableRows.filter(r=>r.borough===b));
-    if(!areas.length)continue;
-    rail+=group(id,b,areas.map(v=>filter(id,v)).join(''),true);
-    $(id).innerHTML+='<optgroup label="'+esc(b)+'">'+options(areas)+'</optgroup>';
-   }
-  }else if(key==='venue')rail+=group(id,'Venues',choices);
-  else rail+='<div class="kicker">'+(key==='genre'?'Genre':key==='subject'?'Subject':'Admission')+'</div>'+choices;
- }
- if($('bookRail').dataset.section!==key||$('bookRail')._choices!==rail){
-  const sidebar=$('bookRail');
-  sidebar.innerHTML=rail;
-  sidebar.dataset.section=key;
-  sidebar._choices=rail;
-  sidebar.scrollTop=0;
-  if(key==='books')sidebar.querySelectorAll('details').forEach(group=>group.open=false);
- }
- $('bookDays').innerHTML=dateStrip(bookDate,'bday',true);
- drawBooks();
-}
-function bookItem(r){
- const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([r.venue,r.address,r.borough,'NY'].join(', '));
- return '<article class="exhibit"><div><h4 class="title">'+url(r.url,r.title)+'</h4><small>'+esc(r.venue)+' · '+url(map,r.address+' ↗')+'</small>'+
- '</div><div class="run"><time datetime="'+r.date+'T'+r.time+'">'+time(r.time).toLowerCase()+'</time><small>'+esc(r.admission)+'</small></div></article>';
-}
-function groupSets(items,stage=false){
- const grouped=new Map(),result=[];
- for(const r of items){
-  const k=JSON.stringify([r.date,r.venue,r.title,r.url,r.genre,r.lineup,r.program,r.admission,r.terms,r.credits]);
-  if((stage||r.kind==='Set')&&grouped.has(k)){grouped.get(k).sessions.push(r);continue}
-  const event={...r,sessions:[r]};
-  result.push(event);
-  if(stage||r.kind==='Set')grouped.set(k,event);
- }
- return result;
-}
-const performanceTicket=s=>/^https:\/\/(?:shop\.joyce\.org\/\d+\/\d+|www\.nytw\.org\/choose-seats\/\?event=[\w+%.-]+&instance_id=\d+|irishrep\.org\/whats-on\/book\?instanceId=\d+&entryId=\d+)$/.test(s.ticket||'')?s.ticket:s.url;
-const musicTicket=s=>/^https:\/\/(?:vv\.squadup\.com\/artists\/|www\.ticketmaster\.com\/)/.test(s.ticket||'')?s.ticket:s.url;
-function stageItem(r){
- const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([r.venue,r.address,r.borough,'NY'].join(', '));
- const curtain=s=>{
-  const dest=performanceTicket(s);
-  const notes=[s.access,s.availability?s.availability+(stageChecked?' as of '+short(stageChecked):' when checked'):''].filter(Boolean);
-  return '<span class="curtain"><a href="'+esc(dest)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc([s.title,long(s.date),time(s.time)].join(' · '))+'"><time datetime="'+s.date+'T'+s.time+'">'+time(s.time).toLowerCase()+'</time></a>'+notes.map(v=>'<small>'+esc(v)+'</small>').join('')+'</span>';
- };
- return '<article class="exhibit"><div><div class="kicker musicTag">'+esc([r.genre,r.program].filter(Boolean).join(' · '))+'</div><h4 class="title">'+url(r.url,r.title)+'</h4><small>'+esc(r.venue)+' · '+url(map,r.address+' ↗')+'</small>'+(r.credits?'<p class="bookInfo">'+esc(r.credits)+'</p>':'')+'</div><div class="run"><div class="setTimes">'+r.sessions.map(curtain).join('')+'</div><small>'+esc(r.admission)+'</small></div></article>';
-}
-
-function concertItem(r){
- const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([r.venue,r.address,r.borough,'NY'].join(', '));
- const show=s=>{
-  const link=musicTicket(s);
-  return '<a target="_blank" rel="noopener noreferrer" href="'+esc(link)+'" aria-label="'+esc([s.title,s.kind,time(s.time)].join(' · '))+'"><time datetime="'+s.date+'T'+s.time+'">'+time(s.time).toLowerCase()+'</time></a>';
- };
- const label=r.kind==='Doors'?'Doors':r.kind==='Set'?(r.sessions.length===1?'Set':'Sets'):'';
- const extra=r.doors?'<small>Doors '+time(r.doors).toLowerCase()+'</small>':'';
- const lineup=r.lineup?esc(r.lineup):'';
- const credits=lineup.length>155?'<details class="players"><summary>Lineup</summary><div>'+lineup+'</div></details>':lineup?'<p class="bookInfo">'+lineup+'</p>':'';
- const program=r.program?'<p class="bookInfo">'+r.program.split(' · ').map(esc).join('<br>')+'</p>':'';
- return '<article class="exhibit"><div><div class="kicker musicTag">'+esc(r.genre)+'</div><h4 class="title">'+url(r.url,r.title)+'</h4><small>'+esc(r.venue)+' · '+url(map,r.address+' ↗')+'</small>'+credits+program+(r.terms?'<small>'+esc(r.terms)+'</small>':'')+'</div><div class="run"><div class="setTimes">'+label+r.sessions.map(show).join('')+'</div>'+extra+'<small>'+esc(r.admission)+'</small></div></article>';
-}
-
-function drawBooks(){
- reflectFilters($('bookGuide'));
- const words=norm($('bookSearch').value).trim().split(/\s+/);
- const items=bookRows.filter(r=>(!bookDate||bookDate===r.date)&&Object.entries(bookFilters).every(([id,[key]])=>!$(id).value||r[key]===$(id).value)&&words.every(w=>norm([r.title,r.venue,r.area,r.address,r.borough,r.subject,r.genre,r.program,r.lineup,r.credits,r.access,r.availability].join(' ')).includes(w)));
- for(const button of $('bookDays').querySelectorAll('[data-bday]'))button.setAttribute('aria-pressed',bookDate===button.dataset.bday);
- for(const button of $('bookRail').querySelectorAll('button'))button.setAttribute('aria-pressed',$(button.dataset.id).value===button.dataset.choice);
- for(const el of $('bookRail').querySelectorAll('details'))el.querySelector('small').textContent=el.querySelector('[aria-pressed=true]')?.dataset.choice||'';
- $('bookHeading').textContent=bookDate?long(bookDate):week;
- const display=musicMode||stageMode?groupSets(items,stageMode):items;
- $('bookCount').textContent=stageMode?items.length+' '+(items.length===1?'performance':'performances'):display.length+' '+(display.length===1?'event':'events');
- const html=days.map(d=>{
-  const list=display.filter(r=>r.date===d);
-  if(!list.length)return '';
-  const label=bookDate?'':('<div class="vhead"><h3>'+long(d)+'</h3></div>');
-  return '<section class="group">'+label+list.map(stageMode?stageItem:musicMode?concertItem:bookItem).join('')+'</section>';
- }).join('');
- $('bookList').innerHTML=html||'<div class="plain">'+(bookStatus||(!bookRows.some(r=>!bookDate||r.date===bookDate)?'No events listed for '+(bookDate?long(bookDate):week)+'.': 'No events match these filters. <button id="bookClear">Show all events</button>'))+'</div>';
-}
-$('bookDays').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled&&'bday' in b.dataset){bookDate=b.dataset.bday;if(bookDate){homeDay=bookDate;explicitDay=true}drawBooks()}};
-$('bookRail').onclick=e=>{const b=e.target.closest('button');if(b){const input=$(b.dataset.id);input.value=input.value===b.dataset.choice?'':b.dataset.choice;drawBooks()}};
-$('bookSearch').oninput=drawBooks;
-for(const id of Object.keys(bookFilters))$(id).onchange=drawBooks;
-$('bookReset').onclick=()=>{for(const id of Object.keys(bookFilters))$(id).value='';$('bookSearch').value='';drawBooks()};
-$('bookList').onclick=e=>{if(e.target.id==='bookClear'){bookDate='';$('bookReset').click()}};
 
 function updateRange(){
  const k=location.hash;
@@ -3118,7 +2935,7 @@ const venuePoints={
 for(const loc of Object.values(galleryDesk)){
  for(const [addr,branch] of Object.entries(loc.branches))venuePoints[branch.borough+'|'+addr]=branch.point;
 }
-const tones={cinema:'#ad3b32',museums:'#255983',galleries:'#147466',music:'#735584',performance:'#bc5525','books-talks':'#88620e'};
+const tones={cinema:'#ad3b32',museums:'#255983',galleries:'#147466'};
 const mapSections=Object.keys(tones),mapKinds=new Set();
 const dot=k=>'<i aria-hidden="true" class="mapDot" style="--tone:'+tones[k]+'"></i>';
 const mapDate=$('mapDate'),mapTime=$('mapTime'),mapArea=$('mapArea'),mapSearch=$('mapSearch'),mapResults=$('mapResults');
@@ -3139,7 +2956,7 @@ function mapLibrary(){
  css.rel='stylesheet';css.href='./leaflet.css';js.src='./leaflet.js';
  return library=Promise.all([load(css),load(js)]);
 }
-const allCalendars=()=>Promise.all([ensureGalleries(),ensureMuseums(),...editions.flatMap(ed=>calendars.map(k=>calendar(ed,k)))]);
+const allCalendars=()=>Promise.all([ensureGalleries(),ensureMuseums()]);
 const searchText=x=>norm([x.title,x.venue.name,x.venue.alias,x.venue.address,x.venue.area,x.venue.borough,x.label,x.r?.director,x.r?.program,x.r?.lineup,x.r?.credits,sections[x.section]].join(' '));
 async function searchAll(){
  siteQuery.oninput=null;
@@ -3156,7 +2973,7 @@ async function searchAll(){
   }
  }
  const rows=Array.from(groups.values()),range=short(today)+' – '+short(mapDays.at(-1));
- const missing=(!galleryData||!museums||editions.some(ed=>!ed.built||calendars.some(k=>!ed[k])))?' · Some listings unavailable':'';
+ const missing=(!galleryData||!museums||editions.some(ed=>!ed.built))?' · Some listings unavailable':'';
  siteQuery.oninput=()=>{
   const q=norm(siteQuery.value.trim()),words=q.split(/\s+/);
   const results=q?rows.filter(row=>words.every(w=>row.hay.includes(w))):[];
@@ -3262,7 +3079,7 @@ function drawMap(refit=true){
  const query=norm(mapSearch.value.trim()).split(/\s+/),byVenue=new Map();
  const {timed,art}=assemble(now,ed);
  mapMinute=now;
- const missing=[!ed.built&&'Cinema',!museums&&'Museums',!galleryData&&'Galleries',...calendars.map(k=>!ed[k]&&sections[k==='books'?'books-talks':k])].filter(Boolean);
+ const missing=[!ed.built&&'Cinema',!museums&&'Museums',!galleryData&&'Galleries'].filter(Boolean);
  mapWarning=missing.length?'Listings unavailable for '+missing.join(', ')+'.':'';
  mapNotice();
  for(const b of $('mapKinds').children)b.setAttribute('aria-pressed',String(b.dataset.layer?mapKinds.has(b.dataset.layer):!mapKinds.size));
@@ -3579,8 +3396,9 @@ function route(){
   oldArea=location.hash==='#areas'?'':location.hash.split('/').pop();
   history.replaceState(null,'','#map');
  }
+ if(['#music','#performance','#books-talks','#books'].includes(location.hash))history.replaceState(null,'','#home');
  if(location.hash!=='#map'&&(walking||nearPending))stopWalk();
- const k=location.hash.slice(1),isCinema=k==='cinema'||k==='search',isMuseum=k==='museums',isGuide=guideKeys.includes(k),isGallery=k==="galleries",isMusic=k==="music",isStage=k==="performance",isBooks=k==="books-talks"||isMusic||isStage,soon=!isBooks&&!isGallery&&!isGuide&&!isMuseum&&!isCinema&&Object.hasOwn(sections,k);
+ const k=location.hash.slice(1),isCinema=k==='cinema'||k==='search',isMuseum=k==='museums',isGuide=guideKeys.includes(k),isGallery=k==="galleries",soon=!isGallery&&!isGuide&&!isMuseum&&!isCinema&&Object.hasOwn(sections,k);
  document.querySelectorAll('#sections a').forEach(a=>{if(a.hash==='#'+(isCinema?'cinema':k))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  for(const root of sectionPages){
   root.querySelector('aside').scrollTop=0;
@@ -3589,9 +3407,8 @@ function route(){
   root.querySelector('input').value='';
   reflectFilters(root);
  }
- $('bookGuide').hidden=!isBooks;
  $('galleryGuide').hidden=!isGallery;
- const isMap=k==='map',isAbout=k==='about',isHome=!isMap&&!isAbout&&!isBooks&&!isGallery&&!isMuseum&&!isCinema&&!isGuide&&!soon&&!areaView();
+ const isMap=k==='map',isAbout=k==='about',isHome=!isMap&&!isAbout&&!isGallery&&!isMuseum&&!isCinema&&!isGuide&&!soon&&!areaView();
  if(ahead&&(isHome||isAbout||((isGuide||closingView())&&!editions[1].reviewed))){selectWeek(0);homeDay=today;explicitDay=false;areaRoute=''}
  $('about').hidden=!isAbout;
  $('mapPage').hidden=!isMap;
@@ -3605,12 +3422,11 @@ function route(){
  $('special').hidden=!isGuide;
  $('museumGuide').hidden=!isMuseum;
  updateRange();
- $('find').setAttribute('aria-label',isMap?'Search map':isHome||isAbout?'Search all listings':areaView()?'Search calendar':isStage?'Search performances':isMusic?'Search music':isBooks?'Search books and talks':isGallery?'Search galleries':isGuide?'Search '+sections[k]:isMuseum?'Search exhibitions':'Search cinema listings');
+ $('find').setAttribute('aria-label',isMap?'Search map':isHome||isAbout?'Search all listings':areaView()?'Search calendar':isGallery?'Search galleries':isGuide?'Search '+sections[k]:isMuseum?'Search exhibitions':'Search cinema listings');
  $('cinema').hidden=!isCinema;$('soon').hidden=!soon;
- document.title='Side Streets · '+(isBooks?sections[k]:isGallery?'Galleries':isCinema?'Cinema':isMuseum?'Museums':(soon||isGuide)?sections[k]:'New York');
+ document.title='Side Streets · '+(isGallery?'Galleries':isCinema?'Cinema':isMuseum?'Museums':(soon||isGuide)?sections[k]:'New York');
  if(isAbout)document.title='Side Streets · About';
  else if(isMap)openMap();
- else if(isBooks)openCalendar(isMusic,isStage);
  else if(isGallery)openGalleries();
  else if(isGuide)openGuide(k);
  else if(isMuseum)openMuseums();
