@@ -116,6 +116,20 @@
         "url": "https://mcnallyjackson.com/event/2027-01-04/shorter-slavic-novels-book-club-arya"
       },
       {
+        "source": "kgb",
+        "date": "2027-01-04",
+        "time": "19:00",
+        "title": "Easy Paradise Open Mic @ Private Curtain",
+        "venue": "Red Room",
+        "address": "85 East 4th Street",
+        "area": "East Village",
+        "borough": "Manhattan",
+        "subject": "Open mic",
+        "admission": "Check admission",
+        "url": "https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-39/",
+        "note": "An open stage for poets, writers, musicians and comedians."
+      },
+      {
         "source": "rh",
         "date": "2027-01-04",
         "time": "19:00",
@@ -181,6 +195,19 @@
         "url": "https://mcnallyjackson.com/event/2027-01-05/literary-black-book-club-genay"
       },
       {
+        "source": "mc",
+        "date": "2027-01-05",
+        "time": "19:00",
+        "title": "New York Reads... with Sarah & Kate",
+        "venue": "McNally Jackson Seaport",
+        "address": "4 Fulton Street",
+        "area": "Seaport",
+        "borough": "Manhattan",
+        "subject": "Book clubs",
+        "admission": "Ticketed",
+        "url": "https://mcnallyjackson.com/event/2027-01-05/new-york-reads-sarah-kate"
+      },
+      {
         "source": "green",
         "date": "2027-01-06",
         "time": "18:00",
@@ -218,6 +245,19 @@
         "subject": "Book clubs",
         "admission": "Ticketed",
         "url": "https://mcnallyjackson.com/event/2027-01-07/2666-6-months-session-iv"
+      },
+      {
+        "source": "ud",
+        "date": "2027-01-07",
+        "time": "19:30",
+        "title": "Jesus, General Contractor with James N. Kienitz Wilkins and Chloe Lizotte",
+        "venue": "UnionDocs",
+        "address": "352 Onderdonk Avenue",
+        "area": "Ridgewood",
+        "borough": "Queens",
+        "subject": "Literature",
+        "admission": "Ticketed",
+        "url": "https://uniondocs.org/event/jesus-general-contractor-2027-01-07/"
       },
       {
         "source": "bc",
