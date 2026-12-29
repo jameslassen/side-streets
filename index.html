@@ -722,13 +722,13 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 .mapTitle h1{font:italic 2.45rem/1 var(--serif);letter-spacing:-.05em}
 #mapReset,.mapBack{font-size:.91rem;text-decoration:underline;text-underline-offset:4px;color:var(--red)}
 #mapReset{margin-left:auto}
-#mapKinds{display:flex;flex-wrap:wrap;gap:6px}
-#mapKinds button{display:flex;gap:7px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:24px;padding:7px 13px;min-height:36px;font-size:.9rem}
-#mapKinds button:hover{border-color:var(--ink)}
-#mapKinds button[aria-pressed=true]{background:var(--tone,var(--ink));border-color:transparent;color:white}
+#mapKinds,#mapArea{display:flex;flex-wrap:wrap;gap:6px}
+#mapKinds button,#mapArea button{display:flex;gap:7px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:24px;padding:7px 13px;min-height:36px;font-size:.9rem}
+#mapKinds button:hover,#mapArea button:hover{border-color:var(--ink)}
+#mapKinds button[aria-pressed=true],#mapArea button[aria-pressed=true]{background:var(--tone,var(--ink));border-color:transparent;color:white}
 .mapDot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--tone);flex-shrink:0}
 #mapKinds [aria-pressed=true] .mapDot{background:white}
-.mapFilters{display:grid;grid-template-columns:1fr .78fr 1fr 1.2fr;gap:8px;margin:12px 0}
+.mapFilters{display:grid;grid-template-columns:1fr .85fr 1.4fr;gap:8px;margin:12px 0}
 .mapFilters>*{border:1px solid var(--line);background:#fffefa;min-width:0;width:100%;font-size:.94rem;padding:9px 10px;height:42px;border-radius:3px}
 .mapLayout{display:grid;grid-template-columns:1fr minmax(295px,33%);height:clamp(465px,66vh,740px);border-block:1px solid var(--ink)}
 #mapStage{position:relative;isolation:isolate;background:#e3e6e0;min-width:0}
@@ -830,9 +830,21 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 #useCenter,#walkClear{color:var(--red);text-decoration:underline;text-underline-offset:3px}
 #useCenter{display:inline-block;margin:0 0 11px 10px}
 #mapKinds{gap:6px 7px}
+#mapArea{gap:6px 7px;margin-top:9px}
+#mapArea button{white-space:nowrap}
+@media(max-width:1040px){#mapArea button{font-size:.84rem;padding:6px 10px}}
+@media(max-width:860px){
+ #mapArea{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ #mapArea button:nth-child(n+7){grid-column:span 2}
+}
+@media(max-width:640px){
+ #mapArea{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #mapArea button:nth-child(n+7){grid-column:auto}
+ #mapArea button{font-size:clamp(.77rem,3.5vw,.87rem);padding:6px 0}
+}
 #mapKinds button{padding:7px 13px;background:transparent}
 #mapKinds button[aria-pressed=true]{background:var(--tone,var(--ink))}
-.mapFilters{margin:11px 0 14px;grid-template-columns:1.05fr 1fr 1.05fr 1.3fr;gap:8px}
+.mapFilters{margin:11px 0 14px;grid-template-columns:1fr .85fr 1.4fr;gap:8px}
 .mapFilters>*{border-radius:5px;background-color:#ffffff66;height:40px}
 .mapLayout{grid-template-columns:minmax(0,1fr) minmax(320px,35%);height:clamp(450px,65svh,780px);border-block:1px solid #8c8b80}
 #mapBar{padding:13px 15px;background:#f3f2e9}
@@ -878,7 +890,8 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 .mapSlots a{display:inline-block;padding-block:2px}
 @media(max-width:740px){
  .mapLayout{height:auto}
- .mapFilters{grid-template-columns:1fr 1fr;gap:6px}
+ .mapFilters{grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}
+ #mapSearch{grid-column:1/-1}
  .mapFilters>*{font-size:16px}
  #mapKinds button{padding:7px 10px;font-size:.84rem}
  #mapKinds{gap:6px}
@@ -989,14 +1002,10 @@ body:has(#siteLookup[open]){overflow:hidden}
   <span id="walkNotice" role="status" hidden></span>
   <button id="useCenter" hidden>Use map center</button>
  <div id="mapKinds" role="group" aria-label="Sections on the map"></div>
+ <div id="mapArea" role="group" aria-label="Areas on the map"></div>
  <div class="mapFilters">
   <select id="mapDate" aria-label="Day or week"></select>
   <select id="mapTime" aria-label="Time of day"><option value="">Any time</option><option value="00:00/12:00">Before noon</option><option value="12:00/17:00">Noon – 5 pm</option><option value="17:00/21:00">5 – 9 pm</option><option value="21:00/24:00">9 pm or later</option></select>
-  <select id="mapArea" aria-label="Area">
-   <option value="">All areas</option><option>Manhattan</option>
-   <option>Downtown</option><option>Midtown</option><option>Uptown</option>
-   <option>Brooklyn</option><option>Queens</option><option>The Bronx</option><option>Staten Island</option>
-  </select>
   <input id="mapSearch" type="search" aria-label="Search venues and listings" placeholder="Venue or title">
  </div>
  <div id="mapNote" role="status" hidden></div>
@@ -3046,6 +3055,7 @@ for(const loc of Object.values(galleryDesk)){
 const tones={cinema:'#ad3b32',museums:'#255983',galleries:'#147466'};
 const mapSections=Object.keys(tones),mapKinds=new Set();
 const dot=k=>'<i aria-hidden="true" class="mapDot" style="--tone:'+tones[k]+'"></i>';
+let selectedMapArea='';
 const mapDate=$('mapDate'),mapTime=$('mapTime'),mapArea=$('mapArea'),mapSearch=$('mapSearch'),mapResults=$('mapResults');
 let atlas,markers,library,paperMap,places=[],selection=null,mapReady=false,mapMinute='',mapWarning='',tileWarning='';
 const mapDays=editions.flatMap(e=>e.days).filter(d=>d>=today);
@@ -3109,12 +3119,13 @@ async function openMap(){
     ed.days.filter(d=>d>=today).map(d=>'<option value="'+d+'">'+dayLabel(d)+'</option>').join('')+'</optgroup>';
   }).join('');
   mapDate.value=explicitDay&&mapDays.includes(homeDay)?homeDay:today;
+  mapArea.innerHTML=['',...boroughs,...districts].map(a=>'<button type="button" data-area="'+esc(a)+'">'+esc(a||'All areas')+'</button>').join('');
   $('mapKinds').innerHTML=['',...mapSections].map(k=>'<button data-layer="'+k+'"'+(k?' style="--tone:'+tones[k]+'"':'')+'>'+(k?dot(k)+esc(sections[k]):'All')+'</button>').join('');
  }
  if(oldArea!==null){
   const sample=editions.flatMap(ed=>{const {timed,art}=assemble('',ed);return [...timed,...art].map(x=>x.venue)});
   const value=areas.concat('Manhattan').find(a=>slug(a)===oldArea)||areaName(sample.find(v=>slug(v.area||'')===oldArea)||{});
-  mapArea.value=value||'';oldArea=null;
+  selectedMapArea=value||'';oldArea=null;
  }
  mapReady=true;
  drawMap();
@@ -3186,13 +3197,14 @@ function drawMap(refit=true){
  if(!mapReady||$('mapPage').hidden)return;
  const now=localTime(),date=mapDate.value,ed=editions.find((e,i)=>date==='w'+i||e.days.includes(date));
  const dates=ed.days.filter(d=>d>=today&&(d===date||date.startsWith('w')));
- const [from,to]=mapTime.value.split('/'),area=mapArea.value;
+ const [from,to]=mapTime.value.split('/'),area=selectedMapArea;
  const search=searchFor(mapSearch.value),byVenue=new Map();
  const {timed,art}=assemble(now,ed);
  mapMinute=now;
  const missing=[!ed.built&&'Cinema',!museums&&'Museums',!galleryData&&'Galleries'].filter(Boolean);
  mapWarning=missing.length?'Listings unavailable for '+missing.join(', ')+'.':'';
  mapNotice();
+ for(const b of mapArea.children)b.setAttribute('aria-pressed',String(b.dataset.area===area));
  for(const b of $('mapKinds').children)b.setAttribute('aria-pressed',String(b.dataset.layer?mapKinds.has(b.dataset.layer):!mapKinds.size));
  $('mapClosed').disabled=!!from;
  $('mapClosed').parentElement.hidden=!!from||mapKinds.size>0&&!['museums','galleries'].some(k=>mapKinds.has(k));
@@ -3342,12 +3354,18 @@ $('mapKinds').onclick=e=>{
  if(mapKinds.size===mapSections.length)mapKinds.clear();
  mapResults.scrollTop=0;drawMap();
 };
-for(const el of [mapDate,mapArea,mapTime,$('mapClosed')])el.onchange=()=>{if(el===mapArea)stopWalk();mapResults.scrollTop=0;drawMap()};
+mapArea.onclick=e=>{
+ const b=e.target.closest('button[data-area]');if(!b)return;
+ stopWalk();
+ selectedMapArea=selectedMapArea===b.dataset.area?'':b.dataset.area;
+ mapResults.scrollTop=0;drawMap();
+};
+for(const el of [mapDate,mapTime,$('mapClosed')])el.onchange=()=>{mapResults.scrollTop=0;drawMap()};
 let mapTyping;
 mapSearch.oninput=()=>{clearTimeout(mapTyping);mapTyping=setTimeout(()=>{mapResults.scrollTop=0;drawMap()},240)};
 $('mapFit').onclick=()=>{selection=null;mapList();fitMap()};
 $('mapReset').onclick=()=>{
- stopWalk();radius.value='15';mapDate.value=today;mapTime.value=mapArea.value=mapSearch.value='';mapKinds.clear();$('mapClosed').checked=false;mapResults.scrollTop=0;drawMap();
+ stopWalk();radius.value='15';mapDate.value=today;mapTime.value=selectedMapArea=mapSearch.value='';mapKinds.clear();$('mapClosed').checked=false;mapResults.scrollTop=0;drawMap();
 };
 function refreshMap(){
  if(mapReady&&!document.hidden&&!$('mapPage').hidden&&localTime()!==mapMinute)drawMap(false);
@@ -3478,7 +3496,7 @@ async function startWalk(manual=false){
   nearPending=false;
   const route=graph(point);
   if(!route){nearUI('No walking coverage here. Try centering the map closer to a venue.');return}
-  walking={point,route,manual};mapArea.value='';mapSearch.value='';
+  walking={point,route,manual};selectedMapArea='';mapSearch.value='';
   nearUI((manual?'From map center · ':'')+'Estimated at 3 mph. Crossings, closures and stairs can add time.');
   drawMap();
  }catch{
