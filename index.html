@@ -839,9 +839,14 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 #mapBar label{cursor:pointer}
 #mapPanel{background:#fffef84d}
 #mapResults{overscroll-behavior:contain}
-/* Apply to individual street tiles only. Keep all markers, routes and controls in color. */
-#cityMap .leaflet-tile{filter:saturate(.68) contrast(.93) brightness(1.04)}
-@supports(filter:url(#streetInk)){#cityMap .leaflet-tile{filter:url(#streetInk)}}
+#cityMap{background:#ede8dc}
+#cityMap .paperLabels{pointer-events:none;position:absolute}
+#cityMap .leaflet-control-attribution{background:#fbf8f0eb;color:#544e43;line-height:1.4;font-size:10px;max-width:100%;white-space:normal}
+#cityMap .leaflet-control-attribution a{color:#335970}
+#cityMap .leaflet-bottom.leaflet-right{max-width:100%}
+#galleryRail .gDistrict{margin:5px 0 7px}
+#galleryRail .gDistrict button:first-child{font-family:var(--serif);font-size:1.04rem;letter-spacing:-.01em}
+#galleryRail .gDistrict button:not(:first-child){padding-left:29px}
 #cityMap .leaflet-control-zoom{border:0;box-shadow:0 1px 5px #16242638}
 #cityMap .leaflet-control-zoom a,#mapFit{background:var(--paper);color:var(--ink)}
 #mapFit{font-size:.83rem;padding:8px 13px}
@@ -931,12 +936,6 @@ body:has(#siteLookup[open]){overflow:hidden}
 </head><body class="onCover">
 <div class="wrap"><noscript>Enable JavaScript to see the current listings.</noscript>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 -1.3 0 1.12 0"/></filter></defs></svg>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
-<!-- Encode luminance and positive green/blue differences from red. Warm roads get paper tones. -->
-<filter id="streetInk" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
- <feColorMatrix values=".36 .48 .16 0 0  -1 1 0 0 0  -1 0 1 0 0  0 0 0 1 0"/>
- <feColorMatrix values=".90 -1.17 -.58 0 .095  .90 -.04 -.16 0 .089  .88 -1.13 1.32 0 .078  0 0 0 1 0"/>
-</filter></defs></svg>
 <header class="mast">
 <a href="#map" id="mapLink" aria-label="Map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span>Map</span></a>
 <a href="#home" aria-label="Side Streets home" id="mastlink" class="brand"><span class="sky" role="img" aria-label="Side Streets"></span><span>An independent guide to New York</span></a>
@@ -1014,7 +1013,7 @@ body:has(#siteLookup[open]){overflow:hidden}
 <button type="button" class="refine" aria-expanded="false" aria-controls="galleryGuideChoices">Filters</button>
 <div class="tools choicesRow" id="galleryGuideChoices">
 
-<select id="gArea" aria-label="Borough or neighborhood"></select><select id="gName" aria-label="Gallery"></select><button id="galleryReset">Reset</button>
+<select id="gArea" aria-label="Borough, district or neighborhood"></select><select id="gName" aria-label="Gallery"></select><button id="galleryReset">Reset</button>
 </div>
 </nav>
 <label class="search quickSearch" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input id="gallerySearch" type="search" placeholder="Artist, exhibition, gallery or street" aria-label="Search gallery listings"></label>
@@ -2624,7 +2623,9 @@ setInterval(refreshGuide,60000);
 let galleryData, galleryRequest, galleryMode='current', galleryTick='';
 const gallerySources={"Gagosian": "gagosian.com/exhibitions/", "Pace": "www.pacegallery.com/exhibitions/", "Matthew Marks": "matthewmarks.com/exhibitions/", "Paula Cooper": "www.paulacoopergallery.com/exhibitions/", "Gladstone Gallery": "gladstonegallery.com/exhibit/", "Marian Goodman": "www.mariangoodman.com/exhibitions/", "David Zwirner": "www.davidzwirner.com/exhibitions/", "Hauser & Wirth": "www.hauserwirth.com/hauser-wirth-exhibitions/", "Andrew Kreps Gallery": "www.andrewkreps.com/exhibitions/", "Petzel": "www.petzel.com/exhibitions/", "P·P·O·W": "www.ppowgallery.com/exhibitions/", "Derek Eller Gallery": "www.derekeller.com/exhibitions/", "Yancey Richardson": "www.yanceyrichardson.com/exhibitions/", "Sean Kelly": "www.skny.com/exhibitions/", "Luhring Augustine": "www.luhringaugustine.com/exhibitions/", "Ortuzar": "www.ortuzar.com/exhibitions/", "Miles McEnery Gallery": "www.milesmcenery.com/exhibitions/", "Norr Cohan": "www.norrcohan.com/gallery-exhibitions/", "Bortolami": "www.bortolamigallery.com/exhibitions/", "Ellie Rines Gallery": "56henry.nyc/exhibitions/", "Tanya Bonakdar Gallery": "www.tanyabonakdargallery.com/exhibitions/", "Alexander Gray Associates": "www.alexandergray.com/exhibitions/", "Howard Greenberg Gallery": "www.howardgreenberg.com/exhibitions/", "Karma": "karmakarma.org/exhibitions/", "303 Gallery": "www.303gallery.com/", "47 Canal": "47canal.us/", "AG Gallery": "aggallerybrooklyn.com/", "Alexander Berggruen": "alexanderberggruen.com/", "Almine Rech": "www.alminerech.com/", "Anton Kern Gallery": "www.antonkerngallery.com/", "Baci Studio": "artindumbo.com/", "Bruce Silverstein Gallery": "brucesilverstein.com/", "Bushwick Gallery": "bushwickgallery.com/", "CANADA": "canadanewyork.com/", "Canton Projects": "artindumbo.com/", "Casey Kaplan": "caseykaplangallery.com/", "Claire Oliver Gallery": "www.claireoliver.com/", "Cuban Art Space": "artindumbo.com/", "DC Moore Gallery": "dcmooregallery.com/", "David Kordansky Gallery": "davidkordanskygallery.com/", "GRIMM": "grimmgallery.com/", "Galerie Lelong & Co.": "galerielelong.com/", "Greene Naftali": "greenenaftaligallery.com/", "Hollis Taggart": "www.hollistaggart.com/", "Jack Shainman Gallery": "jackshainman.com/", "Jeffrey Deitch": "www.deitch.com/", "Lehmann Maupin": "www.lehmannmaupin.com/", "Lisson Gallery": "www.lissongallery.com/", "Loop of the Loom": "artindumbo.com/", "Main Window": "www.mainwindowdumbo.com/", "Mazlish | Wright Contemporary": "artindumbo.com/", "Mendes Wood DM": "mendeswooddm.com/", "Nathalie Karg Gallery": "nathaliekarg.com/", "Nicelle Beauchene Gallery": "nicellebeauchene.com/", "Perrotin": "www.perrotin.com/", "Photodom NYC": "photodom.nyc/", "Pioneer Works": "pioneerworks.org/", "SITUATIONS": "www.situations.us/", "Smack Mellon": "www.smackmellon.org/", "The FLAG Art Foundation": "www.flagartfoundation.org/", "The Hole": "thehole.com/", "Tiger Strikes Asteroid New York": "www.tigerstrikesasteroid.com/", "UrbanGlass": "urbanglass.org/", "White Cube": "www.whitecube.com/", "kurimanzutto": "www.kurimanzutto.com/"};
 const galleryBorough=r=>r.borough||'Manhattan';
-const galleryFilters=[['gArea','neighborhood','Neighborhoods','All areas'],['gName','gallery','Galleries','All galleries']];
+const galleryDistrict=area=>areaName({borough:'Manhattan',area});
+const matchesGalleryArea=(r,value)=>!value||r.neighborhood===value||galleryBorough(r)===value||
+ (galleryBorough(r)==='Manhattan'&&galleryDistrict(r.neighborhood)===value);
 const galleryMap=r=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.address+', '+(galleryBorough(r)==='Brooklyn'?'Brooklyn':'New York')+', NY');
 const galleryTitle=r=>({'WADE GUYTON Sculpture':'Wade Guyton: Sculpture','101 DRAWINGS':'101 Drawings','JASPER JOHNS Recent Drawings':'Jasper Johns: Recent Drawings'}[r.title]||r.title);
 function gallerySeason(r,d){
@@ -2647,15 +2648,37 @@ function galleryOptions(){
  const distinct=values=>[...new Set(values)].sort((a,b)=>a.localeCompare(b));
  const groups=boroughs.map(b=>[b,distinct(rows.filter(r=>galleryBorough(r)===b).map(r=>r.neighborhood))]).filter(([,areas])=>areas.length);
  const names=distinct(rows.map(r=>r.gallery));
- const options=items=>items.map(x=>'<option>'+esc(x)+'</option>').join('');
  const before=[$('gArea').value,$('gName').value];
- $('gArea').innerHTML='<option value="">All areas</option>'+groups.map(([b,items])=>'<optgroup label="'+esc(b)+'"><option value="'+esc(b)+'">All '+esc(b)+'</option>'+options(items)+'</optgroup>').join('');
- $('gName').innerHTML='<option value="">All galleries</option>'+options(names);
- if(rows.some(r=>r.neighborhood===before[0]||galleryBorough(r)===before[0]))$('gArea').value=before[0];
+ const option=(value,label=value)=>'<option value="'+esc(value)+'">'+esc(label)+'</option>';
+ const button=(id,value,label=value)=>'<button data-select="'+id+'" data-filter="'+esc(value)+'">'+esc(label)+'</button>';
+ const section=(label,id,count,body)=>'<details '+(id==='gArea'?'open ':'')+'class="fold '+(id==='gName'?'gByName':'gByArea')+'"><summary><span class="gLabel">'+esc(label)+'<small></small></span><span class="num" aria-hidden="true">'+count+'</span></summary>'+body+'</details>';
+ let menu=option('','All areas'),rail='<div class="kicker">Neighborhoods</div>'+button('gArea','','All areas');
+ for(const [borough,items] of groups){
+  let body=button('gArea',borough,'All '+borough);
+  menu+='<optgroup label="'+esc(borough)+'">'+option(borough,'All '+borough);
+  const zones=borough==='Manhattan'?districts:[''];
+  for(const zone of zones){
+   const local=zone?items.filter(n=>galleryDistrict(n)===zone):items;
+   if(!local.length)continue;
+   if(zone){
+    body+='<div class="gDistrict">'+button('gArea',zone,'All '+zone);
+    menu+=option(zone,'All '+zone);
+   }
+   for(const name of local){
+    body+=button('gArea',name);
+    menu+=option(name,(zone?' ':'')+name);
+   }
+   if(zone)body+='</div>';
+  }
+  rail+=section(borough,'gArea',items.length,body);
+  menu+='</optgroup>';
+ }
+ $('gArea').innerHTML=menu;
+ $('gName').innerHTML=option('','All galleries')+names.map(n=>option(n)).join('');
+ if(rows.some(r=>matchesGalleryArea(r,before[0])))$('gArea').value=before[0];
  if(names.includes(before[1]))$('gName').value=before[1];
- const option=(id,value,label=value)=>'<button data-select="'+id+'" data-filter="'+esc(value)+'">'+esc(label)+'</button>';
- const section=(label,id,items,first='')=>'<details '+(id==='gArea'?'open ':'')+'class="fold '+(id==='gName'?'gByName':'gByArea')+'"><summary><span class="gLabel">'+esc(label)+'<small></small></span><span class="num" aria-hidden="true">'+items.length+'</span></summary>'+first+items.map(x=>option(id,x)).join('')+'</details>';
- if(!$('galleryRail').children.length)$('galleryRail').innerHTML='<div class="kicker">Neighborhoods</div>'+option('gArea','','All areas')+groups.map(([b,items])=>section(b,'gArea',items,option('gArea',b,'All '+b))).join('')+section('Galleries','gName',names,option('gName','','All galleries'));
+ if(!$('galleryRail').children.length)$('galleryRail').innerHTML=rail+section('Galleries','gName',names.length,
+    button('gName','','All galleries')+names.map(n=>button('gName',n)).join(''));
 }
 function reception(r,d){
  const m=r.reception?.match(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d)–(\d\d:\d\d) America\/New_York$/);
@@ -2721,8 +2744,9 @@ function drawGalleries(){
  if(!galleryData)return;
  const d=periodStart(),soon=ahead?days[6]:plusDays(d,6),mode=galleryMode,words=norm($('gallerySearch').value.trim()).split(/\s+/);
  galleryTick=localDay()+localTime();
+ const area=$('gArea').value,name=$('gName').value;
  const filtered=galleryData.shows.filter(r=>{
-  if(!gallerySeason(r,d)||galleryFilters.some(([id,f])=>$(id).value&&r[f]!==$(id).value&&(id!=='gArea'||galleryBorough(r)!==$(id).value)))return false;
+  if(!gallerySeason(r,d)||!matchesGalleryArea(r,area)||(name&&r.gallery!==name))return false;
   const hay=norm([galleryTitle(r),r.address,r.gallery,r.neighborhood,galleryBorough(r)].join(' '));
   return words.every(w=>hay.includes(w));
  });
@@ -2939,7 +2963,7 @@ const tones={cinema:'#ad3b32',museums:'#255983',galleries:'#147466'};
 const mapSections=Object.keys(tones),mapKinds=new Set();
 const dot=k=>'<i aria-hidden="true" class="mapDot" style="--tone:'+tones[k]+'"></i>';
 const mapDate=$('mapDate'),mapTime=$('mapTime'),mapArea=$('mapArea'),mapSearch=$('mapSearch'),mapResults=$('mapResults');
-let atlas,markers,library,places=[],selection=null,mapReady=false,mapMinute='',mapWarning='',tileWarning='';
+let atlas,markers,library,paperMap,places=[],selection=null,mapReady=false,mapMinute='',mapWarning='',tileWarning='';
 const mapDays=editions.flatMap(e=>e.days).filter(d=>d>=today);
 const dayLabel=d=>(d===today?'Today':d===plusDays(today,1)?'Tomorrow':weekday(d))+' · '+short(d);
 function mapNotice(){
@@ -2954,7 +2978,11 @@ function mapLibrary(){
  });
  const css=document.createElement('link'),js=document.createElement('script');
  css.rel='stylesheet';css.href='./leaflet.css';js.src='./leaflet.js';
- return library=Promise.all([load(css),load(js)]);
+ // Keep markers and the venue list operational if the basemap cannot load.
+ const extra=['map-vector.js','sunday-map.js'].map(src=>{
+  const el=document.createElement('script');el.src='./'+src;return load(el);
+ });
+ return library=Promise.all([load(css),load(js),Promise.all(extra).catch(()=>null)]);
 }
 const allCalendars=()=>Promise.all([ensureGalleries(),ensureMuseums()]);
 const searchText=x=>norm([x.title,x.venue.name,x.venue.alias,x.venue.address,x.venue.area,x.venue.borough,x.label,x.r?.director,x.r?.program,x.r?.lineup,x.r?.credits,sections[x.section]].join(' '));
@@ -3017,13 +3045,10 @@ async function openMap(){
   const L=window.L;
   atlas=L.map('cityMap',{scrollWheelZoom:false,minZoom:9,maxZoom:19,zoomAnimation:false,markerZoomAnimation:false,attributionControl:false});
   L.control.attribution({prefix:false}).addTo(atlas);
-  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,
-   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'});
-  tiles.on('load',()=>{
-   const missing=!$('cityMap').querySelector('.leaflet-tile-loaded');
-   tileWarning=missing?'Street tiles unavailable. Use the venue list for directions.':'';
-   mapNotice();
-  }).addTo(atlas);
+  const warn=message=>{tileWarning=message;mapNotice()};
+  if(window.SundayMap&&window.StreetVector){
+   paperMap=window.SundayMap(atlas,warn);
+  }else warn('Street map unavailable. Use the venue list for directions.');
   markers=L.layerGroup().addTo(atlas);
   atlas.whenReady(()=>atlas.on('zoomend',paintPins));
   $('mapFit').hidden=false;
@@ -3049,6 +3074,7 @@ function paintPins(){
   const match=groups.find(g=>g.pt.distanceTo(pt)<32);
   if(match)match.rows.push(p);else groups.push({pt,rows:[p]});
  }
+ const labels=[];
  for(const {rows} of groups){
   const p=rows[0],unique=groupedLocations(rows),many=unique.length>1,selected=rows.includes(selection);
   const label=many?unique.length+' venues · '+unique.slice(0,3).map(x=>x[0].name).join(', '):p.name+' · '+p.address;
@@ -3058,7 +3084,8 @@ function paintPins(){
    html:'<b style="--tone:'+tone+'">'+(many?unique.length:'')+'</b>'});
   const marker=L.marker(p.point,{icon,title:label,riseOnHover:true,zIndexOffset:selected?500:0}).addTo(markers);
   marker.getElement().setAttribute('aria-label',label);
-  marker.bindTooltip(esc(label),{direction:'top',offset:[0,-12]});
+  labels.push({point:p.point,name:many?'':p.name,kind:colors[0],selected});
+  if(many||!paperMap)marker.bindTooltip(esc(label),{direction:'top',offset:[0,-12]});
   marker.on('click',()=>{
    if(!many)return mapDetail(p);
    const bounds=L.latLngBounds(rows.map(r=>r.point));
@@ -3070,6 +3097,7 @@ function paintPins(){
    if(atlas.getZoom()===19||bounds.getNorthEast().equals(bounds.getSouthWest()))showPanel();
   });
  }
+ paperMap?.pins(labels,walking?.point);
 }
 function drawMap(refit=true){
  if(!mapReady||$('mapPage').hidden)return;

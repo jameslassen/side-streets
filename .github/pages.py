@@ -15,7 +15,7 @@ VENUES = {'ifc','flc','mg','cv','paris','modern','mom'}
 MAX_AGE = timedelta(days=5)
 NY = ZoneInfo('America/New_York')
 CACHE = Path('.current')
-FILES = ('galleries.json leaflet.css leaflet.js listings.json museums.json '
+FILES = ('galleries.json leaflet.css leaflet.js map-vector.js sunday-map.js listings.json museums.json '
          'reviewed-week.json rooftops.png walk.json').split()
 
 
