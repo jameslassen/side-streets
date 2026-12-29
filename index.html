@@ -842,9 +842,24 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&guides.open){guides.open=false;guides.querySelector('summary').focus()}
 });
 async function loadGuide(){
- const response=await fetch('./listings.json',{cache:'no-cache'});
- if(!response.ok)throw new Error();
- const feed=await response.json(),V=feed.venues,$=id=>document.getElementById(id);
+ // A slow or unavailable cinema feed must not take down the other sections.
+ const requestFile=async path=>{
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+  try{
+   const response=await fetch('./'+path,{cache:'no-cache',signal:controller.signal});
+   if(!response.ok)throw Error(path);
+   return await response.json();
+  }finally{clearTimeout(timer)}
+ };
+ const [feed,reviewed]=await Promise.all([
+  requestFile('listings.json').then(data=>{
+   const valid=r=>r&&typeof r.title==='string'&&typeof r.date==='string'&&typeof r.time==='string'&&data.venues[r.adapter]?.name;
+   if(!data.venues||!Number.isFinite(Date.parse(data.built))||!data.rows.every(valid)||!(data.rollover||[]).every(valid))throw Error();
+   return data;
+  }).catch(()=>({venues:{},rows:[],built:''})),
+  requestFile('reviewed-week.json').catch(()=>null)
+ ]);
+ const V=feed.venues,$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f’'.]/g,'');
 const stamp=t=>new Date(t).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
@@ -885,13 +900,11 @@ function editionWeeks(feed,review,today){
   const span=dates(m),live=[...feed.rows,...(feed.rollover||[])].filter(r=>span.includes(r.date));
   const record=approved(m)?review:approved(m,review?.previous||null)?review.previous:null;
   const checked=record?.rows||[];
-  const rows=new Map(checked.map(r=>[key(r),r]));
-  for(const r of live){
-   if(checked.length&&feed.built.slice(0,10)<=record.reviewed)continue;
-   rows.set(key(r),r);
-  }
+  // A newer complete snapshot can remove a session. Unioning both revives cancellations.
+  const useReview=checked.length&&(feed.built.slice(0,10)<=record.reviewed||!span.every(d=>live.some(r=>r.date===d)));
+  const rows=new Map((useReview?checked:live).map(r=>[key(r),r]));
   const result=[...rows.values()].map(r=>r.adapter==='afa'?{...r,title:anthologyTitle(r.title)}:r).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-  return {...feed,reviewed:!!record,days:span,rows:result,books:record?.books,music:record?.music,performance:record?.performance,stageChecked:record?.reviewed};
+  return {...feed,reviewed:!!record,days:span,rows:result,snapshot:record,stageChecked:record?.reviewed};
  }
  return [select(monday),select(next)];
 }
@@ -905,7 +918,7 @@ function anthologyTitle(title){
 }
 const weekday=d=>dt(d,{weekday:'short'});
 const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'});
-const reviewed=await fetch('./reviewed-week.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+
 const editions=editionWeeks(feed,reviewed,today);
 const span=ds=>short(ds[0])+' – '+short(ds[6]);
 let ahead=false,D=editions[0],days=D.days,week=span(days),day=today,venue='';
@@ -1102,14 +1115,13 @@ const calendars=['books','music','performance'],calendarRequests=new Map();
 async function calendar(edition,key){
  if(Array.isArray(edition[key]))return edition[key];
  if(!calendarRequests.has(key)){
-  const request=fetch('./'+key+'.json',{cache:'no-cache'}).then(response=>{
-   if(!response.ok)throw Error();
-   return response.json();
-  }).catch(()=>{calendarRequests.delete(key);return null});
+  const request=requestFile(key+'.json').catch(()=>{calendarRequests.delete(key);return null});
   calendarRequests.set(key,request);
  }
  const source=await calendarRequests.get(key);
  const seed=[source,source?.next].find(x=>x?.monday===edition.days[0]);
+ const prior=edition.snapshot;
+ if(prior&&(!Array.isArray(seed?.[key])||!seed.checked||seed.checked<prior.reviewed))return edition[key]=prior[key];
  if(!Array.isArray(seed?.[key]))return null;
  if(key==='performance')edition.stageChecked=seed.checked;
  return edition[key]=seed[key];
@@ -1485,7 +1497,7 @@ async function loadAgenda(){
  if(target==='#calendar'&&(!days.includes(areaDate)||areaDate<periodStart()))areaDate=periodStart();
  areaPage(refresh);
 }
-$('deskNotice').onclick=e=>{if(e.target.id==='reloadDesk')loadAgenda()};
+$('deskNotice').onclick=e=>{if(e.target.id==='reloadDesk'){if(!feed.built)location.reload();else loadAgenda()}};
 function refreshAgenda(){
  if($('front').hidden||document.hidden||!displayDay)return;
  if(localDay()!==displayDay||refreshAt&&localTime()>=refreshAt)loadAgenda();
@@ -1712,7 +1724,10 @@ function resetMuseums(){
 async function ensureMuseums(){
  if(!museums){
   try{
-   if(!request)request=fetch('./museums.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()});
+   if(!request)request=requestFile('museums.json').then(j=>{
+    if(!j.shows.every(r=>j.venues[r.v]?.name&&r.title&&validLink(r.url)))throw Error();
+    return j;
+   });
    museums=await request;
    museumDirectory();
   }catch(e){
@@ -2405,29 +2420,7 @@ document.addEventListener('visibilitychange',refreshGuide);
 setInterval(refreshGuide,60000);
 
 let galleryData, galleryRequest, galleryMode='current', galleryTick='';
-const gallerySources={
- "Alexander Gray Associates":"www.alexandergray.com/exhibitions/",
- "Andrew Kreps Gallery":"www.andrewkreps.com/exhibitions/",
- "Bortolami":"www.bortolamigallery.com/exhibitions/",
- "Derek Eller Gallery":"www.derekeller.com/exhibitions/",
- "Ellie Rines Gallery":"56henry.nyc/exhibitions/",
- "Howard Greenberg Gallery":"www.howardgreenberg.com/exhibitions/",
- "Karma":"karmakarma.org/exhibitions/",
- "Luhring Augustine":"www.luhringaugustine.com/exhibitions/",
- "Miles McEnery Gallery":"www.milesmcenery.com/exhibitions/",
- "Norr Cohan":"www.norrcohan.com/gallery-exhibitions/",
- "Ortuzar":"www.ortuzar.com/exhibitions/",
- "Petzel":"www.petzel.com/exhibitions/",
- "P·P·O·W":"www.ppowgallery.com/exhibitions/",
- "Sean Kelly":"www.skny.com/exhibitions/",
- "Tanya Bonakdar Gallery":"www.tanyabonakdargallery.com/exhibitions/",
- "Yancey Richardson":"www.yanceyrichardson.com/exhibitions/",
-
- 'Pace':'www.pacegallery.com/exhibitions/','Gagosian':'gagosian.com/exhibitions/',
- 'Matthew Marks':'matthewmarks.com/exhibitions/','Paula Cooper':'www.paulacoopergallery.com/exhibitions/',
- 'David Zwirner':'www.davidzwirner.com/exhibitions/','Hauser & Wirth':'www.hauserwirth.com/hauser-wirth-exhibitions/',
- 'Gladstone Gallery':'gladstonegallery.com/exhibit/','Marian Goodman':'www.mariangoodman.com/exhibitions/'
-};
+const gallerySources={"Gagosian": "gagosian.com/exhibitions/", "Pace": "www.pacegallery.com/exhibitions/", "Matthew Marks": "matthewmarks.com/exhibitions/", "Paula Cooper": "www.paulacoopergallery.com/exhibitions/", "Gladstone Gallery": "gladstonegallery.com/exhibit/", "Marian Goodman": "www.mariangoodman.com/exhibitions/", "David Zwirner": "www.davidzwirner.com/exhibitions/", "Hauser & Wirth": "www.hauserwirth.com/hauser-wirth-exhibitions/", "Andrew Kreps Gallery": "www.andrewkreps.com/exhibitions/", "Petzel": "www.petzel.com/exhibitions/", "P·P·O·W": "www.ppowgallery.com/exhibitions/", "Derek Eller Gallery": "www.derekeller.com/exhibitions/", "Yancey Richardson": "www.yanceyrichardson.com/exhibitions/", "Sean Kelly": "www.skny.com/exhibitions/", "Luhring Augustine": "www.luhringaugustine.com/exhibitions/", "Ortuzar": "www.ortuzar.com/exhibitions/", "Miles McEnery Gallery": "www.milesmcenery.com/exhibitions/", "Norr Cohan": "www.norrcohan.com/gallery-exhibitions/", "Bortolami": "www.bortolamigallery.com/exhibitions/", "Ellie Rines Gallery": "56henry.nyc/exhibitions/", "Tanya Bonakdar Gallery": "www.tanyabonakdargallery.com/exhibitions/", "Alexander Gray Associates": "www.alexandergray.com/exhibitions/", "Howard Greenberg Gallery": "www.howardgreenberg.com/exhibitions/", "Karma": "karmakarma.org/exhibitions/"};
 const galleryBorough=r=>r.borough||'Manhattan';
 const galleryFilters=[['gArea','neighborhood','Neighborhoods','All areas'],['gName','gallery','Galleries','All galleries']];
 const galleryMap=r=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.gallery+', '+r.address+', New York, NY');
@@ -2440,9 +2433,7 @@ function gallerySeason(r,d){
 async function ensureGalleries(){
  if(galleryData)return;
  try{
-  if(!galleryRequest)galleryRequest=fetch('./galleries.json',{cache:'no-cache'}).then(async res=>{
-   if(!res.ok)throw Error();
-   const j=await res.json();
+  if(!galleryRequest)galleryRequest=requestFile('galleries.json').then(j=>{
    if(!Array.isArray(j.shows)||!j.shows.every(r=>Object.hasOwn(gallerySources,r.gallery)&&r.url.startsWith('https://'+gallerySources[r.gallery])&&r.title&&r.address&&r.end))throw Error();
    return j;
   });
@@ -2677,7 +2668,7 @@ $('bookList').onclick=e=>{if(e.target.id==='bookClear'){bookDate='';$('bookReset
 function updateRange(){
  const k=location.hash;
  $('range').textContent=k==='#galleries'?'Galleries · New York':k==='#museums'?'Museums · New York':
-  k==='#cinema'||k==='#search'?'Updated '+stamp(D.built)+' ET':k==='#about'||!k||k==='#home'?'':week;
+  k==='#cinema'||k==='#search'?(D.built?'Updated '+stamp(D.built)+' ET':'Cinema schedule unavailable'):k==='#about'||!k||k==='#home'?'':week;
 }
 const sectionPages=[...document.querySelectorAll('.sectionPage')];
 function reflectFilters(root){
