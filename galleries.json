@@ -1210,6 +1210,51 @@
       "end": "2027-01-30",
       "url": "https://www.kurimanzutto.com/exhibitions/lilia-carrillo-manana-de-octubre",
       "verified": "2026-12-29"
+    },
+    {
+      "gallery": "Bushwick Gallery",
+      "title": "January 2027 Group Exhibition",
+      "address": "22 Fayette Street",
+      "neighborhood": "Bushwick",
+      "borough": "Brooklyn",
+      "start": "2027-01-14",
+      "end": "2027-01-21",
+      "url": "https://bushwickgallery.com/exhibitions-calendar/#:~:text=January%202027%20Group%20Exhibition",
+      "verified": "2026-12-29"
+    },
+    {
+      "gallery": "UrbanGlass",
+      "title": "Popping The Bubble",
+      "address": "647 Fulton Street",
+      "neighborhood": "Fort Greene",
+      "borough": "Brooklyn",
+      "start": "2027-01-20",
+      "end": "2027-03-07",
+      "url": "https://urbanglass.org/events/detail/popping-the-bubble",
+      "verified": "2026-12-29",
+      "reception": "2027-01-20 18:00–20:00 America/New_York"
+    },
+    {
+      "gallery": "Bushwick Gallery",
+      "title": "February 2027 Group Exhibition",
+      "address": "22 Fayette Street",
+      "neighborhood": "Bushwick",
+      "borough": "Brooklyn",
+      "start": "2027-02-11",
+      "end": "2027-02-18",
+      "url": "https://bushwickgallery.com/exhibitions-calendar/#:~:text=February%202027%20Group%20Exhibition",
+      "verified": "2026-12-29"
+    },
+    {
+      "gallery": "Bushwick Gallery",
+      "title": "March 2027 Group Exhibition",
+      "address": "22 Fayette Street",
+      "neighborhood": "Bushwick",
+      "borough": "Brooklyn",
+      "start": "2027-03-11",
+      "end": "2027-03-18",
+      "url": "https://bushwickgallery.com/exhibitions-calendar/#:~:text=March%202027%20Group%20Exhibition",
+      "verified": "2026-12-29"
     }
   ]
 }
