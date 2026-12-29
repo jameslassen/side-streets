@@ -68,6 +68,21 @@ def recent(now):
         print('END',file=out)
 
 
+def additions(rows, feed):
+    # Never send a second copy of a verified schedule to readers. Only pass a
+    # sold-out update if it identifies one specific, otherwise unmarked film.
+    verified = {}
+    for row in feed['rows']+feed.get('rollover',[]):
+        slot = row['adapter'],row['date'],row['time']
+        verified.setdefault(slot,[]).append(row)
+    for item in rows:
+        v,d,t,title,sold = item
+        matches = verified.get((v,d,t),[])
+        if not matches or (sold and len(matches)==1 and matches[0]['title']==title
+                           and not matches[0].get('availability')):
+            yield item
+
+
 def build(now):
     html = Path('index.html').read_text()
     marker = '<script id="cinema-current" type="application/json">{}</script>'
@@ -81,7 +96,9 @@ def build(now):
         if stamp+MAX_AGE > now:
             rows = [r for r in snapshot['rows'] if r[1]>=day]
             if rows:
-                data = dict(until=int((stamp+MAX_AGE).timestamp()*1000),rows=rows)
+                feed = json.loads(Path('listings.json').read_text())
+                data = dict(until=int((stamp+MAX_AGE).timestamp()*1000),
+                            rows=list(additions(rows,feed)))
     if os.getenv('GITHUB_EVENT_NAME')=='repository_dispatch' and not data:
         raise ValueError('Refresh absent')
     blob = json.dumps(data,separators=(',',':')).replace('<',r'\u003c')
@@ -91,7 +108,7 @@ def build(now):
     for name in FILES:
         shutil.copyfile(name,out/name)
     (out/'index.html').write_text(html)
-    print('Upcoming sessions available for reconciliation:',len(data.get('rows',[])))
+    print('Supplemental screenings and availability changes:',len(data.get('rows',[])))
 
 
 if __name__=='__main__':
