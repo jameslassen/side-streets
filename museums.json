@@ -1172,7 +1172,39 @@
    "start": "2027-03-20",
    "end": "2029-02-27",
    "room": "Large Wall"
+  },
+  {
+   "v": "moma",
+   "title": "Yoko Ono: IMAGINE PEACE",
+   "url": "https://www.moma.org/calendar/exhibitions/5935",
+   "room": "Floor 1",
+   "season": "Spring 2027",
+   "end": null
+  },
+  {
+   "v": "ps1",
+   "title": "Homeroom: Artists Against the Bomb",
+   "url": "https://www.momaps1.org/en/programs/838-homeroom-artists-against-bomb",
+   "start": "2026-09-10",
+   "end": "2027-02-08",
+   "room": "Homeroom"
+  },
+  {
+   "v": "ps1",
+   "title": "Esteban Cabeza de Baca: Ancestral Dreams",
+   "url": "https://www.momaps1.org/en/programs/795-esteban-cabeza-de-baca-ancestral-dreams",
+   "room": "Plaza mural",
+   "season": "Spring 2027",
+   "end": null
+  },
+  {
+   "v": "ps1",
+   "title": "Courtyard Commission: Precious Okoyomon",
+   "url": "https://www.momaps1.org/en/programs/747-courtyard-commission-precious-okoyomon",
+   "start": "2026-07-31",
+   "season": "2028",
+   "end": null
   }
  ],
- "updated": "2026-12-27"
+ "updated": "2026-12-29"
 }
