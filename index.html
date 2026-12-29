@@ -840,7 +840,7 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 #mapPanel{background:#fffef84d}
 #mapResults{overscroll-behavior:contain}
 /* Apply to individual street tiles only. Keep all markers, routes and controls in color. */
-#cityMap .leaflet-tile{filter:saturate(.42) contrast(.88) brightness(1.06)}
+#cityMap .leaflet-tile{filter:saturate(.68) contrast(.93) brightness(1.04)}
 @supports(filter:url(#streetInk)){#cityMap .leaflet-tile{filter:url(#streetInk)}}
 #cityMap .leaflet-control-zoom{border:0;box-shadow:0 1px 5px #16242638}
 #cityMap .leaflet-control-zoom a,#mapFit{background:var(--paper);color:var(--ink)}
@@ -935,7 +935,7 @@ body:has(#siteLookup[open]){overflow:hidden}
 <!-- Encode luminance and positive green/blue differences from red. Warm roads get paper tones. -->
 <filter id="streetInk" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
  <feColorMatrix values=".36 .48 .16 0 0  -1 1 0 0 0  -1 0 1 0 0  0 0 0 1 0"/>
- <feColorMatrix values=".855 -.46 -.20 0 .138  .86 .11 .07 0 .128  .84 -.10 .42 0 .12  0 0 0 1 0"/>
+ <feColorMatrix values=".90 -1.17 -.58 0 .095  .90 -.04 -.16 0 .089  .88 -1.13 1.32 0 .078  0 0 0 1 0"/>
 </filter></defs></svg>
 <header class="mast">
 <a href="#map" id="mapLink" aria-label="Map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span>Map</span></a>
@@ -1087,7 +1087,6 @@ body:has(#siteLookup[open]){overflow:hidden}
 <div class="layout" id="layout"><aside id="rail" aria-label="Cinemas"></aside>
 <main><div class="between head"><h2 id="heading" aria-live="polite"></h2><button id="expand" type="button">Expand all</button></div><div id="list"></div></main></div>
 </div>
-<p id="cinemaSource" class="small" hidden>Screening times checked with <a href="https://showtimes-api.com/" target="_blank" rel="noopener noreferrer">Showtimes API</a>. Check availability with the cinema.</p>
 <script id="cinema-current" type="application/json">{}</script>
 <footer id="edition"><span id="range"></span><nav aria-label="More"><a href="#home">Home</a><a href="#calendar">Calendar</a><a href="#map">Map</a><a href="#last-chance">Last Chance</a><a href="#off-hours">Off Hours</a><a href="#about">About</a></nav></footer>
 </div>
@@ -1245,7 +1244,6 @@ function includeCurrentScreenings(){
   }
   edition.rows.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
  }
- $('cinemaSource').hidden=false;
 }
 includeCurrentScreenings();
 const span=ds=>short(ds[0])+' – '+short(ds[6]);
