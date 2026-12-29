@@ -919,6 +919,20 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 #galleryList .branchHead .visitToggle:hover{border-color:var(--ink)}
 @media(max-width:740px){#mapLink{justify-content:center}#galleryList .branchHead .visitToggle{min-height:38px}}
 @media(max-width:350px){.mast .sky{width:57vw}.mast .brand{font-size:12px}.mapTitle h1{font-size:1.72rem}}
+.visitPanel .hoursWeek{margin:0 0 14px;border-bottom:1px solid var(--line);font:normal .93rem/1.45 var(--sans)}
+.visitPanel .hoursWeek summary{display:flex;align-items:center;gap:12px;padding:3px 0 12px;cursor:pointer;list-style:none}
+.visitPanel .hoursWeek summary::-webkit-details-marker{display:none}
+.visitPanel .hoursWeek summary::after{display:none}
+.hoursDay{display:grid;grid-template-columns:9.6em 1fr;align-items:baseline;gap:4px 10px;flex:1}
+.hoursDay time{font-weight:500}
+.hoursWeek summary .hoursDay{font-weight:600}
+.hoursWeek summary .hoursDay time{color:var(--red);font-weight:650}
+.hoursAction{color:var(--red);white-space:nowrap;font-size:.86rem}
+.hoursAction::after{content:" +"}
+.hoursWeek[open] .hoursAction::after{content:" −"}
+.hoursCheck{font-style:italic;color:var(--muted)}
+.hoursDays .hoursDay{padding:7px 0;border-top:1px dotted var(--line)}
+@media(max-width:600px){.hoursDay{grid-template-columns:1fr;gap:0}.hoursDays .hoursDay{grid-template-columns:7.3em 1fr;gap:6px}.hoursWeek summary{min-height:44px}}
 #siteLookup{width:min(620px,94vw);max-width:none;max-height:78dvh;overflow:auto;margin:10vh auto auto;border:1px solid var(--ink);padding:0;background:var(--paper);color:var(--ink);overscroll-behavior:contain}
 #siteLookup::backdrop{background:rgb(32 30 25 / .28)}
 body:has(#siteLookup[open]){overflow:hidden}
@@ -1137,6 +1151,50 @@ const cinemaAddresses={
 for(const [key,v] of Object.entries(V))if(!v.address)v.address=cinemaAddresses[key];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f’'.]/g,'');
+// Keep search folding separate from the keys used to reconcile screening times.
+const searchKey=text=>norm(String(text||'')).replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const nicknames={
+ 'The Metropolitan Museum of Art':['The Met','Met','Met Museum','Met Fifth Avenue'],
+ 'Museum of Modern Art':['MoMA','The MoMA'],
+ 'MoMA PS1':['PS1','PS 1','MoMA PS 1'],
+ 'Museum of the Moving Image':['MoMI'],
+ 'Film at Lincoln Center':['FLC','FSLC','Film Society of Lincoln Center'],
+ 'Angelika Film Center':['Angelika Soho'],
+ 'IFC Center':['IFC'], 'Anthology Film Archives':['AFA'],
+ 'Brooklyn Public Library · Central Library':['BPL'],
+ 'BAM Rose Cinemas':['BAM','Brooklyn Academy of Music'],
+ 'Solomon R. Guggenheim Museum':['The Guggenheim','Guggenheim'],
+ 'Whitney Museum of American Art':['The Whitney'],
+ 'The Morgan Library & Museum':['The Morgan','Morgan Library'],
+ 'The Frick Collection':['The Frick','Frick'],
+ 'International Center of Photography':['ICP'],
+ 'P·P·O·W':['PPOW','P.P.O.W.'],
+ 'Quad Cinema':['Quad','Quad Cinemas']
+};
+function searchEntry(x){
+ const v=x.venue,r=x.r||{},title=searchKey(x.title);
+ const names=[v.name,v.alias,...(nicknames[v.name]||[])].filter(Boolean).map(searchKey);
+ const text=searchKey([title,...names,v.address,v.area,v.borough,v.district,x.label,x.free,x.note,x.show?.room,
+  r.director,r.year,r.country,r.event,r.program,r.lineup,r.credits,r.format,sections[x.section]].join(' '));
+ return {names,title,text};
+}
+function searchFor(input){
+ const q=searchKey(input),words=q.split(' ');
+ // Do not combine an article in a film title with the beginning of "Metrograph".
+ const met=words.includes('met');
+ function matches({text}){
+  return (!met||(' '+text+' ').includes(' met '))&&words.every(w=>text.includes(w));
+ }
+ function rank({entry:{names,title,text}}){
+  if(names.includes(q))return 0;
+  if(title===q)return 1;
+  if(names.some(name=>name.startsWith(q+' ')))return 2;
+  if(title.startsWith(q+' '))return 3;
+  if((' '+text+' ').includes(' '+q+' '))return 4;
+  return text.includes(q)?5:6;
+ }
+ return {q,matches,rank,test:x=>!q||matches(searchEntry(x))};
+}
 const stamp=t=>new Date(t).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 const dt=(s,opts)=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{...opts,timeZone:'UTC'});
 const long=s=>dt(s,{weekday:'long',month:'long',day:'numeric'}),short=s=>dt(s,{month:'short',day:'numeric'});
@@ -1370,9 +1428,9 @@ $('expand').onclick=()=>{
 };
 function filters(){
  rowNumber=0;
- const q=norm($('search').value.trim()),f=$('fmt').value;
- const selected=D.rows.filter(r=>(!day||day===r.date)&&atVenue(venue,r.adapter,V)&&(!f||format(r).includes(f))&&norm([r.title,r.director,r.country,r.event,V[r.adapter].name,V[r.adapter].area,V[r.adapter].borough,V[r.adapter].district,r.year].join(' ')).includes(q));
-
+ const search=searchFor($('search').value),f=$('fmt').value;
+ const selected=D.rows.filter(r=>(!day||day===r.date)&&atVenue(venue,r.adapter,V)&&(!f||format(r).includes(f))&&
+  search.test({title:r.title,r,venue:V[r.adapter],section:'cinema'}));
  $('mobile').value=venue;reflectFilters($('cinema'));
  $('heading').textContent=day?long(day)+(day<today?' · Past screenings':''):week;
  const out=geography('list',v=>{
@@ -1602,9 +1660,8 @@ function lineItem(x){
 function areaPage(keepOpen=false){
  if(!areaView())return;
  const place=areaChoices(),closing=closingView(),weekly=!closing&&!areaDate;
- const words=norm(query.trim()).split(/\s+/);
- const match=x=>(!place||areaName(x.venue)===place)&&(!chosenKinds.size||chosenKinds.has(x.section))&&
-  words.every(w=>norm([x.title,x.venue.name,x.venue.address,x.venue.area,x.venue.borough,x.r?.director,x.r?.program,x.label].join(' ')).includes(w));
+ const search=searchFor(query);
+ const match=x=>(!place||areaName(x.venue)===place)&&(!chosenKinds.size||chosenKinds.has(x.section))&&search.test(x);
  const art=(closing?closingRows():city.art).filter(match);
  let body='';
  $('agendaNote').hidden=!closing;
@@ -1821,7 +1878,7 @@ function museumDirectory(){
  venueDirectory($('museumRail'),$('museumMobile'),venues,museumZones,'museums');
 }
 function museumSelection(){
- const words=norm($('museumSearch').value.trim()).split(/\s+/);
+ const search=searchFor($('museumSearch').value);
  return museums.shows.filter(r=>{
   if(!atVenue(museum,r.v,museums.venues))return false;
   if(r.end&&r.end<asOf)return false;
@@ -1833,8 +1890,7 @@ function museumSelection(){
   if(period==='future'?!(r.start>asOf):r.start>asOf)return false;
   if(period==='closing'&&(!r.end||r.end>cutoff))return false;
   }
-  const v=museums.venues[r.v],haystack=norm([v.name,v.alias,v.area,v.borough,v.district,r.title,r.room].join(' '));
-  return words.every(w=>haystack.includes(w))
+  return search.test({venue:museums.venues[r.v],title:r.title,show:r,section:'museums'});
  }).sort((a,b)=>(period==='future'?a.start.localeCompare(b.start):(a.end||'z').localeCompare(b.end||'z'))||a.title.localeCompare(b.title));
 }
 function exhibit(r){
@@ -1846,12 +1902,12 @@ function exhibit(r){
 let visitSerial=0;
 function visitPanel(v,id,visible){
  const info=visits[v],m=museums.venues[v];
- const extra=(info.exceptions||[]).filter(([when])=>when>=asOf&&when<=cutoff).map(([,note])=>'<p>'+esc(note)+'</p>').join('');
+ const extra=(info.exceptions||[]).filter(([when,note])=>when>=asOf&&when<=cutoff&&/member|pay what|free/i.test(note)).map(([,note])=>'<p>'+esc(note)+'</p>').join('');
  const column=(name,lines)=>'<div><dt>'+esc(name)+'</dt>'+lines.map(line=>'<dd>'+esc(line)+'</dd>').join('')+'</div>';
  const visitLink=info.visit||m.url;
- return '<div class="visitPanel" id="'+id+'"'+(visible?'':' hidden')+'><dl class="visitInfo">'+column('Regular hours',info.hours)+column('Admission',info.prices)+column('Free & reduced',info.access)+'</dl>'+
+ return '<div class="visitPanel" id="'+id+'"'+(visible?'':' hidden')+'>'+visitWeek({v},asOf)+'<dl class="visitInfo">'+column('Regular hours',info.hours)+column('Admission',info.prices)+column('Free & reduced',info.access)+'</dl>'+
   (extra?'<div class="visitExtra">'+extra+'</div>':'')+
-  '<div class="visitBottom">'+url(visitLink,'Visitor information ↗')+(info.special?url(info.special[1],info.special[0]+' ↗'):'')+'<span>Holiday hours may vary</span></div></div>';
+  '<div class="visitBottom">'+url(visitLink,'Visitor information ↗')+(info.special?url(info.special[1],info.special[0]+' ↗'):'')+'</div></div>';
 }
 function museumSection(v,rows){
  const planning=period==='visit';
@@ -1859,8 +1915,7 @@ function museumSection(v,rows){
  const m=museums.venues[v],info=visits[v];
  if(planning){
   if(!atVenue(museum,v,museums.venues)||!info)return '';
-  const haystack=norm([m.name,m.alias,m.area,m.borough,m.district,...info.hours,...info.prices,...info.access].join(' '));
-  if(!norm($('museumSearch').value.trim()).split(/\s+/).every(w=>haystack.includes(w)))return '';
+  if(!searchFor($('museumSearch').value).test({venue:m,label:[...info.hours,...info.prices,...info.access].join(' ')}))return '';
  }
  const id='visit-'+(++visitSerial);
  const toggle=info&&!planning?'<button type="button" class="visitToggle" aria-controls="'+id+'" aria-expanded="false" aria-label="Visit '+esc(m.name)+'">Visit</button>':'';
@@ -2276,7 +2331,7 @@ const galleryHours={
   }
  },
  "Petzel": {
-  "checkThrough": "2027-01-03",
+  "closedThrough": "2027-01-04",
   "branches": {
    "520 West 25th Street": {
     "source": "https://www.petzel.com/about",
@@ -2335,7 +2390,13 @@ const galleryHours={
 };
 const galleryDesk={"303 Gallery": {"branches": {"555 West 21st Street": {"borough": "Manhattan", "neighborhood": "Chelsea", "point": [40.747599, -74.007395], "source": "https://www.303gallery.com/about", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "closedThrough": "2027-01-04"}}}, "47 Canal": {"branches": {"529 West 20th Street, Ground Floor": {"borough": "Manhattan", "neighborhood": "Chelsea", "point": [40.746639, -74.006898], "source": "https://www.47canal.us/info", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "closedThrough": "2027-01-04"}}}, "AG Gallery": {"branches": {"310 Grand Street": {"borough": "Brooklyn", "neighborhood": "Williamsburg", "point": [40.712732, -73.957202], "source": "https://aggallerybrooklyn.com/contact/", "week": ["1200-1900", "1200-1900", "1200-1900", "1200-1900", "1200-1900", "1200-1900", "1200-1900"], "note": "Enter through About Glamour", "checkThrough": "2027-01-03"}}}, "Alexander Berggruen": {"branches": {"1018 Madison Avenue, 3rd Floor": {"borough": "Manhattan", "neighborhood": "Upper East Side", "point": [40.77603, -73.962645], "source": "https://alexanderberggruen.com/gallery/", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "closedThrough": "2027-01-04"}}}, "Almine Rech": {"branches": {"361 Broadway": {"borough": "Manhattan", "neighborhood": "Tribeca", "point": [40.717517, -74.004014], "source": "https://www.alminerech.com/galleries/8712-new-york", "week": ["-", "-", "1100-1700", "1100-1700", "1100-1700", "1100-1700", "1100-1700"], "note": "Walk-ins until 5 pm · Timed reservations until 6 pm", "closedThrough": "2027-01-04"}}}, "Anton Kern Gallery": {"branches": {"16 East 55th Street": {"borough": "Manhattan", "neighborhood": "Midtown East", "point": [40.761057, -73.973995], "source": "https://www.antonkerngallery.com/contact/", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "checkThrough": "2027-01-03"}}}, "Baci Studio": {"branches": {"140 Plymouth Street": {"borough": "Brooklyn", "neighborhood": "DUMBO", "point": [40.703578, -73.987901], "source": "https://artindumbo.com/event/guy-mizrachy-niv-rozenberg-fragmenta-urbis/", "week": ["1100-1800", "1100-1800", "1100-1800", "1100-1800", "1100-1800", "1100-1800", "1100-1800"], "checkThrough": "2027-01-03"}}}, "Bruce Silverstein Gallery": {"branches": {"529 West 20th Street": {"borough": "Manhattan", "neighborhood": "Chelsea", "point": [40.746639, -74.006898], "source": "https://brucesilverstein.com/contact/", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "closedThrough": "2027-01-04"}}}, "Bushwick Gallery": {"branches": {"22 Fayette Street": {"borough": "Brooklyn", "neighborhood": "Bushwick", "point": [40.700379, -73.939624], "source": "https://bushwickgallery.com/contact-bushwick-gallery-brooklyn/", "week": null, "note": "By appointment only", "checkThrough": "2027-01-03"}}}, "CANADA": {"branches": {"60 Lispenard Street": {"borough": "Manhattan", "neighborhood": "Tribeca", "point": [40.719326, -74.002827], "source": "https://canadanewyork.com/", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "checkThrough": "2027-01-03"}}}, "Canton Projects": {"branches": {"142A Plymouth Street": {"borough": "Brooklyn", "neighborhood": "DUMBO", "point": [40.703578, -73.987901], "source": "https://artindumbo.com/gallery/canton-projects/", "week": null, "checkThrough": "2027-01-03"}}}, "Casey Kaplan": {"branches": {"121 West 27th Street": {"borough": "Manhattan", "neighborhood": "Chelsea", "point": [40.746068, -73.991947], "source": "https://caseykaplangallery.com/information/", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "closedThrough": "2027-01-04"}}}, "Claire Oliver Gallery": {"branches": {"2288 Adam Clayton Powell Jr. Boulevard": {"borough": "Manhattan", "neighborhood": "Harlem", "point": [40.815047, -73.944332], "source": "https://www.claireoliver.com/contact/", "week": ["-", "-", "1100-1800", "1100-1800", "1100-1800", "1100-1800", "1100-1800"], "closedThrough": "2027-01-01"}}}, "Cuban Art Space": {"branches": {"20 Jay Street, Suite 301": {"borough": "Brooklyn", "neighborhood": "DUMBO", "point": [40.704109, -73.987069], "source": "https://artindumbo.com/event/alicia-leal-between-myths-legends/", "week": ["-", "-", "1300-1800", "1300-1800", "1300-1800", "1300-1800", "1300-1800"], "note": "Sun & Mon by appointment", "checkThrough": "2027-01-03"}}}, "DC Moore Gallery": {"branches": {"535 West 22nd Street": {"borough": "Manhattan", "neighborhood": "Chelsea", "point": [40.747907, -74.006131], "source": "https://www.dcmooregallery.com/contact", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "closedThrough": "2027-01-06"}}}, "David Kordansky Gallery": {"branches": {"520 West 20th Street": {"borough": "Manhattan", "neighborhood": "Chelsea", "point": [40.746123, -74.006813], "source": "https://www.davidkordanskygallery.com/gallery-info/gallery-locations", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "closedThrough": "2027-01-06"}}}, "GRIMM": {"branches": {"54 White Street": {"borough": "Manhattan", "neighborhood": "Tribeca", "point": [40.718594, -74.003701], "source": "https://grimmgallery.com/contact/", "week": ["-", "-", "1100-1800", "1100-1800", "1100-1800", "1100-1800", "1100-1800"], "closedThrough": "2027-01-04"}}}, "Galerie Lelong & Co.": {"branches": {"528 West 26th Street": {"borough": "Manhattan", "neighborhood": "Chelsea", "point": [40.750007, -74.004293], "source": "https://galerielelong.com/about/contact/", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "closedThrough": "2027-01-06"}}}, "Greene Naftali": {"branches": {"508 West 26th Street": {"borough": "Manhattan", "neighborhood": "Chelsea", "point": [40.74977, -74.003743], "source": "https://greenenaftaligallery.com/about", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "note": "Ground floor and 8th floor", "checkThrough": "2027-01-03"}}}, "Hollis Taggart": {"branches": {"521 West 26th Street, 1st Floor": {"borough": "Manhattan", "neighborhood": "Chelsea", "point": [40.750224, -74.003691], "source": "https://www.hollistaggart.com/contact/", "week": ["-", "-", "1100-1700", "1100-1700", "1100-1700", "1100-1700", "1100-1700"], "checkThrough": "2027-01-03"}, "109 Norfolk Street": {"borough": "Manhattan", "neighborhood": "Lower East Side", "point": [40.719067, -73.987328], "source": "https://www.hollistaggart.com/contact/", "week": ["-", "-", "1100-1700", "1100-1700", "1100-1700", "1100-1700", "1100-1700"], "checkThrough": "2027-01-03"}}}, "Jack Shainman Gallery": {"branches": {"46 Lafayette Street": {"borough": "Manhattan", "neighborhood": "Tribeca", "point": [40.71637, -74.003385], "source": "https://jackshainman.com/about", "week": null, "checkThrough": "2027-01-03"}, "513 West 20th Street": {"borough": "Manhattan", "neighborhood": "Chelsea", "point": [40.746374, -74.006265], "source": "https://jackshainman.com/about", "week": null, "checkThrough": "2027-01-03"}}}, "Jeffrey Deitch": {"branches": {"18 Wooster Street": {"borough": "Manhattan", "neighborhood": "SoHo", "point": [40.721444, -74.003127], "source": "https://deitch.com/new-york/info", "week": ["-", "-", "1200-1800", "1200-1800", "1200-1800", "1200-1800", "1200-1800"], "closedThrough": "2027-01-04"}}}, "Lehmann Maupin": {"branches": {"501 West 24th Street": {"borough": "Manhattan", "neighborhood": "Chelsea", "point": [40.748618, -74.00385], "source": "https://www.lehmannmaupin.com/locations", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "closedThrough": "2027-01-04"}}}, "Lisson Gallery": {"branches": {"504 West 24th Street": {"borough": "Manhattan", "neighborhood": "Chelsea", "point": [40.748412, -74.004369], "source": "https://www.lissongallery.com/contact-us", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "checkThrough": "2027-01-03"}}}, "Loop of the Loom": {"branches": {"197 Plymouth Street": {"borough": "Brooklyn", "neighborhood": "DUMBO", "point": [40.703904, -73.985434], "source": "https://artindumbo.com/event/toby-blu-wyman-oby/", "week": ["1100-1800", "-", "1100-1800", "1100-1800", "1100-1800", "1100-1800", "1100-1800"], "checkThrough": "2027-01-03"}}}, "Main Window": {"branches": {"1 Main Street": {"borough": "Brooklyn", "neighborhood": "DUMBO", "point": [40.703564, -73.990211], "source": "https://www.mainwindowdumbo.com/", "week": null, "note": "Window exhibition · View from the street", "checkThrough": "2027-01-03"}}}, "Mazlish | Wright Contemporary": {"branches": {"65B Pearl Street": {"borough": "Brooklyn", "neighborhood": "DUMBO", "point": [40.702796, -73.987153], "source": "https://artindumbo.com/gallery/mazlish-wright-contemporary/", "week": null, "checkThrough": "2027-01-03"}}}, "Mendes Wood DM": {"branches": {"47 Walker Street": {"borough": "Manhattan", "neighborhood": "Tribeca", "point": [40.718932, -74.003718], "source": "https://mendeswooddm.com/about", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "checkThrough": "2027-01-03"}}}, "Nathalie Karg Gallery": {"branches": {"127 Elizabeth Street": {"borough": "Manhattan", "neighborhood": "Nolita", "point": [40.719772, -73.995633], "source": "https://nathaliekarg.com/contact/", "week": ["-", "-", "1100-1800", "1100-1800", "1100-1800", "1100-1800", "-"], "checkThrough": "2027-01-03"}}}, "Nicelle Beauchene Gallery": {"branches": {"7 Franklin Place": {"borough": "Manhattan", "neighborhood": "Tribeca", "point": [40.717927, -74.003626], "source": "https://nicellebeauchene.com/gallery/", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "closedThrough": "2027-01-08"}}}, "Perrotin": {"branches": {"130 Orchard Street": {"borough": "Manhattan", "neighborhood": "Lower East Side", "point": [40.719585, -73.989314], "source": "https://www.perrotin.com/en/locations/new-york", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "closedThrough": "2027-01-14"}}}, "Photodom NYC": {"branches": {"1717 Broadway, #3": {"borough": "Brooklyn", "neighborhood": "Bushwick", "point": [40.683572, -73.911181], "source": "https://photodom.nyc/gallery/", "week": ["1000-1900", "1000-1900", "1000-1900", "1000-1900", "1000-1900", "1000-1900", "1000-1900"], "checkThrough": "2027-01-03"}}}, "Pioneer Works": {"branches": {"159 Pioneer Street": {"borough": "Brooklyn", "neighborhood": "Red Hook", "point": [40.679224, -74.012128], "source": "https://pioneerworks.org/visit", "week": ["1200-1800", "-", "-", "1200-1800", "1200-1800", "1200-1800", "1200-1800"], "checkThrough": "2027-01-03"}}}, "SITUATIONS": {"branches": {"515 West 20th Street, 3rd Floor": {"borough": "Manhattan", "neighborhood": "Chelsea", "point": [40.746374, -74.006265], "source": "https://www.situations.us/information", "week": ["-", "-", "-", "1100-1800", "1100-1800", "1100-1800", "1100-1800"], "checkThrough": "2027-01-03"}}}, "Smack Mellon": {"branches": {"92 Plymouth Street": {"borough": "Brooklyn", "neighborhood": "DUMBO", "point": [40.70376, -73.989854], "source": "https://www.smackmellon.org/visit/", "week": ["1200-1800", "-", "-", "1200-1800", "1200-1800", "1200-1800", "1200-1800"], "checkThrough": "2027-01-03"}}}, "The FLAG Art Foundation": {"branches": {"545 West 25th Street, 9th Floor": {"borough": "Manhattan", "neighborhood": "Chelsea", "point": [40.749982, -74.004934], "source": "https://www.flagartfoundation.org/visit", "week": ["-", "-", "-", "1100-1700", "1100-1700", "1100-1700", "1100-1700"], "checkThrough": "2027-01-03"}}}, "The Hole": {"branches": {"86 Walker Street": {"borough": "Manhattan", "neighborhood": "Tribeca", "point": [40.718292, -74.001337], "source": "https://thehole.com/about/", "week": ["-", "-", "1100-1800", "1100-1800", "1100-1800", "1100-1800", "1100-1800"], "checkThrough": "2027-01-03"}, "312 Bowery": {"borough": "Manhattan", "neighborhood": "NoHo", "point": [40.725095, -73.992679], "source": "https://thehole.com/about/", "week": ["1200-1900", "-", "-", "1200-1900", "1200-1900", "1200-1900", "1200-1900"], "checkThrough": "2027-01-03"}}}, "Tiger Strikes Asteroid New York": {"branches": {"1329 Willoughby Avenue, Suite 2A": {"borough": "Brooklyn", "neighborhood": "Bushwick", "point": [40.706354, -73.921089], "source": "https://www.tigerstrikesasteroid.com/contact", "week": ["1300-1800", "-", "-", "-", "-", "-", "1300-1800"], "note": "Other days by appointment", "checkThrough": "2027-01-03"}}}, "UrbanGlass": {"branches": {"647 Fulton Street": {"borough": "Brooklyn", "neighborhood": "Fort Greene", "point": [40.688666, -73.979088], "source": "https://urbanglass.org/visit/overview", "week": ["1100-1700", "-", "1100-1900", "1100-1900", "1100-1900", "1100-1900", "1100-1900"], "closedThrough": "2027-01-04"}}}, "White Cube": {"branches": {"1002 Madison Avenue": {"borough": "Manhattan", "neighborhood": "Upper East Side", "point": [40.775529, -73.963028], "source": "https://www.whitecube.com/locations/white-cube-new-york", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "closedThrough": "2027-01-04"}}}, "kurimanzutto": {"branches": {"516 West 20th Street": {"borough": "Manhattan", "neighborhood": "Chelsea", "point": [40.746123, -74.006813], "source": "https://www.kurimanzutto.com/exhibitions/lilia-carrillo-manana-de-octubre", "week": ["-", "-", "1000-1800", "1000-1800", "1000-1800", "1000-1800", "1000-1800"], "closedThrough": "2027-01-05"}}}};
 Object.assign(galleryHours,galleryDesk);
-const galleryExceptions={'2027-01-09':{'David Zwirner':{'52 Walker Street':null}}};
+// The year-end notice covers both New York locations, including the last
+// advertised date of Holiday Remix II. Do not shorten the exhibition itself.
+const taggartBreak={'Hollis Taggart':{'521 West 26th Street, 1st Floor':'-','109 Norfolk Street':'-'}};
+const galleryExceptions={
+ '2026-12-31':taggartBreak,'2027-01-01':taggartBreak,'2027-01-02':taggartBreak,
+ '2027-01-09':{'David Zwirner':{'52 Walker Street':null}}
+};
 const dayIndex=d=>new Date(d+'T12:00:00Z').getUTCDay();
 function windowFor(value,source,note=''){
  if(!value)return {state:'check',source,note:note||'Hours unconfirmed'};
@@ -2367,7 +2428,10 @@ function galleryVisit(r,d){
  const loc=galleryHours[r.gallery],branch=loc?.branches[r.address],dow=dayIndex(d);
  const source=branch?.source||r.url;
  const override=galleryExceptions[d]?.[r.gallery]||{};
- if(Object.hasOwn(override,r.address))return windowFor(override[r.address],source);
+ if(Object.hasOwn(override,r.address)){
+  const value=override[r.address];
+  return windowFor(value,source,value==='-'?'Holiday closure':'');
+ }
  if(!branch)return windowFor(null,source);
  if(r.reception?.startsWith(d+' ')&&r.start===d)return windowFor(null,r.url,'Check daytime access');
  if(d>='2026-12-28'&&d<=loc.closedThrough)return windowFor('-',loc.notice||source,'Holiday closure');
@@ -2386,6 +2450,23 @@ function visitFor(r,d){
  const slot=r.v?museumVisit(r,d):galleryVisit(r,d);
  if(slot.state==='scheduled'&&d===today&&slot.end<=localTime())return {...slot,state:'closed',note:'Closed for today'};
  return slot;
+}
+// Use the same dated windows as the calendar and map. A venue schedule
+// never promises admission or a particular show's availability.
+function visitWeek(row,first){
+ const rows=Array.from({length:7},(_,i)=>{
+  const date=plusDays(first,i);
+  const location=Array.isArray(row)?row.find(r=>r.reception?.startsWith(date+' ')&&r.start===date)||row[0]:row;
+  const slot=location.v?museumVisit(location,date):galleryVisit(location,date);
+  const hours=slot.state==='scheduled'?interval(slot.start,slot.end):slot.note;
+  const label=slot.state==='scheduled'&&slot.note?hours+' · '+slot.note:hours;
+  return {date,label,check:slot.state==='check'};
+ });
+ const [start]=rows,caption=first===today?'Today':weekday(first);
+ const line=({date,label,check},i)=>'<span class="hoursDay"><time datetime="'+date+'">'+
+  (i===0?caption:weekday(date))+' · '+short(date)+'</time><span'+(check?' class="hoursCheck"':'')+'>'+esc(label)+'</span></span>';
+ return '<details class="hoursWeek"><summary>'+line(start,0)+'<span class="hoursAction">7 days</span></summary>'+
+  '<div class="hoursDays">'+rows.slice(1).map((r,i)=>line(r,i+1)).join('')+'</div></details>';
 }
 function museumWindows(date){
  const dow=new Date(date+'T12:00:00Z').getUTCDay(),week=Math.ceil(+date.slice(-2)/7);
@@ -2495,7 +2576,7 @@ function filmTimes(rows){
  return dates.map(d=>'<div class="slot"><strong>'+weekday(d)+' '+short(d)+'</strong><div class="times">'+rows.filter(r=>r.date===d).map(r=>url(r.ticket||r.box||r.film_url||V[r.adapter].url,filmClock(r))).join('')+'</div></div>').join('');
 }
 function guideMore(item){
- if(item.kind==='gallery')return '<p>'+url(galleryMap(item.show),item.show.address+' ↗')+'</p><div class="visitBottom">'+url(item.href,'Exhibition ↗')+'<a href="#galleries">All galleries →</a></div>';
+ if(item.kind==='gallery')return '<div class="visitPanel">'+visitWeek(item.show,guideStart)+'</div><p>'+url(galleryMap(item.show),item.show.address+' ↗')+'</p><div class="visitBottom">'+url(item.href,'Exhibition ↗')+'<a href="#galleries">All galleries →</a></div>';
  const {r,v,venue,shows,date}=item;
  if(r){
   const facts=[r.country,r.minutes&&r.minutes+' min',!shows&&r.format,!shows&&r.event].filter(Boolean);
@@ -2528,6 +2609,11 @@ function guideRow(item,i){
   sub=r?credits(r):esc(show.room);
   if(closing){
    timing=r?'Film · Last day':'Exhibition';
+   if(show){
+    const slot=visitFor(show,item.date);
+    const hours=slot.state==='scheduled'?interval(slot.start,slot.end):slot.note;
+    sub+=(sub?'<br>':'')+esc(short(item.date)+' · '+hours);
+   }
    if(shows){
     const last=shows.filter(s=>s.date===end);
     sub+=(sub?'<br>':'')+last.map(s=>url(s.ticket||s.box||href,filmClock(s))).join(' &nbsp; ');
@@ -2547,12 +2633,11 @@ function guideRow(item,i){
  return '<article class="guideRow"><div class="guideLine"><div class="guideTime">'+timing+'</div><div><h3 class="title">'+url(href,title)+'</h3>'+(sub?'<div class="byline">'+sub+'</div>':'')+'</div><div class="guideInfo">'+info+'</div><button class="moreFilm" aria-label="Details for '+esc(title)+'" aria-expanded="false" aria-controls="'+panel+'"></button></div><div id="'+panel+'" class="guideMore" hidden>'+guideMore(item)+'</div></article>';
 }
 function drawGuide(){
- const words=norm($('guideSearch').value.trim()).split(/\s+/);
+ const search=searchFor($('guideSearch').value);
  const date=$('guideDay').value,kind=$('guideKind').value,borough=$('guideBorough').value;
  const chosen=guideRows.filter(x=>{
   if(date&&x.date!==date||kind&&x.kind!==kind||borough&&x.venue.borough!==borough)return false;
-  const v=x.venue,hay=norm([x.title,v.name,v.alias,v.area,v.borough,v.district,x.free,x.note,x.r?.director,x.r?.year,x.show?.room].join(' '));
-  return words.every(w=>hay.includes(w));
+  return search.test(x);
  });
  let html=museums?'':'<p class="notice">Museum listings unavailable. <button id="guideRetry">Try again</button></p>';
  if(guideStart>days[6])html+='<p class="notice">Cinema schedule awaiting update.</p>';
@@ -2710,22 +2795,19 @@ function branchList(rows,d,soon,group){
   const weekly=branch?.week?galleryWeek(branch.week,hours):branch?.note?[branch.note]:!branch?.weekday?['Confirm hours with the gallery',...({'Matthew Marks':['(212) 243-0200'],'Andrew Kreps Gallery':['(212) 741-8849']}[r.gallery]||[])]: [
    ...(branch.weekday===branch.sat?['Tue–Sat · '+hours(branch.weekday)]:['Tue–Fri · '+hours(branch.weekday),'Sat · '+hours(branch.sat)]),
    'Sun & Mon · Closed'];
-  const slot=visitFor({gallery:r.gallery,address:r.address,url:r.url},d);
-  const status=slot.state==='scheduled'?interval(slot.start,slot.end):slot.note;
-  const statusLines=slot.note==='Holiday closure'||(slot.note==='Check holiday hours'&&branch?.checkThrough>=d)?[]:[status];
-  const notes=[];
   if(branch?.note&&branch.week)weekly.push(branch.note);
-  if(branch?.closedThrough>=d)notes.push('Holiday closure through '+short(branch.closedThrough));
-  else if(branch?.checkThrough>=d&&branch.week)notes.push('Check holiday hours through '+short(branch.checkThrough));
-  if(loc?.closedThrough>=d)notes.push('Holiday closure through '+short(loc.closedThrough));
-  else if(loc?.checkThrough>=d)notes.push('Check holiday hours through '+short(loc.checkThrough));
-  for(const [date,events] of Object.entries(galleryExceptions)){
-   if(date>=d&&Object.hasOwn(events[r.gallery]||{},r.address))notes.push(short(date)+' · '+hours(events[r.gallery][r.address]));
-  }
+  const notes=[];
+  const stop=branch?.closedThrough||loc?.closedThrough;
+  if(stop>=d)notes.push('Holiday closure through '+short(stop));
+  const hoursRow=works.filter(x=>branchKey(x)===key);
   const col=(title,lines)=>'<div><dt>'+esc(title)+'</dt>'+lines.map(x=>'<dd>'+esc(x)+'</dd>').join('')+'</div>';
   const toggle='<button class="visitToggle" aria-label="Visit '+esc(r.gallery+' · '+r.address)+'" data-branch="'+esc(value)+'" aria-expanded="'+open+'" aria-controls="'+id+'">Visit</button>';
   const head='<div class="branchHead"><div><h4>'+url(source,r.gallery)+'</h4>'+url(galleryMap(r),r.address+' ↗')+'</div>'+toggle+'</div>';
-  const panel='<div class="visitPanel" id="'+id+'"'+(open?'':' hidden')+'><dl class="visitInfo">'+col('Regular hours',weekly)+col(d===today?'Today · '+short(d):long(d),[...statusLines,...notes])+col('Location',[r.address,r.neighborhood+' · '+galleryBorough(r)])+'</dl><div class="visitBottom">'+url(source,'Visitor information ↗')+(loc?.notice&&notes.length?url(loc.notice,'Holiday notice ↗'):'')+url(galleryMap(r),'Directions ↗')+'</div></div>';
+  const notice=r.gallery==='Hollis Taggart'&&d<='2027-01-02'?'https://www.hollistaggart.com/news/':notes.length&&loc?.notice;
+  const panel='<div class="visitPanel" id="'+id+'"'+(open?'':' hidden')+'>'+visitWeek(hoursRow,d)+
+   '<dl class="visitInfo">'+col('Regular hours',weekly)+col('Location',[r.address,r.neighborhood+' · '+galleryBorough(r)])+
+   (stop>=d?col('Holiday hours',notes):'')+'</dl><div class="visitBottom">'+url(source,'Visitor information ↗')+
+   (notice?url(notice,'Holiday notice ↗'):'')+url(galleryMap(r),'Directions ↗')+'</div></div>';
   const exhibits=works.filter(x=>branchKey(x)===key).map(x=>galleryRow(x,d,soon,multi)).join('');
   const content=multi?exhibits+'<div class="branchHead">'+toggle+'</div>'+panel:head+panel+exhibits;
   return '<div class="galleryBranch">'+content+'</div>';
@@ -2742,13 +2824,12 @@ function galleryRow(r,d,soon,multi){
 function drawGalleries(){
  reflectFilters($('galleryGuide'));
  if(!galleryData)return;
- const d=periodStart(),soon=ahead?days[6]:plusDays(d,6),mode=galleryMode,words=norm($('gallerySearch').value.trim()).split(/\s+/);
+ const d=periodStart(),soon=ahead?days[6]:plusDays(d,6),mode=galleryMode,search=searchFor($('gallerySearch').value);
  galleryTick=localDay()+localTime();
  const area=$('gArea').value,name=$('gName').value;
  const filtered=galleryData.shows.filter(r=>{
   if(!gallerySeason(r,d)||!matchesGalleryArea(r,area)||(name&&r.gallery!==name))return false;
-  const hay=norm([galleryTitle(r),r.address,r.gallery,r.neighborhood,galleryBorough(r)].join(' '));
-  return words.every(w=>hay.includes(w));
+  return search.test({title:galleryTitle(r),section:'galleries',venue:{name:r.gallery,address:r.address,area:r.neighborhood,borough:galleryBorough(r)}});
  });
  const rows=filtered.filter(r=>mode==='receptions'?reception(r,d)&&(!ahead||reception(r,d).date<=days[6]):mode==='upcoming'?r.start>d:!(r.start>(ahead?days[6]:d))&&(mode!=='closing'||r.end<=soon));
  const groupKey=r=>r.neighborhood;
@@ -2766,15 +2847,18 @@ function drawGalleries(){
  $('galleryCount').textContent=rows.length+' '+(mode==='receptions'?'reception':'exhibition')+(rows.length===1?'':'s');
  const note=$('galleryNote');
  note.hidden=!(mode==='current'&&d>='2026-12-24'&&d<'2027-01-06'&&rows.length);
- const originalBreak=rows.every(r=>['Pace','Gagosian','Matthew Marks','Paula Cooper','Marian Goodman','Gladstone Gallery','David Zwirner','Hauser & Wirth'].includes(r.gallery));
- note.textContent=originalBreak&&d<'2027-01-05'?'Holiday break · '+(new Set(rows.map(r=>r.gallery)).size===1?'This gallery reopens':'These galleries reopen')+' Tuesday, January 5.':rows.every(r=>r.gallery==='Karma')?'Holiday break · Closed through January 5.':'Holiday hours vary. Check the gallery’s website before visiting.';
+ note.textContent='Holiday hours vary. Open Visit for this week’s hours at each address.';
+ const openWeeks=new Set([...$('galleryList').querySelectorAll('.hoursWeek[open]')].map(el=>el.closest('.galleryBranch').querySelector('.visitToggle').dataset.branch));
  let html='';
  for(const key of new Set(rows.map(groupKey))){
   const label=key;
   html+='<section class="group"><div class="vhead"><h3>'+esc(label)+'</h3></div>'+branchList(rows.filter(r=>groupKey(r)===key),d,soon,key)+'</section>';
  }
  const empty=mode==='receptions'?'No confirmed receptions':mode==='closing'?(ahead?'No exhibitions closing next week':'No exhibitions closing in the next seven days'):'No exhibitions';
- $('galleryList').innerHTML=html||'<div class="plain"><p>'+empty+($('gArea').value||$('gName').value||words[0]?' match these filters.':'.')+'</p><button id="galleryClear">Show all current exhibitions</button></div>';
+ $('galleryList').innerHTML=html||'<div class="plain"><p>'+empty+($('gArea').value||$('gName').value||search.q?' match these filters.':'.')+'</p><button id="galleryClear">Show all current exhibitions</button></div>';
+ for(const btn of $('galleryList').querySelectorAll('.visitToggle'))if(openWeeks.has(btn.dataset.branch)){
+  $(btn.getAttribute('aria-controls')).querySelector('.hoursWeek').open=true;
+ }
  $('galleryCredit').textContent='Selected exhibitions · '+(galleryData.date<plusDays(today,-10)?'Archive':'Edition')+' '+fullDate(galleryData.date);
 }
 function clearGallery(){galleryMode='current';for(const id of ['gallerySearch','gName','gArea'])$(id).value='';drawGalleries()}
@@ -2985,7 +3069,6 @@ function mapLibrary(){
  return library=Promise.all([load(css),load(js),Promise.all(extra).catch(()=>null)]);
 }
 const allCalendars=()=>Promise.all([ensureGalleries(),ensureMuseums()]);
-const searchText=x=>norm([x.title,x.venue.name,x.venue.alias,x.venue.address,x.venue.area,x.venue.borough,x.label,x.r?.director,x.r?.program,x.r?.lineup,x.r?.credits,sections[x.section]].join(' '));
 async function searchAll(){
  siteQuery.oninput=null;
  await allCalendars();
@@ -2996,15 +3079,15 @@ async function searchAll(){
   for(const x of [...timed,...art]){
    if(!validLink(x.href))continue;
    const key=[x.section,x.href,itemKey(x),x.venue.address,x.show?'art':'event',x.r?.year].join('|');
-   if(!groups.has(key))groups.set(key,{x,hay:searchText(x),count:0});
+   if(!groups.has(key))groups.set(key,{x,entry:searchEntry(x),count:0});
    if(!x.show)groups.get(key).count++;
   }
  }
  const rows=Array.from(groups.values()),range=short(today)+' – '+short(mapDays.at(-1));
  const missing=(!galleryData||!museums||editions.some(ed=>!ed.built))?' · Some listings unavailable':'';
  siteQuery.oninput=()=>{
-  const q=norm(siteQuery.value.trim()),words=q.split(/\s+/);
-  const results=q?rows.filter(row=>words.every(w=>row.hay.includes(w))):[];
+  const {q,matches,rank}=searchFor(siteQuery.value);
+  const results=q?rows.filter(row=>matches(row.entry)).sort((a,b)=>rank(a)-rank(b)):[];
   siteCount.textContent=(q?(results.length?results.length+' '+(results.length===1?'result':'results'):'No matches')+' · ':'')+range+missing;
   siteMatches.innerHTML=results.map(({x,count})=>{
    const when=x.show?(x.show.start>today?'Opens '+short(x.show.start):x.show.end?'Through '+short(x.show.end):'On view'):dayLabel(x.date)+' · '+clock(x.time)+(count>1?' + '+(count-1)+' more':'');
@@ -3104,7 +3187,7 @@ function drawMap(refit=true){
  const now=localTime(),date=mapDate.value,ed=editions.find((e,i)=>date==='w'+i||e.days.includes(date));
  const dates=ed.days.filter(d=>d>=today&&(d===date||date.startsWith('w')));
  const [from,to]=mapTime.value.split('/'),area=mapArea.value;
- const query=norm(mapSearch.value.trim()).split(/\s+/),byVenue=new Map();
+ const search=searchFor(mapSearch.value),byVenue=new Map();
  const {timed,art}=assemble(now,ed);
  mapMinute=now;
  const missing=[!ed.built&&'Cinema',!museums&&'Museums',!galleryData&&'Galleries'].filter(Boolean);
@@ -3122,8 +3205,7 @@ function drawMap(refit=true){
  for(const x of [...timed,...art]){
   const v=x.venue;
   if(mapKinds.size&&!mapKinds.has(x.section)||area&&v.borough!==area&&areaName(v)!==area)continue;
-  const hay=searchText(x);
-  if(!query.every(q=>hay.includes(q)))continue;
+  if(!search.test(x))continue;
   if(!x.show){
    if(dates.includes(x.date)&&(!from||x.time>=from&&x.time<to))add(x);
    continue;
