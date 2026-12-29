@@ -2849,7 +2849,7 @@ async function openCalendar(music,stage){
 function bookItem(r){
  const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([r.venue,r.address,r.borough,'NY'].join(', '));
  return '<article class="exhibit"><div><h4 class="title">'+url(r.url,r.title)+'</h4><small>'+esc(r.venue)+' · '+url(map,r.address+' ↗')+'</small>'+
- (r.note?'<p class="bookInfo">'+esc(r.note)+'</p>':'')+'</div><div class="run"><time datetime="'+r.date+'T'+r.time+'">'+time(r.time).toLowerCase()+'</time><small>'+esc(r.admission)+'</small></div></article>';
+ '</div><div class="run"><time datetime="'+r.date+'T'+r.time+'">'+time(r.time).toLowerCase()+'</time><small>'+esc(r.admission)+'</small></div></article>';
 }
 function groupSets(items,stage=false){
  const grouped=new Map(),result=[];
@@ -2891,7 +2891,7 @@ function concertItem(r){
 function drawBooks(){
  reflectFilters($('bookGuide'));
  const words=norm($('bookSearch').value).trim().split(/\s+/);
- const items=bookRows.filter(r=>(!bookDate||bookDate===r.date)&&Object.entries(bookFilters).every(([id,[key]])=>!$(id).value||r[key]===$(id).value)&&words.every(w=>norm([r.title,r.venue,r.area,r.address,r.borough,r.subject,r.note,r.genre,r.program,r.lineup,r.credits,r.access,r.availability].join(' ')).includes(w)));
+ const items=bookRows.filter(r=>(!bookDate||bookDate===r.date)&&Object.entries(bookFilters).every(([id,[key]])=>!$(id).value||r[key]===$(id).value)&&words.every(w=>norm([r.title,r.venue,r.area,r.address,r.borough,r.subject,r.genre,r.program,r.lineup,r.credits,r.access,r.availability].join(' ')).includes(w)));
  for(const button of $('bookDays').querySelectorAll('[data-bday]'))button.setAttribute('aria-pressed',bookDate===button.dataset.bday);
  for(const button of $('bookRail').querySelectorAll('button'))button.setAttribute('aria-pressed',$(button.dataset.id).value===button.dataset.choice);
  for(const el of $('bookRail').querySelectorAll('details'))el.querySelector('small').textContent=el.querySelector('[aria-pressed=true]')?.dataset.choice||'';
