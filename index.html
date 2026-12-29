@@ -118,8 +118,6 @@ html{scroll-padding-top:90px}
 .program{padding:10px 0 2px;border-top:1px dotted var(--line)}
 .facts{display:flex;gap:6px 20px;justify-content:space-between;flex-wrap:wrap;font-size:.89rem;color:var(--muted)}
 .facts a{color:var(--red);font-weight:500;text-decoration:none}.facts a:hover{text-decoration:underline}
-blockquote{margin:10px 0 2px;max-width:63ch;font:1.11rem/1.42 var(--serif)}
-cite{display:inline;font:italic .97rem/1.4 var(--serif);color:var(--muted)}
 .times a{padding:3px 0;line-height:1.35}.times .direct{color:var(--red);text-decoration:none}
 .times .direct time{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#af6c69}
 .times .direct:hover time{text-decoration-color:currentColor}
@@ -781,12 +779,27 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 @media(prefers-reduced-motion:reduce){.mapDetail{animation:none}}
 @media(max-width:540px){#mapLink span,#find span{display:none}}
 @media(max-width:460px){#mapKinds{gap:5px}#mapKinds button{padding-inline:8px;font-size:.81rem}}
-/* The neighborhood groups locations, the exhibitions sit under each address. */
+/* One gallery heading per neighborhood. Each address keeps its own hours. */
 #galleryList .group .vhead{background:transparent;border:0;border-bottom:2px solid var(--red);padding:0 0 8px;margin-top:24px}
 #galleryList .group .vhead h3{font:700 .8rem/1.3 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:var(--red)}
-#galleryList .galleryBranch{border-bottom:1px solid var(--line);padding:17px 0 15px}
+#galleryList .galleryGroup{border-bottom:1px solid var(--line);padding:17px 0 15px}
+#galleryList .galleryGroup:last-child{border-bottom:0}
+#galleryList .galleryBranch+.galleryBranch{margin-top:14px;border-top:1px dotted var(--line);padding-top:14px}
+#galleryList .galleryGroup>h4{margin-bottom:8px}
+#galleryList .galleryGroup h4 a{text-decoration:none}
+#galleryList .galleryGroup h4 a:hover{text-decoration:underline}
+#galleryList .galleryBranch .exhibit .showAddress{display:block;margin-top:4px;font:normal .86rem/1.4 var(--sans);color:var(--muted)}
+#galleryList .galleryBranch .exhibit .showAddress a:hover{text-decoration:underline}
+#galleryList .multiLocation .galleryBranch{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:16px}
+#galleryList .multiLocation .branchHead{grid-area:1/2;font-size:.86rem}
+#galleryList .multiLocation .visitPanel{grid-column:1/-1}
+#galleryList .multiLocation .exhibit{grid-column:1}
+#galleryList .galleryGroup.multiLocation>h4{margin-bottom:12px}
+#galleryList .multiLocation .galleryBranch .exhibit .showAddress a{text-decoration:none}
+#galleryList .multiLocation .galleryBranch .exhibit .showAddress a:hover{text-decoration:underline}
+#galleryList .multiLocation .galleryBranch .exhibit:first-child{margin-top:0}
 #galleryList .branchHead{align-items:center;padding:0;border:0}
-#galleryList .branchHead h4{font:600 1.37rem/1.22 var(--serif);letter-spacing:-.035em;margin:0 0 2px}
+#galleryList .galleryGroup h4{font:600 1.37rem/1.22 var(--serif);letter-spacing:-.035em;margin:0 0 2px}
 #galleryList .branchHead>div>a{font-size:.86rem;text-decoration:none;color:var(--muted)}
 #galleryList .branchHead>div>a:hover{text-decoration:underline}
 #galleryList .visitToggle{border:1px solid var(--line);border-radius:25px;padding:5px 11px;color:var(--ink);font-weight:500;min-height:34px}
@@ -801,7 +814,6 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 #galleryList .exhibit .galTime{font-size:.84rem}
 #galleryGuide .galleryNote{font-size:.88rem;line-height:1.38}
 #galleryList .group{margin-bottom:28px}
-#galleryList .galleryBranch:last-child{border-bottom:0}
 #galleryList .group:first-child .vhead{margin-top:11px}
 #mapPage{max-width:1100px}
 .mapTitle{margin:20px 0 15px;align-items:center;gap:12px}
@@ -827,8 +839,9 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 #mapBar label{cursor:pointer}
 #mapPanel{background:#fffef84d}
 #mapResults{overscroll-behavior:contain}
-/* Tone down highways while retaining color on markers and walking routes. */
-#cityMap .leaflet-tile{filter:grayscale(1) sepia(.1) contrast(.83) brightness(1.075)}
+/* Apply to individual street tiles only. Keep all markers, routes and controls in color. */
+#cityMap .leaflet-tile{filter:saturate(.42) contrast(.88) brightness(1.06)}
+@supports(filter:url(#streetInk)){#cityMap .leaflet-tile{filter:url(#streetInk)}}
 #cityMap .leaflet-control-zoom{border:0;box-shadow:0 1px 5px #16242638}
 #cityMap .leaflet-control-zoom a,#mapFit{background:var(--paper);color:var(--ink)}
 #mapFit{font-size:.83rem;padding:8px 13px}
@@ -876,7 +889,7 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
  #walkBar{gap:5px}
  #walkClear{display:none}
  #mapResults .mapDetail{padding:13px 4px}
- #galleryList .branchHead h4{font-size:1.27rem}
+ #galleryList .galleryGroup h4{font-size:1.27rem}
  #galleryList .galleryBranch .exhibit{padding-left:12px}
  #galleryList .exhibit h5.title{font-size:1.14rem}
 }
@@ -918,6 +931,12 @@ body:has(#siteLookup[open]){overflow:hidden}
 </head><body class="onCover">
 <div class="wrap"><noscript>Enable JavaScript to see the current listings.</noscript>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 -1.3 0 1.12 0"/></filter></defs></svg>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<!-- Encode luminance and positive green/blue differences from red. Warm roads get paper tones. -->
+<filter id="streetInk" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+ <feColorMatrix values=".36 .48 .16 0 0  -1 1 0 0 0  -1 0 1 0 0  0 0 0 1 0"/>
+ <feColorMatrix values=".855 -.46 -.20 0 .138  .86 .11 .07 0 .128  .84 -.10 .42 0 .12  0 0 0 1 0"/>
+</filter></defs></svg>
 <header class="mast">
 <a href="#map" id="mapLink" aria-label="Map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span>Map</span></a>
 <a href="#home" aria-label="Side Streets home" id="mastlink" class="brand"><span class="sky" role="img" aria-label="Side Streets"></span><span>An independent guide to New York</span></a>
@@ -1213,13 +1232,11 @@ $('fmt').innerHTML+=[...new Set(editions.filter(Boolean).flatMap(x=>x.rows.flatM
 function film(r,shows,schedule){
  const title=r.title;
  const meta=credits(r),panel='program-'+(++rowNumber),v=V[r.adapter];
- const source=shows.find(x=>x.quote&&x.film_url);
  const notes=[...new Set(shows.filter(x=>x.event).map(x=>(shows.every(s=>s.event===x.event)?'':short(x.date)+' · '+time(x.time)+' · ')+x.event))];
  const facts=[r.adapter==='afa'&&r.director,r.country,r.minutes&&(r.adapter==='afa'?'c. ':'')+r.minutes+' min'].filter(Boolean);
- const more=source?'<blockquote>“'+esc(source.quote)+'” <cite>— '+url(source.film_url,v.name)+'</cite></blockquote>':'';
  const box=shows.find(x=>x.box);
  const link=url(r.film_url||v.url,r.film_url?'Program ↗':'Calendar ↗')+(box?' &nbsp; '+url(box.box,'Tickets ↗'):'');
- return '<div class="film"><div class="filmName"><button type="button" class="moreFilm" aria-label="Details for '+esc(title)+'" aria-expanded="false" aria-controls="'+panel+'"></button><span class="title">'+url(r.film_url||v.url,title)+'</span>'+(meta?'<span class="byline">'+meta+'</span>':'')+'</div><div class="showings">'+schedule+'</div><div class="program" id="'+panel+'" hidden><div class="facts">'+(facts.length?'<span>'+facts.map(esc).join(' · ')+'</span>':'')+'<span>'+link+'</span></div>'+more+'</div>'+notes.map(note=>'<p class="occasion">'+esc(note)+'</p>').join('')+'</div>';
+ return '<div class="film"><div class="filmName"><button type="button" class="moreFilm" aria-label="Details for '+esc(title)+'" aria-expanded="false" aria-controls="'+panel+'"></button><span class="title">'+url(r.film_url||v.url,title)+'</span>'+(meta?'<span class="byline">'+meta+'</span>':'')+'</div><div class="showings">'+schedule+'</div><div class="program" id="'+panel+'" hidden><div class="facts">'+(facts.length?'<span>'+facts.map(esc).join(' · ')+'</span>':'')+'<span>'+link+'</span></div></div>'+notes.map(note=>'<p class="occasion">'+esc(note)+'</p>').join('')+'</div>';
 }
 function group(v,rows){
  const grouped=new Map();
@@ -2653,9 +2670,18 @@ function galleryDirectory(){
  return uniq(galleryData.shows,branchKey);
 }
 function branchList(rows,d,soon,group){
- return uniq(rows,branchKey).map((r,i)=>{
+ const names=new Map();
+ for(const r of rows){
+  if(!names.has(r.gallery))names.set(r.gallery,[]);
+  names.get(r.gallery).push(r);
+ }
+ return [...names.values()].map((works,index)=>{
+  const branches=uniq(works,branchKey);
+  const multi=branches.length>1;
+  const heading=multi?'<h4>'+esc(works[0].gallery)+'</h4>':'';
+  return '<div class="galleryGroup'+(multi?' multiLocation':'')+'">'+heading+branches.map((r,i)=>{
   const key=branchKey(r),value=galleryMode+'|'+group+'|'+key;
-  const id='branch-'+slug(group)+'-'+i,open=expandedBranches.has(value);
+  const id='branch-'+slug(group)+'-'+index+'-'+i,open=expandedBranches.has(value);
   const loc=galleryHours[r.gallery],branch=loc?.branches[r.address],source=branch?.source||r.url;
   const hours=h=>{
    const slot=windowFor(h,source);
@@ -2675,17 +2701,20 @@ function branchList(rows,d,soon,group){
   }
   const col=(title,lines)=>'<div><dt>'+esc(title)+'</dt>'+lines.map(x=>'<dd>'+esc(x)+'</dd>').join('')+'</div>';
   const toggle='<button class="visitToggle" aria-label="Visit '+esc(r.gallery+' · '+r.address)+'" data-branch="'+esc(value)+'" aria-expanded="'+open+'" aria-controls="'+id+'">Visit</button>';
-  const head='<div class="branchHead"><div><h4>'+url(source,r.gallery)+'</h4>'+url(galleryMap(r),(galleryMode==='current'?'':r.neighborhood+' · ')+r.address+' ↗')+'</div>'+toggle+'</div>';
+  const head='<div class="branchHead"><div><h4>'+url(source,r.gallery)+'</h4>'+url(galleryMap(r),r.address+' ↗')+'</div>'+toggle+'</div>';
   const panel='<div class="visitPanel" id="'+id+'"'+(open?'':' hidden')+'><dl class="visitInfo">'+col('Regular hours',weekly)+col(d===today?'Today · '+short(d):long(d),[...statusLines,...notes])+col('Location',[r.address,r.neighborhood+' · '+galleryBorough(r)])+'</dl><div class="visitBottom">'+url(source,'Visitor information ↗')+(loc?.notice&&notes.length?url(loc.notice,'Holiday notice ↗'):'')+url(galleryMap(r),'Directions ↗')+'</div></div>';
-  return '<div class="galleryBranch">'+head+panel+rows.filter(x=>branchKey(x)===key).map(x=>galleryRow(x,d,soon)).join('')+'</div>';
+  const exhibits=works.filter(x=>branchKey(x)===key).map(x=>galleryRow(x,d,soon,multi)).join('');
+  const content=multi?exhibits+'<div class="branchHead">'+toggle+'</div>'+panel:head+panel+exhibits;
+  return '<div class="galleryBranch">'+content+'</div>';
+  }).join('')+'</div>';
  }).join('');
 }
-function galleryRow(r,d,soon){
+function galleryRow(r,d,soon,multi){
  const event=reception(r,d);
- const when=galleryMode==='receptions'?event.hours:ahead&&galleryMode==='current'&&r.start>d?'Opens '+short(r.start)+' · Through '+short(r.end):galleryMode==='closing'?'Closes '+short(r.end):r.end===d?'Last day':'Through '+fullDate(r.end);
+ const when=galleryMode==='receptions'?dayLabel(event.date)+' · '+event.hours:galleryMode==='upcoming'?'Opens '+short(r.start)+' · Through '+short(r.end):ahead&&galleryMode==='current'&&r.start>d?'Opens '+short(r.start)+' · Through '+short(r.end):galleryMode==='closing'?'Closes '+short(r.end):r.end===d?'Last day':'Through '+fullDate(r.end);
  const rx=event&&galleryMode!=='receptions'?'<span class="galTime">Reception · '+short(event.date)+', '+event.hours+'</span>':'';
  const older=r.verified<plusDays(today,-10)?'Last checked '+fullDate(r.verified):'';
- return '<article class="exhibit"><div><h5 class="title">'+url(r.url,galleryTitle(r))+'</h5>'+(older?'<small>'+esc(older)+'</small>':'')+'</div><div class="run'+(r.end<=soon||galleryMode==='receptions'?' ending':'')+'">'+esc(when)+rx+'</div></article>';
+ return '<article class="exhibit"><div><h5 class="title">'+url(r.url,galleryTitle(r))+'</h5>'+(multi?'<span class="showAddress">'+url(galleryMap(r),r.address+' ↗')+'</span>':'')+(older?'<small>'+esc(older)+'</small>':'')+'</div><div class="run'+(r.end<=soon||galleryMode==='receptions'?' ending':'')+'">'+esc(when)+rx+'</div></article>';
 }
 function drawGalleries(){
  reflectFilters($('galleryGuide'));
@@ -2698,9 +2727,10 @@ function drawGalleries(){
   return words.every(w=>hay.includes(w));
  });
  const rows=filtered.filter(r=>mode==='receptions'?reception(r,d)&&(!ahead||reception(r,d).date<=days[6]):mode==='upcoming'?r.start>d:!(r.start>(ahead?days[6]:d))&&(mode!=='closing'||r.end<=soon));
- const groupKey=r=>mode==='current'?r.neighborhood:mode==='upcoming'?r.start:mode==='closing'?r.end:reception(r,d).date;
+ const groupKey=r=>r.neighborhood;
+ const dateKey=r=>mode==='current'?'':mode==='upcoming'?r.start:mode==='closing'?r.end:reception(r,d).date;
  const street=r=>+(r.address.match(/West (\d+)/)?.[1]||0);
- rows.sort((a,b)=>groupKey(a).localeCompare(groupKey(b))||a.gallery.localeCompare(b.gallery)||street(a)-street(b)||a.address.localeCompare(b.address,undefined,{numeric:true})||a.title.localeCompare(b.title));
+ rows.sort((a,b)=>dateKey(a).localeCompare(dateKey(b))||groupKey(a).localeCompare(groupKey(b))||a.gallery.localeCompare(b.gallery)||street(a)-street(b)||a.address.localeCompare(b.address,undefined,{numeric:true})||a.title.localeCompare(b.title));
  document.querySelectorAll('#galleryTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
  document.querySelectorAll('#galleryRail button').forEach(b=>b.setAttribute('aria-pressed',$(b.dataset.select).value===b.dataset.filter));
  document.querySelectorAll('#galleryRail details').forEach(el=>{
@@ -2716,7 +2746,7 @@ function drawGalleries(){
  note.textContent=originalBreak&&d<'2027-01-05'?'Holiday break · '+(new Set(rows.map(r=>r.gallery)).size===1?'This gallery reopens':'These galleries reopen')+' Tuesday, January 5.':rows.every(r=>r.gallery==='Karma')?'Holiday break · Closed through January 5.':'Holiday hours vary. Check the gallery’s website before visiting.';
  let html='';
  for(const key of new Set(rows.map(groupKey))){
-  const label=mode==='current'?key:long(key);
+  const label=key;
   html+='<section class="group"><div class="vhead"><h3>'+esc(label)+'</h3></div>'+branchList(rows.filter(r=>groupKey(r)===key),d,soon,key)+'</section>';
  }
  const empty=mode==='receptions'?'No confirmed receptions':mode==='closing'?(ahead?'No exhibitions closing next week':'No exhibitions closing in the next seven days'):'No exhibitions';
@@ -3073,7 +3103,7 @@ async function searchAll(){
   siteCount.textContent=(q?(results.length?results.length+' '+(results.length===1?'result':'results'):'No matches')+' · ':'')+range+missing;
   siteMatches.innerHTML=results.map(({x,count})=>{
    const when=x.show?(x.show.start>today?'Opens '+short(x.show.start):x.show.end?'Through '+short(x.show.end):'On view'):dayLabel(x.date)+' · '+clock(x.time)+(count>1?' + '+(count-1)+' more':'');
-   return '<a target="_blank" rel="noopener noreferrer" href="'+esc(x.href)+'"><small>'+esc(sections[x.section]+' · '+when)+'</small><strong>'+esc(x.title)+'</strong><span>'+esc([x.venue.name,x.venue.area].filter(Boolean).join(' · '))+'</span></a>';
+   return '<a target="_blank" rel="noopener noreferrer" href="'+esc(x.href)+'"><small>'+esc(sections[x.section]+' · '+when)+'</small><strong>'+esc(x.title)+'</strong><span>'+esc([x.venue.name,x.venue.area,x.section==='galleries'&&x.venue.address].filter(Boolean).join(' · '))+'</span></a>';
   }).join('');
   lookup.scrollTop=0;
  };
