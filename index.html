@@ -1087,6 +1087,8 @@ body:has(#siteLookup[open]){overflow:hidden}
 <div class="layout" id="layout"><aside id="rail" aria-label="Cinemas"></aside>
 <main><div class="between head"><h2 id="heading" aria-live="polite"></h2><button id="expand" type="button">Expand all</button></div><div id="list"></div></main></div>
 </div>
+<p id="cinemaSource" class="small" hidden>Additional screening times from <a href="https://showtimes-api.com/" target="_blank" rel="noopener noreferrer">Showtimes API</a>. Check availability with the cinema.</p>
+<script id="cinema-current" type="application/json">{}</script>
 <footer id="edition"><span id="range"></span><nav aria-label="More"><a href="#home">Home</a><a href="#calendar">Calendar</a><a href="#map">Map</a><a href="#last-chance">Last Chance</a><a href="#off-hours">Off Hours</a><a href="#about">About</a></nav></footer>
 </div>
 <script>
@@ -1212,6 +1214,27 @@ const weekday=d=>dt(d,{weekday:'short'});
 const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'});
 
 const editions=editionWeeks(feed,reviewed,today);
+// Keep the editorial feed independent. A verified time takes precedence even when
+// the distributor uses another title for the same screening or double bill.
+function includeCurrentScreenings(){
+ const data=JSON.parse($('cinema-current').textContent);
+ if(!(data.until>Date.now())||!Array.isArray(data.rows))return;
+ const slot=r=>[r.adapter,r.date,r.time].join('|');
+ for(const edition of editions){
+  const verified=new Set(edition.rows.map(slot)),seen=new Set();
+  for(const [adapter,date,time,title,sold] of data.rows){
+   if(!Object.hasOwn(V,adapter)||!edition.days.includes(date)||date<today)continue;
+   const r={adapter,date,time,title,year:'',format:'',availability:sold?'Sold out':''};
+   const k=slot(r)+'|'+norm(title);
+   if(verified.has(slot(r))||seen.has(k))continue;
+   seen.add(k);
+   edition.rows.push(r);
+  }
+  edition.rows.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ }
+ $('cinemaSource').hidden=false;
+}
+includeCurrentScreenings();
 const span=ds=>short(ds[0])+' – '+short(ds[6]);
 let ahead=false,D=editions[0],days=D.days,week=span(days),day=today,venue='';
 const periodStart=()=>ahead?days[0]:today;
