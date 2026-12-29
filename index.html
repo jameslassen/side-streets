@@ -832,14 +832,23 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 #mapKinds{gap:6px 7px}
 #mapArea{gap:6px 7px;margin-top:9px}
 #mapArea button{white-space:nowrap}
+#mapArea button[aria-expanded]{gap:6px}
+#mapArea button[aria-expanded]::after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)}
+#mapArea button[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+#mapArea button[aria-expanded=true][aria-pressed=false]{border-color:var(--ink)}
+#mapDistricts{flex-basis:100%;grid-column:1/-1}
+#mapDistricts:not([hidden]){display:flex;gap:inherit}
+@media(prefers-reduced-motion:no-preference){
+ #mapDistricts:not([hidden]){animation:districtReveal .16s ease-out}
+}
+@keyframes districtReveal{from{opacity:0;transform:translateY(-5px)}}
+@media(max-width:640px){#mapDistricts button{flex:1;min-width:0}}
 @media(max-width:1040px){#mapArea button{font-size:.84rem;padding:6px 10px}}
 @media(max-width:860px){
  #mapArea{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
- #mapArea button:nth-child(n+7){grid-column:span 2}
 }
 @media(max-width:640px){
  #mapArea{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
- #mapArea button:nth-child(n+7){grid-column:auto}
  #mapArea button{font-size:clamp(.77rem,3.5vw,.87rem);padding:6px 0}
 }
 #mapKinds button{padding:7px 13px;background:transparent}
@@ -3119,7 +3128,9 @@ async function openMap(){
     ed.days.filter(d=>d>=today).map(d=>'<option value="'+d+'">'+dayLabel(d)+'</option>').join('')+'</optgroup>';
   }).join('');
   mapDate.value=explicitDay&&mapDays.includes(homeDay)?homeDay:today;
-  mapArea.innerHTML=['',...boroughs,...districts].map(a=>'<button type="button" data-area="'+esc(a)+'">'+esc(a||'All areas')+'</button>').join('');
+  const areaButton=a=>'<button type="button" data-area="'+esc(a)+'"'+(a==='Manhattan'?' aria-expanded="false" aria-controls="mapDistricts"':'')+'>'+esc(a||'All areas')+'</button>';
+  mapArea.innerHTML=['',...boroughs].map(areaButton).join('')+
+   '<div id="mapDistricts" role="group" aria-label="Manhattan districts" hidden>'+[...districts].reverse().map(areaButton).join('')+'</div>';
   $('mapKinds').innerHTML=['',...mapSections].map(k=>'<button data-layer="'+k+'"'+(k?' style="--tone:'+tones[k]+'"':'')+'>'+(k?dot(k)+esc(sections[k]):'All')+'</button>').join('');
  }
  if(oldArea!==null){
@@ -3204,7 +3215,10 @@ function drawMap(refit=true){
  const missing=[!ed.built&&'Cinema',!museums&&'Museums',!galleryData&&'Galleries'].filter(Boolean);
  mapWarning=missing.length?'Listings unavailable for '+missing.join(', ')+'.':'';
  mapNotice();
- for(const b of mapArea.children)b.setAttribute('aria-pressed',String(b.dataset.area===area));
+ const expanded=area==='Manhattan'||districts.includes(area);
+ $('mapDistricts').hidden=!expanded;
+ mapArea.querySelector('[aria-controls="mapDistricts"]').setAttribute('aria-expanded',String(expanded));
+ for(const b of mapArea.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.area===area));
  for(const b of $('mapKinds').children)b.setAttribute('aria-pressed',String(b.dataset.layer?mapKinds.has(b.dataset.layer):!mapKinds.size));
  $('mapClosed').disabled=!!from;
  $('mapClosed').parentElement.hidden=!!from||mapKinds.size>0&&!['museums','galleries'].some(k=>mapKinds.has(k));
@@ -3357,7 +3371,8 @@ $('mapKinds').onclick=e=>{
 mapArea.onclick=e=>{
  const b=e.target.closest('button[data-area]');if(!b)return;
  stopWalk();
- selectedMapArea=selectedMapArea===b.dataset.area?'':b.dataset.area;
+ const next=b.dataset.area;
+ selectedMapArea=next===selectedMapArea?(districts.includes(next)?'Manhattan':''):next;
  mapResults.scrollTop=0;drawMap();
 };
 for(const el of [mapDate,mapTime,$('mapClosed')])el.onchange=()=>{mapResults.scrollTop=0;drawMap()};
