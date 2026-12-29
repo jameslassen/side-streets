@@ -446,8 +446,7 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
  #about{padding-inline:10px}
 }
 @media(max-width:460px){
- #browse{display:grid;grid-template-columns:auto auto;column-gap:30px}
- #browse details div{left:auto;right:0;transform:none}
+ #browse{column-gap:clamp(15px,6vw,26px)}
  .onCover .wrap{padding-bottom:max(120px,15svh)}
 }
 @media(max-width:355px){
@@ -711,10 +710,10 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 
 #sections a:focus-visible{outline-offset:-3px}
 
-.onCover #mapLink{display:none}
-#mapLink{grid-area:1/1;justify-self:start;display:flex;align-items:center;gap:7px;text-decoration:none;font:italic 1.08rem var(--serif);min-height:42px}
+#mapLink{grid-area:1/1;justify-self:start}
+#mapLink,#find{display:flex;width:auto;align-items:center;gap:7px;text-decoration:none;font:italic 1.08rem var(--serif);min-height:42px}
 #mapLink svg{width:22px;height:22px}
-#mapLink:hover,.branchHead a:hover,#mapResults a:hover{color:var(--red)}
+#mapLink[aria-current],#mapLink:hover,.branchHead a:hover,#mapResults a:hover{color:var(--red)}
 .branchHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0 9px;border-bottom:1px solid var(--line);font-size:.89rem;color:var(--muted)}
 .branchHead h4{font:600 1.02rem/1.35 var(--sans);margin:0 0 2px;color:var(--ink)}
 .branchHead a,#mapResults a{text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--line)}
@@ -736,7 +735,6 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 .mapLayout{display:grid;grid-template-columns:1fr minmax(295px,33%);height:clamp(465px,66vh,740px);border-block:1px solid var(--ink)}
 #mapStage{position:relative;isolation:isolate;background:#e3e6e0;min-width:0}
 #cityMap{height:100%;width:100%;position:absolute;inset:0;z-index:0}
-#cityMap .leaflet-tile-pane{filter:saturate(.35) contrast(.89) brightness(1.06)}
 #cityMap .leaflet-control-attribution{background:#fffffff0;color:#333;font:11px/1.45 var(--sans)}
 #cityMap .leaflet-control-attribution a{color:#164664}
 #mapFit{position:absolute;top:12px;right:12px;background:var(--paper);padding:7px 12px;box-shadow:0 1px 5px #0003;border-radius:3px;font-size:.9rem}
@@ -781,7 +779,7 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 }
 @keyframes mapEnter{from{transform:translateY(15px);opacity:.5}}
 @media(prefers-reduced-motion:reduce){.mapDetail{animation:none}}
-@media(max-width:540px){#mapLink span{display:none}}
+@media(max-width:540px){#mapLink span,#find span{display:none}}
 @media(max-width:460px){#mapKinds{gap:5px}#mapKinds button{padding-inline:8px;font-size:.81rem}}
 /* The neighborhood groups locations, the exhibitions sit under each address. */
 #galleryList .group .vhead{background:transparent;border:0;border-bottom:2px solid var(--red);padding:0 0 8px;margin-top:24px}
@@ -829,7 +827,8 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 #mapBar label{cursor:pointer}
 #mapPanel{background:#fffef84d}
 #mapResults{overscroll-behavior:contain}
-#cityMap .leaflet-tile-pane{filter:url(#streetTint)}
+/* Tone down highways while retaining color on markers and walking routes. */
+#cityMap .leaflet-tile{filter:grayscale(1) sepia(.1) contrast(.83) brightness(1.075)}
 #cityMap .leaflet-control-zoom{border:0;box-shadow:0 1px 5px #16242638}
 #cityMap .leaflet-control-zoom a,#mapFit{background:var(--paper);color:var(--ink)}
 #mapFit{font-size:.83rem;padding:8px 13px}
@@ -896,12 +895,25 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 #mapResults .mapBranch small{margin-top:2px}
 #mapResults .mapBranch .mapShow{margin-top:8px}
 @media (max-width:370px){#mapKinds .mapDot{display:none}#nearMe,#walkLimit{font-size:.78rem;padding:7px}#mapKinds button{font-size:.7rem}}
-#mapLink{min-width:36px;min-height:44px}
-#mapLink svg{display:block}
+#mapLink,#find{min-width:42px;min-height:44px;justify-content:center}
+#mapLink svg,#find svg{display:block}
 #galleryList .branchHead .visitToggle{text-decoration:none}
 #galleryList .branchHead .visitToggle:hover{border-color:var(--ink)}
 @media(max-width:740px){#mapLink{justify-content:center}#galleryList .branchHead .visitToggle{min-height:38px}}
 @media(max-width:350px){.mast .sky{width:57vw}.mast .brand{font-size:12px}.mapTitle h1{font-size:1.72rem}}
+#siteLookup{width:min(620px,94vw);max-width:none;max-height:78dvh;overflow:auto;margin:10vh auto auto;border:1px solid var(--ink);padding:0;background:var(--paper);color:var(--ink);overscroll-behavior:contain}
+#siteLookup::backdrop{background:rgb(32 30 25 / .28)}
+body:has(#siteLookup[open]){overflow:hidden}
+#siteLookup form{position:sticky;top:0;padding:12px 18px 10px;background:var(--paper);border-bottom:1px solid var(--ink)}
+#siteLookup label{font:italic 1.45rem var(--serif)}
+#siteLookup button{font-size:24px;width:44px;height:44px;margin-right:-10px}
+#siteQuery{width:100%;padding:10px 2px;font-size:1rem}
+#siteCount,#siteMatches small{font-size:.84rem;color:var(--muted)}
+#siteCount{padding:14px 18px}
+#siteMatches a{display:grid;gap:4px;padding:14px 0;margin:0 18px;border-top:1px solid var(--line);text-decoration:none;overflow-wrap:anywhere}
+#siteMatches strong{font:600 1.18rem/1.22 var(--serif)}
+#siteMatches a:hover strong{text-decoration:underline}
+#siteMatches span{font-size:.91rem}
 </style>
 </head><body class="onCover">
 <div class="wrap"><noscript>Enable JavaScript to see the current listings.</noscript>
@@ -909,14 +921,21 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 <header class="mast">
 <a href="#map" id="mapLink" aria-label="Map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span>Map</span></a>
 <a href="#home" aria-label="Side Streets home" id="mastlink" class="brand"><span class="sky" role="img" aria-label="Side Streets"></span><span>An independent guide to New York</span></a>
-<button hidden id="find" aria-label="Search cinema listings"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><path d="m17 17 9 9"/></svg></button>
+<button id="find" aria-label="Search all listings"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><path d="m17 17 9 9"/></svg><span>Search</span></button>
 </header>
+<dialog id="siteLookup" aria-labelledby="siteLabel">
+ <form method="dialog">
+  <div class="between"><label id="siteLabel" for="siteQuery">Search all listings</label><button type="submit" aria-label="Close search">×</button></div>
+  <input id="siteQuery" type="search" autofocus autocomplete="off" placeholder="Title, artist, venue or neighborhood">
+ </form>
+ <p id="siteCount" role="status"></p><div id="siteMatches"></div>
+</dialog>
 <nav id="sections" aria-label="Sections">
 <a href="#galleries">Galleries</a><a href="#cinema">Cinema</a><a href="#museums">Museums</a><a href="#books-talks">Books &amp; Talks</a><a href="#music">Music</a><a href="#performance">Performance</a>
 </nav>
 <main id="cover">
 <nav id="browse" aria-label="Browse listings">
-<a href="#calendar">Daily calendar</a><a href="#map">Map</a>
+<a href="#calendar">Daily calendar</a>
 <details id="guides"><summary>Guides</summary><div><a href="#closing-soon">Closing soon</a><a href="#last-chance">Last Chance</a><a href="#off-hours">Off Hours</a></div></details>
 <a href="#about">About</a>
 </nav>
@@ -928,11 +947,6 @@ body:has(#front:not([hidden]) #areaDays:not([hidden]),#cinema:not([hidden]),#boo
 <p>Side Streets is an independent guide to New York.</p>
 <p>We collect listings from cinemas, galleries, museums, bookstores and performance venues across the city. Follow a listing to the venue for tickets and updates.</p>
 </main>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<filter id="streetTint" color-interpolation-filters="sRGB">
- <feColorMatrix type="saturate" values=".28"/>
- <feColorMatrix type="matrix" values="1.27 -.15 -.35 0 .225  -.30 1.06 .04 0 .185  -.38 .27 .91 0 .15  0 0 0 1 0"/>
-</filter></defs></svg>
 <main id="mapPage" hidden>
  <div class="mapTitle"><h1>Map</h1> <div id="walkBar">
   <button id="nearMe" aria-pressed="false">Near me</button>
@@ -1063,6 +1077,16 @@ document.addEventListener('click',e=>{if(!guides.contains(e.target)||e.target.cl
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&guides.open){guides.open=false;guides.querySelector('summary').focus()}
 });
+// Open immediately on a cold homepage, including on mobile keyboards.
+const lookup=document.getElementById('siteLookup'),siteQuery=document.getElementById('siteQuery');
+const siteCount=document.getElementById('siteCount'),siteMatches=document.getElementById('siteMatches');
+function showLookup(){
+ siteQuery.value='';siteMatches.replaceChildren();siteCount.textContent='Loading listings…';
+ lookup.showModal();lookup.scrollTop=0;siteQuery.focus();
+}
+lookup.onclick=e=>{if(e.target===lookup)lookup.close()};
+siteQuery.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
+window.addEventListener('hashchange',()=>{if(lookup.open)lookup.close()});
 async function loadGuide(){
  // A slow or unavailable cinema feed must not take down the other sections.
  const requestFile=async path=>{
@@ -3025,10 +3049,40 @@ function mapLibrary(){
  css.rel='stylesheet';css.href='./leaflet.css';js.src='./leaflet.js';
  return library=Promise.all([load(css),load(js)]);
 }
+const allCalendars=()=>Promise.all([ensureGalleries(),ensureMuseums(),...editions.flatMap(ed=>calendars.map(k=>calendar(ed,k)))]);
+const searchText=x=>norm([x.title,x.venue.name,x.venue.alias,x.venue.address,x.venue.area,x.venue.borough,x.label,x.r?.director,x.r?.program,x.r?.lineup,x.r?.credits,sections[x.section]].join(' '));
+async function searchAll(){
+ siteQuery.oninput=null;
+ await allCalendars();
+ if(!lookup.open)return;
+ const now=localTime(),groups=new Map();
+ for(const ed of editions){
+  const {timed,art}=assemble(now,ed);
+  for(const x of [...timed,...art]){
+   if(!validLink(x.href))continue;
+   const key=[x.section,x.href,itemKey(x),x.venue.address,x.show?'art':'event',x.r?.year].join('|');
+   if(!groups.has(key))groups.set(key,{x,hay:searchText(x),count:0});
+   if(!x.show)groups.get(key).count++;
+  }
+ }
+ const rows=Array.from(groups.values()),range=short(today)+' – '+short(mapDays.at(-1));
+ const missing=(!galleryData||!museums||editions.some(ed=>!ed.built||calendars.some(k=>!ed[k])))?' · Some listings unavailable':'';
+ siteQuery.oninput=()=>{
+  const q=norm(siteQuery.value.trim()),words=q.split(/\s+/);
+  const results=q?rows.filter(row=>words.every(w=>row.hay.includes(w))):[];
+  siteCount.textContent=(q?(results.length?results.length+' '+(results.length===1?'result':'results'):'No matches')+' · ':'')+range+missing;
+  siteMatches.innerHTML=results.map(({x,count})=>{
+   const when=x.show?(x.show.start>today?'Opens '+short(x.show.start):x.show.end?'Through '+short(x.show.end):'On view'):dayLabel(x.date)+' · '+clock(x.time)+(count>1?' + '+(count-1)+' more':'');
+   return '<a target="_blank" rel="noopener noreferrer" href="'+esc(x.href)+'"><small>'+esc(sections[x.section]+' · '+when)+'</small><strong>'+esc(x.title)+'</strong><span>'+esc([x.venue.name,x.venue.area].filter(Boolean).join(' · '))+'</span></a>';
+  }).join('');
+  lookup.scrollTop=0;
+ };
+ siteQuery.oninput();
+}
 async function openMap(){
  document.title='Side Streets · Map';
  const ready=mapLibrary().then(()=>true,()=>false);
- await Promise.all([ensureGalleries(),ensureMuseums(),...editions.flatMap(ed=>calendars.map(k=>calendar(ed,k)))]);
+ await allCalendars();
  if($('mapPage').hidden)return;
  if(!mapReady){
   mapDate.innerHTML=editions.map((ed,i)=>{
@@ -3133,7 +3187,7 @@ function drawMap(refit=true){
  for(const x of [...timed,...art]){
   const v=x.venue;
   if(mapKinds.size&&!mapKinds.has(x.section)||area&&v.borough!==area&&areaName(v)!==area)continue;
-  const hay=norm([v.name,v.address,v.area,v.borough,v.alias,x.title,x.r?.director,x.label].join(' '));
+  const hay=searchText(x);
   if(!query.every(q=>hay.includes(q)))continue;
   if(!x.show){
    if(dates.includes(x.date)&&(!from||x.time>=from&&x.time<to))add(x);
@@ -3451,8 +3505,7 @@ function route(){
  if(ahead&&(isHome||isAbout||((isGuide||closingView())&&!editions[1].reviewed))){selectWeek(0);homeDay=today;explicitDay=false;areaRoute=''}
  $('about').hidden=!isAbout;
  $('mapPage').hidden=!isMap;
- $('mapLink').hidden=isMap||isHome;
- $('find').hidden=isMap||isAbout||isHome;
+ if(isMap)$('mapLink').setAttribute('aria-current','page');else $('mapLink').removeAttribute('aria-current');
  $('edition').querySelector('[href="#about"]').hidden=isAbout;
  document.body.classList.toggle('onCover',isHome);
  $('weekNav').hidden=!editions[1].reviewed||!(isGuide||closingView());
@@ -3462,7 +3515,7 @@ function route(){
  $('special').hidden=!isGuide;
  $('museumGuide').hidden=!isMuseum;
  updateRange();
- $('find').setAttribute('aria-label',areaView()?'Search calendar':isStage?'Search performances':isMusic?'Search music':isBooks?'Search books and talks':isGallery?'Search galleries':isGuide?'Search '+sections[k]:isMuseum?'Search exhibitions':'Search cinema listings');
+ $('find').setAttribute('aria-label',isMap?'Search map':isHome||isAbout?'Search all listings':areaView()?'Search calendar':isStage?'Search performances':isMusic?'Search music':isBooks?'Search books and talks':isGallery?'Search galleries':isGuide?'Search '+sections[k]:isMuseum?'Search exhibitions':'Search cinema listings');
  $('cinema').hidden=!isCinema;$('soon').hidden=!soon;
  document.title='Side Streets · '+(isBooks?sections[k]:isGallery?'Galleries':isCinema?'Cinema':isMuseum?'Museums':(soon||isGuide)?sections[k]:'New York');
  if(isAbout)document.title='Side Streets · About';
@@ -3481,7 +3534,16 @@ function route(){
  window.scrollTo(0,0);
  if(k==='search'){$('search').closest('label').hidden=false;$('search').focus()}
 }
+$('mapLink').onclick=e=>{
+ if(location.hash==='#map'&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+  e.preventDefault();
+  if(atlas)$('mapFit').click();
+  $('mapStage').scrollIntoView({block:'center'});
+ }
+};
 $('find').onclick=()=>{
+ if(!$('mapPage').hidden){mapSearch.focus();mapSearch.scrollIntoView({block:'center'});return}
+ if(document.body.classList.contains('onCover')||!$('about').hidden){showLookup();searchAll();return}
  const root=sectionPages.find(p=>!p.hidden);
  if(root){
   const field=root.querySelector('.quickSearch'),input=field.querySelector('input');
@@ -3506,14 +3568,19 @@ function rollover(){if(!document.hidden&&today!==localDay())location.reload()}
 document.addEventListener('visibilitychange',rollover);
 setInterval(rollover,60000);
 route();
+if(lookup.open)searchAll();
 }
 // The title page and its navigation work before any calendar downloads.
+let started=false;
+document.getElementById('find').onclick=()=>{showLookup();openSection()};
 function openSection(){
  const home=!location.hash||location.hash==='#home';
  document.body.classList.toggle('onCover',home);
- if(home)return;
+ if(started||(home&&!lookup.open))return;
+ started=true;
  window.removeEventListener('hashchange',openSection);
  loadGuide().catch(()=>{
+  siteCount.textContent='Listings unavailable. Please reload the page.';
   const notice=document.getElementById('loadNotice');
   const show=()=>{notice.hidden=!location.hash||location.hash==='#home';document.body.classList.toggle('onCover',notice.hidden)};
   window.addEventListener('hashchange',show);show();
