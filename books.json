@@ -73,6 +73,20 @@
     },
     {
       "source": "an",
+      "date": "2027-01-02",
+      "time": "19:00",
+      "title": "Holy Nights: Belonging to Anthroposophy",
+      "venue": "Anthroposophy NYC",
+      "address": "138 West 15th Street",
+      "area": "Chelsea",
+      "borough": "Manhattan",
+      "subject": "Talks",
+      "admission": "Free",
+      "url": "https://www.anthroposophynyc.org/events/holy-nights-candle-making-rpts9-3w9xx",
+      "note": "Ezra Sullivan hosts this hybrid event. Donations welcome."
+    },
+    {
+      "source": "an",
       "date": "2027-01-03",
       "time": "19:00",
       "title": "Poetry Evenings: Holy Nights Edition",

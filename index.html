@@ -965,10 +965,11 @@ function group(v,rows){
    const schedule=Array.from(byDate,([date,items])=>{
      const dateLabel=day?'':'<strong>'+weekday(date)+' '+Number(date.slice(-2))+'</strong>';
      const times=items.map(t=>{
-       const clock='<time datetime="'+t.date+'T'+t.time+'">'+time(t.time)+(t.format&&!same?'<span>'+esc(t.format)+'</span>':'')+'</time>';
+       const status=t.availability==='Sold out'?'Sold out':'';
+       const clock='<time datetime="'+t.date+'T'+t.time+'">'+time(t.time)+(t.format&&!same?'<span>'+esc(t.format)+'</span>':'')+(status?'<span>Sold out</span>':'')+'</time>';
        if(t.date<today)return '<span class="elapsed">'+clock+'</span>';
        const href=t.ticket||t.box||t.film_url||V[v].url;
-       const label=(t.ticket?'Tickets':t.box?'Box office':'Venue program')+' · '+t.title+' · '+short(t.date)+' · '+time(t.time)+(t.format?' · '+t.format:'');
+       const label=status?status+' · '+t.title+' · '+short(t.date)+' · '+time(t.time):(t.ticket?'Tickets':t.box?'Box office':'Venue program')+' · '+t.title+' · '+short(t.date)+' · '+time(t.time)+(t.format?' · '+t.format:'');
        return '<a aria-label="'+esc(label)+'" title="'+esc(label)+'" class="'+(t.ticket?'direct':'programLink')+'" target="_blank" rel="noopener noreferrer" href="'+esc(href)+'">'+clock+'</a>';
      }).join('');
      return '<div class="slot">'+dateLabel+'<div class="times">'+times+'</div></div>';
@@ -2289,9 +2290,10 @@ function guideEntries(key,start,stop,now){
 }
 let guideKey='',guideStart='',guideStop='',guideRows=[],guideVersion=0;
 const areaLine=v=>esc([v.area,v.borough].filter(Boolean).join(' · '));
+const filmClock=r=>clock(r.time)+(r.availability==='Sold out'?' · Sold out':'');
 function filmTimes(rows){
  const dates=[...new Set(rows.map(r=>r.date))];
- return dates.map(d=>'<div class="slot"><strong>'+weekday(d)+' '+short(d)+'</strong><div class="times">'+rows.filter(r=>r.date===d).map(r=>url(r.ticket||r.box||r.film_url||V[r.adapter].url,clock(r.time))).join('')+'</div></div>').join('');
+ return dates.map(d=>'<div class="slot"><strong>'+weekday(d)+' '+short(d)+'</strong><div class="times">'+rows.filter(r=>r.date===d).map(r=>url(r.ticket||r.box||r.film_url||V[r.adapter].url,filmClock(r))).join('')+'</div></div>').join('');
 }
 function guideMore(item){
  if(item.kind==='gallery')return '<p>'+url(galleryMap(item.show),item.show.address+' ↗')+'</p><div class="visitBottom">'+url(item.href,'Exhibition ↗')+'<a href="#galleries">All galleries →</a></div>';
@@ -2329,10 +2331,10 @@ function guideRow(item,i){
    timing=r?'Film · Last day':'Exhibition';
    if(shows){
     const last=shows.filter(s=>s.date===end);
-    sub+=(sub?'<br>':'')+last.map(s=>url(s.ticket||s.box||href,clock(s.time))).join(' &nbsp; ');
+    sub+=(sub?'<br>':'')+last.map(s=>url(s.ticket||s.box||href,filmClock(s))).join(' &nbsp; ');
    }
   }else{
-   timing=url(r.ticket||r.box||href,clock(r.time));
+   timing=url(r.ticket||r.box||href,filmClock(r));
    if(r.format&&/^Event /.test(r.format))info+='<small>'+esc(r.format)+'</small>';
    if(r.eligibility)info+='<small>'+esc(r.eligibility)+'</small>';
   }
